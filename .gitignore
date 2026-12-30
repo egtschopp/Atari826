@@ -1,0 +1,17 @@
+/build/
+*.o
+*.a
+*.out
+*.vcd
+*.fst
+*.vvp
+*.swp
+.DS_Store
+/roms/
+/firmware/
+*.rom
+*.car
+*.atr
+*.atx
+*.xfd
+*.xex
