@@ -1,10 +1,12 @@
-# Atari826
+# Atari8x6
 
 An independent, GPL-licensed C and Verilog research project exploring historically plausible Atari computer designs in an alternate timeline. The primary target is a hypothetical 1992 Atari 826 (65C816 and RAINBOW Lite); a hypothetical 1985 Atari 816 machine configuration may follow. This is not an official Atari product or a historical reconstruction of a shipped machine.
 
 ## Status
 
-Initial repository scaffold only. No CPU, graphics engine, ROM, emulator or RTL implementation is included yet. Earlier project research and validated experiments remain in their existing archives until deliberately imported with provenance and tests.
+RAINBOW-first migration is staged on the `rainbow-baseline-r64` branch (originally prepared under the repository name Atari826). The imported C reference, RTL experiments and qualification evidence are present; a complete emulated machine is not yet runnable. Library remains authoritative until the applicable RTL regression and explicit handoff are complete. See [engineering index](docs/INDEX.md) and [qualification status](docs/qualification/rainbow/README.md).
+
+The immediate implementation target is the 1992 Atari 826 with native RAINBOW Lite. The 1985 Atari 816 profile, FPGA prototyping, MiSTer, Tankstick support and other future design considerations are deferred.
 
 ## Architecture
 
@@ -33,10 +35,20 @@ Initial repository scaffold only. No CPU, graphics engine, ROM, emulator or RTL 
 
 ## Getting started
 
-Use GNU Make and a C compiler for future C work; Icarus Verilog and GTKWave are intended for RTL experiments. For now, `make check` verifies the scaffold and `make` prints the available targets. There is no runnable emulator yet.
+Use GCC, GNU Make, Python 3, gzip and Icarus Verilog (iverilog/vvp). GTKWave is optional. `make check` still verifies the scaffold only. From the repository root, run the actual imported qualification suites:
+
+```sh
+bash tests/rainbow/verify-c.sh
+sh src/rainbow/agl09e/run_rtl.sh
+sh rtl/rainbow/page-arbitration/run_rtl.sh
+sh rtl/rainbow/dram-controller/run_rtl.sh
+sh rtl/rainbow/dram-handoff/run_rtl.sh
+```
+
+These tests qualify models and functional RTL, not physical ASIC timing or a complete emulator. The historical commit IDs, product names and machine-specific paths remain unchanged.
 
 ## License and attribution
 
 New project code and documentation are offered under **GPL-2.0-or-later**, unless explicitly noted otherwise. See [LICENSE](LICENSE), [COPYRIGHT.md](COPYRIGHT.md), [CREDITS.md](CREDITS.md) and [THIRD_PARTY.md](THIRD_PARTY.md). Historical sources are linked in [docs/REFERENCES.md](docs/REFERENCES.md); links and acknowledgements do not grant rights in third-party work.
 
-No proprietary ROMs, firmware, game assets or historical chip-design files are distributed by this initial repository. Atari names are historical/project identifiers, not a claim of endorsement.
+No proprietary ROMs, firmware, game assets or historical chip-design files are distributed by this repository. Atari names are historical/project identifiers, not a claim of endorsement.

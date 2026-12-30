@@ -1,6 +1,6 @@
 # Credits
 
-## Atari826
+## Atari8x6
 
 - Erik Tschopp — project initiator, architecture direction, research and testing.
 - Sam (ChatGPT/OpenAI) — AI-assisted research, documentation and development support.
@@ -14,4 +14,4 @@
 - The original Atari Advanced Engineering, Corporate Research, Systems Group, Home Computer and Coin-Op teams, including the designers of OMNI, VIVIAN, PENNY, HEATHER and related systems.
 - The original chip designers, document authors, preservationists, archivists and emulator contributors whose work informs our research.
 
-This list will grow when individual contributions or imported components are verified. Acknowledgement does not imply endorsement, participation in Atari826, or permission to redistribute copyrighted materials.
+This list will grow when individual contributions or imported components are verified. Acknowledgement does not imply endorsement, participation in Atari8x6, or permission to redistribute copyrighted materials.
