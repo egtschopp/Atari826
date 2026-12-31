@@ -52,3 +52,5 @@ Layout 0 must reproduce frozen candidate-004 matched counts.
 
 Run sh tests/rainbow/bg-page/run.sh [layout 0..3] [warm 0/1].
 Original historical qualifications preserved independently.
+
+Measured results: [qualification report](../../../tests/rainbow/bg-page/RESULTS.md).
