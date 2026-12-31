@@ -1,0 +1,39 @@
+name: Atari 826 CSI-02 cycle bus equivalence
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'src/machine/atari826_bus.*'
+      - 'src/machine/atari826_clock.*'
+      - 'tests/machine/**'
+      - '.github/workflows/atari826-cycle-bus.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  differential:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {mode: memory, offset: 0}
+          - {mode: witness, offset: 0}
+          - {mode: witness, offset: 1}
+          - {mode: bridge, offset: 0}
+          - {mode: bridge, offset: 7}
+          - {mode: bridge, offset: 19}
+          - {mode: bridge, offset: 33}
+          - {mode: boundary, offset: 0}
+          - {mode: boundary, offset: 7}
+          - {mode: boundary, offset: 19}
+          - {mode: boundary, offset: 33}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: C clock and bus local gates
+        run: sh tests/machine/run_cycle_clock.sh && sh tests/machine/run_bus_unit.sh
+      - name: Independent RTL trace and C replay
+        run: sh tests/machine/run_csi02.sh ${{ matrix.mode }} ${{ matrix.offset }}
