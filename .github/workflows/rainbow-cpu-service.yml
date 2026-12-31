@@ -1,0 +1,48 @@
+name: RAINBOW 65C816 service contract qualification
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'rtl/rainbow/cpu-service/**'
+      - 'tests/rainbow/cpu-service/**'
+      - 'docs/hardware/atari826/specifications/CPU-service-contract-0.1.md'
+      - '.github/workflows/rainbow-cpu-service.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  serial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+      - name: Serial phase sweep and archived screening
+        run: sh tests/rainbow/cpu-service/run_serial.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rainbow-cpu-service-screen
+          path: tests/rainbow/cpu-service/screen.csv
+  profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        warm: [0, 1]
+        policy: [2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+      - name: Full-drain CPU timing and background/sprite replay
+        run: sh tests/rainbow/cpu-service/run.sh ${{ matrix.warm }} 2 ${{ matrix.policy }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rainbow-cpu-service-${{ matrix.warm }}-${{ matrix.policy }}
+          path: tests/rainbow/cpu-service/profile-*/
