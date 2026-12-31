@@ -41,3 +41,5 @@ completion times, not just maxima. Strict performance gate requires
 no CPU, BG or sprite prefix loss and positive sprite improvement,
 both warm/cold and all workloads, no silently relaxed service rule.
 Not a continuous real-time frame or production CPU bus model.
+
+[Measured qualification report](../../../tests/rainbow/bg-admission/RESULTS.md): all functional checks passed; no strict non-sacrificing throughput gain. Candidate 005 remains preferred.

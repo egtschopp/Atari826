@@ -17,8 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         warm: [0, 1]
-        # Initial matrix qualification preserved at 708f6e1c2a9fdf817942e8babf8f1591c28f1049
-        profile: ['2 2','2 3','2 4']
+        profile: ['7 0','7 1','7 2','7 3','7 4','2 1','2 2','2 3','2 4']
     steps:
       - uses: actions/checkout@v4
       - name: Install Icarus
