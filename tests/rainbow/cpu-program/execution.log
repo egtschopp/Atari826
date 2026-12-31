@@ -1,0 +1,16 @@
+PROGRAM_TOTAL warm=0 opt=0 policy=0 offset=0 windows=302 instructions=4973 loops=353 reads=16766 writes=2154 max_cpu_cycles=11 max_grant_ticks=17 max_retire_ticks=22 drain_instructions=5275 drain_loops=364 drain_reads=17898 drain_writes=2160
+PASS: real diagnostic byte fetch/decode/execute, CPU deadline, exactly-once retirement and graphics data/prefix checks
+PROGRAM_TOTAL warm=0 opt=2 policy=3 offset=0 windows=302 instructions=4965 loops=353 reads=16664 writes=2144 max_cpu_cycles=11 max_grant_ticks=17 max_retire_ticks=22 drain_instructions=5267 drain_loops=364 drain_reads=17845 drain_writes=2162
+PASS: real diagnostic byte fetch/decode/execute, CPU deadline, exactly-once retirement and graphics data/prefix checks
+PROGRAM_TOTAL warm=0 opt=0 policy=0 offset=19 windows=302 instructions=4978 loops=354 reads=16814 writes=2156 max_cpu_cycles=11 max_grant_ticks=17 max_retire_ticks=22 drain_instructions=5280 drain_loops=364 drain_reads=17917 drain_writes=2162
+PASS: real diagnostic byte fetch/decode/execute, CPU deadline, exactly-once retirement and graphics data/prefix checks
+PROGRAM_TOTAL warm=0 opt=2 policy=3 offset=19 windows=302 instructions=4978 loops=354 reads=16729 writes=2156 max_cpu_cycles=11 max_grant_ticks=17 max_retire_ticks=22 drain_instructions=5280 drain_loops=364 drain_reads=17917 drain_writes=2162
+PASS: real diagnostic byte fetch/decode/execute, CPU deadline, exactly-once retirement and graphics data/prefix checks
+PROGRAM_TOTAL warm=1 opt=0 policy=0 offset=0 windows=302 instructions=5106 loops=363 reads=17453 writes=2154 max_cpu_cycles=11 max_grant_ticks=17 max_retire_ticks=22 drain_instructions=5408 drain_loops=364 drain_reads=18339 drain_writes=2244
+PASS: real diagnostic byte fetch/decode/execute, CPU deadline, exactly-once retirement and graphics data/prefix checks
+PROGRAM_TOTAL warm=1 opt=2 policy=3 offset=0 windows=302 instructions=5106 loops=363 reads=17360 writes=2152 max_cpu_cycles=11 max_grant_ticks=17 max_retire_ticks=22 drain_instructions=5408 drain_loops=364 drain_reads=18334 drain_writes=2246
+PASS: real diagnostic byte fetch/decode/execute, CPU deadline, exactly-once retirement and graphics data/prefix checks
+PROGRAM_TOTAL warm=1 opt=0 policy=0 offset=19 windows=302 instructions=5089 loops=362 reads=17444 writes=2156 max_cpu_cycles=11 max_grant_ticks=17 max_retire_ticks=22 drain_instructions=5391 drain_loops=364 drain_reads=18292 drain_writes=2246
+PASS: real diagnostic byte fetch/decode/execute, CPU deadline, exactly-once retirement and graphics data/prefix checks
+PROGRAM_TOTAL warm=1 opt=2 policy=3 offset=19 windows=302 instructions=5089 loops=362 reads=17310 writes=2156 max_cpu_cycles=11 max_grant_ticks=17 max_retire_ticks=22 drain_instructions=5391 drain_loops=364 drain_reads=18292 drain_writes=2246
+PASS: real diagnostic byte fetch/decode/execute, CPU deadline, exactly-once retirement and graphics data/prefix checks
