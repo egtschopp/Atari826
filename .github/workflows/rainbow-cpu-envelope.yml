@@ -1,0 +1,59 @@
+name: RAINBOW CPU 25-tick envelope study
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'rtl/rainbow/cpu-envelope/**'
+      - 'tests/rainbow/cpu-envelope/**'
+      - '.github/workflows/rainbow-cpu-envelope.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        warm: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+      - name: Exact witness and paired Candidate 009 replay
+        run: |
+          sh tests/rainbow/cpu-envelope/run.sh 8 ${{ matrix.warm }}
+          sh tests/rainbow/cpu-envelope/run.sh 7 ${{ matrix.warm }}
+          cd tests/rainbow/cpu-envelope
+          python3 compare.py ${{ matrix.warm }} > comparison-${{ matrix.warm }}.csv
+          cat comparison-${{ matrix.warm }}.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: envelope-warm-${{ matrix.warm }}
+          path: |
+            tests/rainbow/cpu-envelope/age-*/
+            tests/rainbow/cpu-envelope/comparison-*.csv
+  retire-bridge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        boundary: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+      - name: Unchanged arbiter and 25-tick completion bound
+        run: set -o pipefail; sh tests/rainbow/cpu-envelope/run_bridge.sh ${{ matrix.boundary }} | tee bridge.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: retire-bridge-${{ matrix.boundary }}
+          path: bridge.log
