@@ -1,0 +1,24 @@
+name: RAINBOW RSG-09 trace replay
+on:
+  push:
+    branches: [rainbow-lookahead]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trace-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+      - name: Replay original graphics traces
+        run: sh tests/rainbow/rtl-replay/run.sh
+      - name: Archive replay reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: rainbow-rsg09-replay
+          path: tests/rainbow/rtl-replay/replay-output/
