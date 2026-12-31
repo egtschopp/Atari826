@@ -21,5 +21,6 @@ int main(void)
             memcpy(trace,raw,n*sizeof raw[0]);k=n;assert(rsg09_pack(trace,&k,2)==AGL_OK);
             write_trace(cases[i].name,cases[i].c,cases[i].w,trace,k,bg_words,0,8,1,0);
         }
+    puts("END 0 0 0 0 0 0 0 0");
     return 0;
 }

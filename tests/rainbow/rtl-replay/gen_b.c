@@ -41,5 +41,6 @@ int main(void)
             }
         }
     }
+    puts("END 0 0 0 0 0 0 0 0");
     return 0;
 }

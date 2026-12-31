@@ -194,7 +194,7 @@ module tb_replay #(parameter integer MODE=2, LOOK=1);
         wait(init_done);@(negedge clk);
         if(memory.refresh_count!=8)$fatal(1,"startup");
         rc=$fscanf(fd,"%s %d %d %d %d %d %d %d %d",group_name,sprites,width,n,bg_words,map_words,period,clear_cache,pre);
-        while(rc==9)begin
+        while(rc==9 && group_name!="END")begin
             if(n<1||n>4096||bg_words<0||bg_words>n||(period!=8&&period!=16)||(map_words!=0&&map_words!=32))
                 $fatal(1,"bad trace header");
             for(j=0;j<n;j=j+1)begin
@@ -204,7 +204,7 @@ module tb_replay #(parameter integer MODE=2, LOOK=1);
             window;
             rc=$fscanf(fd,"%s %d %d %d %d %d %d %d %d",group_name,sprites,width,n,bg_words,map_words,period,clear_cache,pre);
         end
-        if(rc!=-1)$fatal(1,"truncated trace");
+        if(rc!=9 || group_name!="END")$fatal(1,"truncated trace or missing END");
         if(windows==0)$fatal(1,"empty trace");
         $fclose(fd);$fclose(outf);
         $display("PASS: trace replay MODE=%0d LOOK=%0d windows=%0d",MODE,LOOK,windows);
