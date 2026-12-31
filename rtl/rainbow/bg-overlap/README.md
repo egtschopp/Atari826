@@ -27,3 +27,5 @@ No cutoff credit for late responses. A directed cache suite checks
 parallel map/art reads, map-port exclusion and pending map-slot hazards.
 Invalid next-tile decode must abort without issuing its art reads.
 The original native qualification remains reproducible independently.
+
+Measured results: [qualification report](../../../tests/rainbow/bg-overlap/RESULTS.md).
