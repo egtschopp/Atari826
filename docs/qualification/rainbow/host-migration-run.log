@@ -1,0 +1,149 @@
+PASS: packed and padded indexed surfaces
+PASS: RGB555 stride, capacity, both overflow checks and preservation
+PASS: validation, overflow and unchanged descriptor
+PASS: independent contexts, binding, unbinding, no pixel writes
+AGL-01: all tests passed
+PASS test_agl01.c
+PASS: INDEX4 all 256 pairs, neighbor, odd-width and padding
+PASS: INDEX8 all 256 values, row addressing, padding and guards
+PASS: RGB555 all 32,768 values, little-endian, reserved bit, guards
+PASS: all formats reject bounds, bad colors, null arguments; no writes on errors
+AGL-02A: all tests passed
+PASS test_agl02a.c
+PASS: 109350 valid spans byte-for-byte against AGL-02A pixel writes
+PASS: exact INDEX4 edges; odd widths, strides, padding and guard bytes
+PASS: zero lengths, bounds, huge lengths, colors, missing targets; no partial writes
+AGL-02B: all tests passed
+PASS test_agl02b.c
+PASS: 107163 endpoint/format/color/stride cases against rational oracle and reversal
+PASS: all octants, axis and single-pixel lines, exact example, padding and guards
+PASS: invalid endpoints/colors, extreme coordinates, null and unbound contexts; no partial writes
+AGL-02C: all tests passed
+PASS test_agl02c.c
+PASS: 122472 rectangle/format/color/stride cases against pixel oracle
+PASS: outlines, fills, single rows/columns/pixels, exact packed bytes, padding and guards
+PASS: invalid bounds/dimensions/colors, extreme sizes, null and unbound contexts; no partial writes
+AGL-02D: all tests passed
+PASS test_agl02d.c
+PASS: 490776 line, 549120 rectangle and 75504 span cases against pixel oracle
+PASS: clip state, single-pixel and empty draws, raw reads, invalid inputs, padding and guards
+PASS: LONG_MIN/LONG_MAX lines, huge rectangles and overflow rejection
+AGL-02E: all tests passed
+PASS test_agl02e.c
+PASS: all 32,768 RGB555 component combinations and palette words
+PASS: all 256 flat/banked aliases, exact byte layout, reserved bit, guards, atomic errors
+PASS: all 256 bank/index combinations and all 256 INDEX8 indices; live shared and independent palettes
+PASS: palette binding, direct color, raw reads, clipping-independent lookup, unchanged pixel storage
+AGL-03A: all tests passed
+PASS test_agl03a.c
+PASS: 1224 packed import/export round trips and 2448 clear cases
+PASS: layout overflow, odd widths, raw/reserved bits, row padding, guards, clip and palette preservation
+PASS: error atomicity, null and undersized buffers, identical base rejection
+AGL-03B: all tests passed
+PASS test_agl03b.c
+PASS: 1245720 opaque and 1245720 keyed blits against original-pixel snapshot oracle
+PASS: all overlap directions, clipping/source offsets, nibble alignment, reserved bit, padding and guards
+PASS: raw key/zero, palette binding, strict errors, invalid source and dimensions, atomic rejection
+AGL-04: all tests passed
+PASS test_agl04.c
+AGL-05A: 23814 source-window cases passed; sharing and failure tests passed.
+PASS test_agl05a.c
+AGL-05B: 1287000 position/clip cases passed; boundary tests passed.
+PASS test_agl05b.c
+AGL-05C: 6075000 pair/sample cases passed; boundary tests passed.
+PASS test_agl05c.c
+AGL-05D: 4096 bank-pair/index cases; 256 INDEX8 and 32768 RGB555 values passed; live binding and errors passed.
+PASS test_agl05d.c
+AGL-05E: 14336 frames, 358400 raw winner/color points passed; boundaries passed.
+PASS test_agl05e.c
+AGL-05F: 14336 frames, 71680 lines, 358400 reference points passed; buffer/errors passed.
+PASS test_agl05f.c
+AGL-05G: 198288 independent byte-walk cases passed
+320 INDEX4, 2 BG + 8 x16 sprites
+  8-bit desc=0 bytes: 384 source, 20200 ns, bandwidth OK/slots OK
+  8-bit desc=16 bytes: 384 source, 29200 ns, bandwidth OK/slots OK
+  16-bit desc=0 bytes: 384 source, 10600 ns, bandwidth OK/slots OK
+  16-bit desc=16 bytes: 384 source, 15600 ns, bandwidth OK/slots OK
+  32-bit desc=0 bytes: 384 source, 5800 ns, bandwidth OK/slots OK
+  32-bit desc=16 bytes: 384 source, 8800 ns, bandwidth OK/slots OK
+320 INDEX8, 2 BG + 16 x32 sprites
+  8-bit desc=0 bytes: 1152 source, 59400 ns, over budget/over slots
+  8-bit desc=16 bytes: 1152 source, 75600 ns, over budget/over slots
+  16-bit desc=0 bytes: 1152 source, 30600 ns, bandwidth OK/over slots
+  16-bit desc=16 bytes: 1152 source, 39600 ns, bandwidth OK/over slots
+  32-bit desc=0 bytes: 1152 source, 16200 ns, bandwidth OK/slots OK
+  32-bit desc=16 bytes: 1152 source, 21600 ns, bandwidth OK/slots OK
+640 INDEX4, 1 BG
+  8-bit desc=0 bytes: 320 source, 16100 ns, bandwidth OK/slots OK
+  8-bit desc=16 bytes: 320 source, 17000 ns, bandwidth OK/slots OK
+  16-bit desc=0 bytes: 320 source, 8100 ns, bandwidth OK/slots OK
+  16-bit desc=16 bytes: 320 source, 8600 ns, bandwidth OK/slots OK
+  32-bit desc=0 bytes: 320 source, 4100 ns, bandwidth OK/slots OK
+  32-bit desc=16 bytes: 320 source, 4400 ns, bandwidth OK/slots OK
+640 INDEX8, 2 BG + 16 x32 sprites
+  8-bit desc=0 bytes: 1792 source, 91600 ns, over budget/over slots
+  8-bit desc=16 bytes: 1792 source, 107800 ns, over budget/over slots
+  16-bit desc=0 bytes: 1792 source, 46600 ns, over budget/over slots
+  16-bit desc=16 bytes: 1792 source, 55600 ns, over budget/over slots
+  32-bit desc=0 bytes: 1792 source, 24200 ns, over budget/slots OK
+  32-bit desc=16 bytes: 1792 source, 29600 ns, over budget/slots OK
+640 RGB555, 1 BG
+  8-bit desc=0 bytes: 1280 source, 64300 ns, over budget/slots OK
+  8-bit desc=16 bytes: 1280 source, 65200 ns, over budget/slots OK
+  16-bit desc=0 bytes: 1280 source, 32200 ns, over budget/slots OK
+  16-bit desc=16 bytes: 1280 source, 32700 ns, over budget/slots OK
+  32-bit desc=0 bytes: 1280 source, 16100 ns, bandwidth OK/slots OK
+  32-bit desc=16 bytes: 1280 source, 16400 ns, bandwidth OK/slots OK
+PASS test_agl05g.c
+AGL-06A: 36000 tile-map pixel and palette comparisons passed; 65,536 packed entries, boundaries and sharing passed.
+PASS test_agl06a.c
+AGL-06B: 1162512 viewport comparisons passed; extreme offsets, edge modes and shared layers passed.
+PASS test_agl06b.c
+AGL-06C: 576000 mixed-scene point/scanline comparisons, 5120 RGB555 blend cases passed; atomicity and line buffer checks passed.
+PASS test_agl06c.c
+diverse: cold 36200 ns, warm 28000 ns, fine cold 37000 ns
+  16-bit bus: cold 22600 ns, warm 18400 ns
+  32-bit bus: cold 15800 ns, warm 13600 ns
+repeated: cold 14600 ns, warm 6400 ns, fine cold 14800 ns
+  16-bit bus: cold 8200 ns, warm 4000 ns
+  32-bit bus: cold 5000 ns, warm 2800 ns
+AGL-06D traffic/cache tests passed
+PASS test_agl06d.c
+46,656 event schedules / 279,936 state transitions matched oracle
+AGL-07 presentation tests passed
+PASS test_agl07.c
+AGL-08A: 1428840 point/scanline comparisons passed; boundary cases passed.
+PASS test_agl08a.c
+AGL-08B: 2073600 independent oriented point/scanline comparisons passed; boundaries passed.
+PASS test_agl08b.c
+AGL-08C: 1728720 independent affine point/scanline comparisons passed; boundaries passed.
+PASS test_agl08c.c
+AGL-08D: 393216 fractional oracle comparisons plus edge, scanline and mip tests passed
+PASS test_agl08d.c
+AGL-08E: 124416 mixed four-type scene oracle comparisons
+AGL-08E: scene, presentation and traffic tests passed
+PASS test_agl08e.c
+AGL-09A: 161448 independent mode/feature/policy route comparisons
+AGL-09A: reference, planning, mode/format separation, validation and limit tests passed
+PASS test_agl09a.c
+AGL-09B: 163840 independent transitions in 32768 event schedules
+AGL-09B: register bytes, staged commits, snapshot, IRQ, bounds and wrap tests passed
+PASS test_agl09b.c
+AGL-09C: 38592 ordered pipeline outputs against scene reference; wire decode, stall and error tests passed
+PASS test_agl09c.c
+AGL-09D: 61440 independent cache/page timing comparisons passed
+AGL-09D: 11520 contention/accounting schedules passed
+AGL-09D directed arbitration, cache and deadline tests passed
+PASS test_agl09d.c
+AGL-09E: 16896 clocked C arbitration transitions matched priority-table oracle
+PASS test_agl09e.c
+PASS AGL-09E timing CSV exact
+RSG-09A: 3000 packed trace cases, 2000 stress profiles, directed checks PASS
+PASS rsg09a tests
+PASS rsg09a qualification CSV exact
+RSG-09B: 2112 atlas configurations, byte permutation, cache conflict, LRU, warm/reset and split checks PASS
+PASS rsg09b tests
+PASS rsg09b qualification CSV exact
+PASS rsg09b prefetch CSV exact
+PASS DRAM supplier timing CSV exact
+PASS AGL-09E cost CSV exact (separate Python run)

@@ -2,7 +2,7 @@
 .PHONY: help check test
 
 help:
-	@printf '%s\n' 'Atari826: initial repository scaffold' 'make check - verify the initial layout' 'make test  - run scaffold checks (no emulator tests yet)'
+	@printf '%s\n' 'Atari8x6: repository layout and scaffold checks' 'make check - verify the initial layout' 'make test  - run scaffold checks (no emulator tests yet)'
 
 check:
 	@set -e; for file in README.md LICENSE COPYRIGHT.md CREDITS.md THIRD_PARTY.md docs/REFERENCES.md; do test -s "$$file"; done

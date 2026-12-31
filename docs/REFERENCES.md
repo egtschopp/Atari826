@@ -1,6 +1,6 @@
 # Historical and technical references
 
-These are research references, not vendored files. Historical Atari documentation describes real or proposed designs; the Atari826 and Atari816 concepts in this project are alternate-history proposals, not shipped systems. Original design drafts do not constitute qualified silicon.
+These are research references, not vendored files. Historical Atari documentation describes real or proposed designs; the Atari 826 and Atari 816 concepts in Atari8x6 in this project are alternate-history proposals, not shipped systems. Original design drafts do not constitute qualified silicon.
 
 ## Graphics and system architecture
 

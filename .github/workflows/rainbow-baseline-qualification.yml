@@ -1,0 +1,29 @@
+name: RAINBOW baseline qualification
+on:
+  push:
+    branches: [rainbow-baseline-r64]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rainbow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install simulation dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+          iverilog -V
+          gcc --version
+      - name: C reference and report reproduction
+        run: bash tests/rainbow/verify-c.sh
+      - name: Original arbiter
+        run: sh src/rainbow/agl09e/run_rtl.sh
+      - name: Page-aware arbitration
+        run: sh rtl/rainbow/page-arbitration/run_rtl.sh
+      - name: Integrated DRAM controller
+        run: sh rtl/rainbow/dram-controller/run_rtl.sh
+      - name: DRAM handoff candidate
+        run: sh rtl/rainbow/dram-handoff/run_rtl.sh

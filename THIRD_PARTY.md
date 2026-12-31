@@ -1,6 +1,6 @@
 # Third-party code and provenance
 
-No third-party source code or binary assets have been imported in this initial scaffold. The GPL license text is included as the project license.
+No third-party source code or binary assets have been imported into this project; the staged RAINBOW imports are original project materials. The GPL license text is included as the project license.
 
 Atari800 is an intended reference and potential source of reusable components:
 

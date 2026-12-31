@@ -1,0 +1,884 @@
+[
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/atarigl.c",
+    "path": "src/rainbow/agl09e/atarigl.c",
+    "original_sha256": "41e4d8d256989731b852671351c844cab8633dedbb476d9c7ef93a2a086d6901",
+    "git_sha256": "41e4d8d256989731b852671351c844cab8633dedbb476d9c7ef93a2a086d6901",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/qualify_agl08e.c",
+    "path": "src/rainbow/agl09e/qualify_agl08e.c",
+    "original_sha256": "5be275df6665fa7d772922b599735f53b209ed99f3621e702a7c385405e759ac",
+    "git_sha256": "5be275df6665fa7d772922b599735f53b209ed99f3621e702a7c385405e759ac",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/qualify_agl09d.c",
+    "path": "src/rainbow/agl09e/qualify_agl09d.c",
+    "original_sha256": "ab4e6db9e3374edf130d8848b06a26f83908247b3f3836341e52f221a3eeb453",
+    "git_sha256": "ab4e6db9e3374edf130d8848b06a26f83908247b3f3836341e52f221a3eeb453",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/qualify_agl09e.c",
+    "path": "src/rainbow/agl09e/qualify_agl09e.c",
+    "original_sha256": "25d802c3b0e21c204633384a2773e53db68f603a945081f2f4f722313597cc99",
+    "git_sha256": "25d802c3b0e21c204633384a2773e53db68f603a945081f2f4f722313597cc99",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl01.c",
+    "path": "src/rainbow/agl09e/test_agl01.c",
+    "original_sha256": "59977c324b970ccb40b2560e639c67445e18f3b5aac9dd09c6096c0f48162c99",
+    "git_sha256": "59977c324b970ccb40b2560e639c67445e18f3b5aac9dd09c6096c0f48162c99",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl02a.c",
+    "path": "src/rainbow/agl09e/test_agl02a.c",
+    "original_sha256": "0eb74df7b45166eeb7ac349ff964ca84e837f1fb82816a8c3040abba58fd4f02",
+    "git_sha256": "0eb74df7b45166eeb7ac349ff964ca84e837f1fb82816a8c3040abba58fd4f02",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl02b.c",
+    "path": "src/rainbow/agl09e/test_agl02b.c",
+    "original_sha256": "9cdf5dd11f30794b9c5d70e226701fb11f0a0c76dc4f76f3affce264562fb957",
+    "git_sha256": "9cdf5dd11f30794b9c5d70e226701fb11f0a0c76dc4f76f3affce264562fb957",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl02c.c",
+    "path": "src/rainbow/agl09e/test_agl02c.c",
+    "original_sha256": "15d72cc16e780ef27da3ec7cf07da518938dcdbbae2d958df808563c49b189fe",
+    "git_sha256": "15d72cc16e780ef27da3ec7cf07da518938dcdbbae2d958df808563c49b189fe",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl02d.c",
+    "path": "src/rainbow/agl09e/test_agl02d.c",
+    "original_sha256": "42ae1dffb84ac8a31e652deea88d0bcd2edcbf2c6e00d8878395237f04e33c84",
+    "git_sha256": "42ae1dffb84ac8a31e652deea88d0bcd2edcbf2c6e00d8878395237f04e33c84",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl02e.c",
+    "path": "src/rainbow/agl09e/test_agl02e.c",
+    "original_sha256": "f5b6c10965b16002e3a5d7210e6c6951fc154adb613541842081e27935aec37a",
+    "git_sha256": "f5b6c10965b16002e3a5d7210e6c6951fc154adb613541842081e27935aec37a",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl03a.c",
+    "path": "src/rainbow/agl09e/test_agl03a.c",
+    "original_sha256": "fb5334a343f22d78c8513bcf995dff421c8457134ba039c25a3f989d9f4980fb",
+    "git_sha256": "fb5334a343f22d78c8513bcf995dff421c8457134ba039c25a3f989d9f4980fb",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl03b.c",
+    "path": "src/rainbow/agl09e/test_agl03b.c",
+    "original_sha256": "795f998d69c192d3dbc506f1b7a2c5f915dca5b58efae664b898f1f8baa1686e",
+    "git_sha256": "795f998d69c192d3dbc506f1b7a2c5f915dca5b58efae664b898f1f8baa1686e",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl04.c",
+    "path": "src/rainbow/agl09e/test_agl04.c",
+    "original_sha256": "08809ef14a7023a44eb0ca0ec7a888fc329ae931cc6658885edfcc1247d3146f",
+    "git_sha256": "08809ef14a7023a44eb0ca0ec7a888fc329ae931cc6658885edfcc1247d3146f",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl05a.c",
+    "path": "src/rainbow/agl09e/test_agl05a.c",
+    "original_sha256": "bc72ed83a155543b14070b72ffac98c1926e7976e9faa88eb9052d4227246ba2",
+    "git_sha256": "bc72ed83a155543b14070b72ffac98c1926e7976e9faa88eb9052d4227246ba2",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl05b.c",
+    "path": "src/rainbow/agl09e/test_agl05b.c",
+    "original_sha256": "5254268a9493b6f45830bf1be4ead6e727304c429d72be05faa1bf27f181c210",
+    "git_sha256": "5254268a9493b6f45830bf1be4ead6e727304c429d72be05faa1bf27f181c210",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl05c.c",
+    "path": "src/rainbow/agl09e/test_agl05c.c",
+    "original_sha256": "e024120e6e37a5cd98ab6acfecebcc9c09b47274904fa01261f6ca9cabc000f0",
+    "git_sha256": "e024120e6e37a5cd98ab6acfecebcc9c09b47274904fa01261f6ca9cabc000f0",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl05d.c",
+    "path": "src/rainbow/agl09e/test_agl05d.c",
+    "original_sha256": "a35cf9cddb44d9edbb841d577d4788c2498f112c8e6c3b6b1f0bcc05e2905f37",
+    "git_sha256": "a35cf9cddb44d9edbb841d577d4788c2498f112c8e6c3b6b1f0bcc05e2905f37",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl05e.c",
+    "path": "src/rainbow/agl09e/test_agl05e.c",
+    "original_sha256": "957d38f466a5248b153130c5ced0dcfbc554802b844ebcb75c55645876c48ea5",
+    "git_sha256": "957d38f466a5248b153130c5ced0dcfbc554802b844ebcb75c55645876c48ea5",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl05f.c",
+    "path": "src/rainbow/agl09e/test_agl05f.c",
+    "original_sha256": "dd4dfb458bcb72bcb66e5b13fde21991988612d48062a38edf45207f9200ee73",
+    "git_sha256": "dd4dfb458bcb72bcb66e5b13fde21991988612d48062a38edf45207f9200ee73",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl05g.c",
+    "path": "src/rainbow/agl09e/test_agl05g.c",
+    "original_sha256": "9b08c6557d3ef85ae1d3bd236aa02c9cba5548e579b9c7ed992800c5cd97506b",
+    "git_sha256": "9b08c6557d3ef85ae1d3bd236aa02c9cba5548e579b9c7ed992800c5cd97506b",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl06a.c",
+    "path": "src/rainbow/agl09e/test_agl06a.c",
+    "original_sha256": "0d6cdbccc2d358e49d96614f88d86eec496afec2dde860194bf690f978cc9fe1",
+    "git_sha256": "0d6cdbccc2d358e49d96614f88d86eec496afec2dde860194bf690f978cc9fe1",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl06b.c",
+    "path": "src/rainbow/agl09e/test_agl06b.c",
+    "original_sha256": "6ff5195cc177efac0727c7936b51792baf4a78b3a7efd991ba36882c4becb688",
+    "git_sha256": "6ff5195cc177efac0727c7936b51792baf4a78b3a7efd991ba36882c4becb688",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl06c.c",
+    "path": "src/rainbow/agl09e/test_agl06c.c",
+    "original_sha256": "2090608d28fa05bcb5df785b238d3510cba79bf786ce24a4a061529068ec6322",
+    "git_sha256": "2090608d28fa05bcb5df785b238d3510cba79bf786ce24a4a061529068ec6322",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl06d.c",
+    "path": "src/rainbow/agl09e/test_agl06d.c",
+    "original_sha256": "408e3ed3be5513a012d520e40ed4e223734d703913e4ea9913218c82d5e206d4",
+    "git_sha256": "408e3ed3be5513a012d520e40ed4e223734d703913e4ea9913218c82d5e206d4",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl07.c",
+    "path": "src/rainbow/agl09e/test_agl07.c",
+    "original_sha256": "f2f914ff9c8440289747ba7f9be6495d6626fb93c3118593fb7d35b24fca4b2a",
+    "git_sha256": "f2f914ff9c8440289747ba7f9be6495d6626fb93c3118593fb7d35b24fca4b2a",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl08a.c",
+    "path": "src/rainbow/agl09e/test_agl08a.c",
+    "original_sha256": "c03bb26a81680b99ee9a5a3b4bcffa1146b9568446db4aee64b54adc80b8fc16",
+    "git_sha256": "c03bb26a81680b99ee9a5a3b4bcffa1146b9568446db4aee64b54adc80b8fc16",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl08b.c",
+    "path": "src/rainbow/agl09e/test_agl08b.c",
+    "original_sha256": "07e9549c0c0ab1ad72bd29079c7d844cc2885ab04a57b8e73966836315abef8e",
+    "git_sha256": "07e9549c0c0ab1ad72bd29079c7d844cc2885ab04a57b8e73966836315abef8e",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl08c.c",
+    "path": "src/rainbow/agl09e/test_agl08c.c",
+    "original_sha256": "4ff9c9d88cbdd0be68e8e7b7cd3cab3073ad6d3439fda198eb97e1a278bb9bbe",
+    "git_sha256": "4ff9c9d88cbdd0be68e8e7b7cd3cab3073ad6d3439fda198eb97e1a278bb9bbe",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl08d.c",
+    "path": "src/rainbow/agl09e/test_agl08d.c",
+    "original_sha256": "9384fa8ca4d0f26f8ec6c6b421ab0d079e5d89e8212efc54ac1a57acb94cf5dd",
+    "git_sha256": "9384fa8ca4d0f26f8ec6c6b421ab0d079e5d89e8212efc54ac1a57acb94cf5dd",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl08e.c",
+    "path": "src/rainbow/agl09e/test_agl08e.c",
+    "original_sha256": "16dc4eebb028e76e617f1149297c6235fac20e919add49f1e96a80fe9857ccfc",
+    "git_sha256": "16dc4eebb028e76e617f1149297c6235fac20e919add49f1e96a80fe9857ccfc",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl09a.c",
+    "path": "src/rainbow/agl09e/test_agl09a.c",
+    "original_sha256": "71c83201dc6bb76a86a3e28c699b8bab25763225a90a4cc3333005590fceec85",
+    "git_sha256": "71c83201dc6bb76a86a3e28c699b8bab25763225a90a4cc3333005590fceec85",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl09b.c",
+    "path": "src/rainbow/agl09e/test_agl09b.c",
+    "original_sha256": "fedf20b0a180f7c96accc2292058598b84246f837cbbdffc9568b6bd1a3e7e35",
+    "git_sha256": "fedf20b0a180f7c96accc2292058598b84246f837cbbdffc9568b6bd1a3e7e35",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl09c.c",
+    "path": "src/rainbow/agl09e/test_agl09c.c",
+    "original_sha256": "d0a7a69129569774a28b4a92a74d0f40d149151bddfbba8bdc2b10bbeddfa2c3",
+    "git_sha256": "d0a7a69129569774a28b4a92a74d0f40d149151bddfbba8bdc2b10bbeddfa2c3",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl09d.c",
+    "path": "src/rainbow/agl09e/test_agl09d.c",
+    "original_sha256": "35aaa0655ef3850d239f6bdfea7492df3543bec250bd5d10104d976b9ee19ffd",
+    "git_sha256": "35aaa0655ef3850d239f6bdfea7492df3543bec250bd5d10104d976b9ee19ffd",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/test_agl09e.c",
+    "path": "src/rainbow/agl09e/test_agl09e.c",
+    "original_sha256": "020163c63e78b0353e4c5b02d264714bbc6f82d7883680a31d9131d08c63cf3b",
+    "git_sha256": "020163c63e78b0353e4c5b02d264714bbc6f82d7883680a31d9131d08c63cf3b",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/atarigl.h",
+    "path": "src/rainbow/agl09e/atarigl.h",
+    "original_sha256": "44e6627cc8979a604ea30cc67a021fbb0e43f68dc33a4c4e566af867f6055b8c",
+    "git_sha256": "44e6627cc8979a604ea30cc67a021fbb0e43f68dc33a4c4e566af867f6055b8c",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/cost-qualification.csv",
+    "path": "src/rainbow/agl09e/cost-qualification.csv",
+    "original_sha256": "f709f90b9aa37e5b7e6cbffc9a676c8b10f97f68693c537a8fa60832e322028f",
+    "git_sha256": "f709f90b9aa37e5b7e6cbffc9a676c8b10f97f68693c537a8fa60832e322028f",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/memory-qualification.csv",
+    "path": "src/rainbow/agl09e/memory-qualification.csv",
+    "original_sha256": "d18e7cca2f1424e8cc3e200c6f53cd06f5d14c7891dcc508ac075e737f80636d",
+    "git_sha256": "d18e7cca2f1424e8cc3e200c6f53cd06f5d14c7891dcc508ac075e737f80636d",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/qualification.csv",
+    "path": "src/rainbow/agl09e/qualification.csv",
+    "original_sha256": "c227f1e1351d37f54f72b197e9c9b9e817fd5fdd3f1ff6fce63c7c55cab4d3e4",
+    "git_sha256": "c227f1e1351d37f54f72b197e9c9b9e817fd5fdd3f1ff6fce63c7c55cab4d3e4",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/timing-qualification.csv",
+    "path": "src/rainbow/agl09e/timing-qualification.csv",
+    "original_sha256": "8eb0aee1336849c2410c1a3cbaf304f869edca9cc493e942896dc097ea54cf3c",
+    "git_sha256": "8eb0aee1336849c2410c1a3cbaf304f869edca9cc493e942896dc097ea54cf3c",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/cost_agl09e.py",
+    "path": "src/rainbow/agl09e/cost_agl09e.py",
+    "original_sha256": "eea59d9436aeaa880768925ce12b1424c2b6245de2dc6ad2e9e626993d5c7132",
+    "git_sha256": "eea59d9436aeaa880768925ce12b1424c2b6245de2dc6ad2e9e626993d5c7132",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/run_rtl.sh",
+    "path": "src/rainbow/agl09e/run_rtl.sh",
+    "original_sha256": "95ffd3337c218151f1441fc8c679f3d6cabe2bda82b173a598752b2520922f36",
+    "git_sha256": "95ffd3337c218151f1441fc8c679f3d6cabe2bda82b173a598752b2520922f36",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/README.md",
+    "path": "src/rainbow/agl09e/README.md",
+    "original_sha256": "f28ec50288bcf79f978b6d71b5a02cae66547b178aa3e78d8166beed411c8c8c",
+    "git_sha256": "f28ec50288bcf79f978b6d71b5a02cae66547b178aa3e78d8166beed411c8c8c",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/rtl/rb_arbiter.v",
+    "path": "src/rainbow/agl09e/rtl/rb_arbiter.v",
+    "original_sha256": "94ae79d92219805a837cb57bb52176c91df433ef193d4df52581208e782ab91c",
+    "git_sha256": "94ae79d92219805a837cb57bb52176c91df433ef193d4df52581208e782ab91c",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/rtl/tb_rb_arbiter.v",
+    "path": "src/rainbow/agl09e/rtl/tb_rb_arbiter.v",
+    "original_sha256": "8587c4ad0e6d04bef6f2f3b7e024b2d79624d3e27999f5f0f7fea986bf7ed081",
+    "git_sha256": "8587c4ad0e6d04bef6f2f3b7e024b2d79624d3e27999f5f0f7fea986bf7ed081",
+    "transform": "none"
+  },
+  {
+    "archive": "AtariGL-AGL-09E-Reference-001.zip",
+    "archive_sha256": "9a8191246bb64e308b6306d1f881393c2f8abe1aff58b18f94d8e284687296fa",
+    "source": "AGL-09E/rtl/arbiter-vectors.txt",
+    "path": "src/rainbow/agl09e/rtl/arbiter-vectors.txt",
+    "original_sha256": "7a4b4307f19335ed960f5eded991f1ee6997ef66e730b73b542e4159be56ef46",
+    "git_sha256": "7a4b4307f19335ed960f5eded991f1ee6997ef66e730b73b542e4159be56ef46",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09A-Sprite-Throughput-001.zip",
+    "archive_sha256": "3306641f3fdbfdf62c005d54f844f858023e602306ed23c2db73b7c4786e1c3b",
+    "source": "README.md",
+    "path": "tests/rainbow/rsg09a/README.md",
+    "original_sha256": "d392c2dac0a05ffbbb76a42c391cda10538df257a9e96b5df3a0d67da5229d79",
+    "git_sha256": "d392c2dac0a05ffbbb76a42c391cda10538df257a9e96b5df3a0d67da5229d79",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09A-Sprite-Throughput-001.zip",
+    "archive_sha256": "3306641f3fdbfdf62c005d54f844f858023e602306ed23c2db73b7c4786e1c3b",
+    "source": "atarigl.c",
+    "path": "tests/rainbow/rsg09a/atarigl.c",
+    "original_sha256": "41e4d8d256989731b852671351c844cab8633dedbb476d9c7ef93a2a086d6901",
+    "git_sha256": "41e4d8d256989731b852671351c844cab8633dedbb476d9c7ef93a2a086d6901",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09A-Sprite-Throughput-001.zip",
+    "archive_sha256": "3306641f3fdbfdf62c005d54f844f858023e602306ed23c2db73b7c4786e1c3b",
+    "source": "atarigl.h",
+    "path": "tests/rainbow/rsg09a/atarigl.h",
+    "original_sha256": "44e6627cc8979a604ea30cc67a021fbb0e43f68dc33a4c4e566af867f6055b8c",
+    "git_sha256": "44e6627cc8979a604ea30cc67a021fbb0e43f68dc33a4c4e566af867f6055b8c",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09A-Sprite-Throughput-001.zip",
+    "archive_sha256": "3306641f3fdbfdf62c005d54f844f858023e602306ed23c2db73b7c4786e1c3b",
+    "source": "rsg09a.c",
+    "path": "tests/rainbow/rsg09a/rsg09a.c",
+    "original_sha256": "2d03bdab237a5054b216f18c5c5494d02761a948b0c6dd53c302dfa00b391ebe",
+    "git_sha256": "2d03bdab237a5054b216f18c5c5494d02761a948b0c6dd53c302dfa00b391ebe",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09A-Sprite-Throughput-001.zip",
+    "archive_sha256": "3306641f3fdbfdf62c005d54f844f858023e602306ed23c2db73b7c4786e1c3b",
+    "source": "rsg09a.h",
+    "path": "tests/rainbow/rsg09a/rsg09a.h",
+    "original_sha256": "e67ac0880ddb3b7cf1024b36cc49c2b995c0535a54d51ca7b7fb4cb51d70dac2",
+    "git_sha256": "e67ac0880ddb3b7cf1024b36cc49c2b995c0535a54d51ca7b7fb4cb51d70dac2",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09A-Sprite-Throughput-001.zip",
+    "archive_sha256": "3306641f3fdbfdf62c005d54f844f858023e602306ed23c2db73b7c4786e1c3b",
+    "source": "test.c",
+    "path": "tests/rainbow/rsg09a/test.c",
+    "original_sha256": "53a362847f9b5353911d0cae1574fe93720fa05ac682f60b285d52f7f87cb210",
+    "git_sha256": "53a362847f9b5353911d0cae1574fe93720fa05ac682f60b285d52f7f87cb210",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09A-Sprite-Throughput-001.zip",
+    "archive_sha256": "3306641f3fdbfdf62c005d54f844f858023e602306ed23c2db73b7c4786e1c3b",
+    "source": "qualify.c",
+    "path": "tests/rainbow/rsg09a/qualify.c",
+    "original_sha256": "9a1b2d178bcb05a66c6c89968e87168687f4899961065a285f1df3f078b7f15c",
+    "git_sha256": "9a1b2d178bcb05a66c6c89968e87168687f4899961065a285f1df3f078b7f15c",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09A-Sprite-Throughput-001.zip",
+    "archive_sha256": "3306641f3fdbfdf62c005d54f844f858023e602306ed23c2db73b7c4786e1c3b",
+    "source": "qualification.csv",
+    "path": "tests/rainbow/rsg09a/qualification.csv.gz",
+    "original_sha256": "e7373ccdf1d0dd8d18159063f155e583204d23d8882c2ed2136ddcd8b4151c3d",
+    "git_sha256": "63cecf3ec26e2014ee458831769d4ba79f1ef0eddb1618bf7e0309a7e6b44c87",
+    "transform": "gzip (reversible)"
+  },
+  {
+    "archive": "Atari-RSG-09B-Atlas-Cache-001.zip",
+    "archive_sha256": "37ff9657b9c0e9fc35fe32bebf8b1118a73eebb37599323649df155bc438116e",
+    "source": "README.md",
+    "path": "tests/rainbow/rsg09b/README.md",
+    "original_sha256": "18ebec9beac3444fb04806385400c0afbcdf729c6ed481a11957332a3b73a8bf",
+    "git_sha256": "18ebec9beac3444fb04806385400c0afbcdf729c6ed481a11957332a3b73a8bf",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09B-Atlas-Cache-001.zip",
+    "archive_sha256": "37ff9657b9c0e9fc35fe32bebf8b1118a73eebb37599323649df155bc438116e",
+    "source": "atarigl.c",
+    "path": "tests/rainbow/rsg09b/atarigl.c",
+    "original_sha256": "41e4d8d256989731b852671351c844cab8633dedbb476d9c7ef93a2a086d6901",
+    "git_sha256": "41e4d8d256989731b852671351c844cab8633dedbb476d9c7ef93a2a086d6901",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09B-Atlas-Cache-001.zip",
+    "archive_sha256": "37ff9657b9c0e9fc35fe32bebf8b1118a73eebb37599323649df155bc438116e",
+    "source": "atarigl.h",
+    "path": "tests/rainbow/rsg09b/atarigl.h",
+    "original_sha256": "44e6627cc8979a604ea30cc67a021fbb0e43f68dc33a4c4e566af867f6055b8c",
+    "git_sha256": "44e6627cc8979a604ea30cc67a021fbb0e43f68dc33a4c4e566af867f6055b8c",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09B-Atlas-Cache-001.zip",
+    "archive_sha256": "37ff9657b9c0e9fc35fe32bebf8b1118a73eebb37599323649df155bc438116e",
+    "source": "rsg09a.c",
+    "path": "tests/rainbow/rsg09b/rsg09a.c",
+    "original_sha256": "2d03bdab237a5054b216f18c5c5494d02761a948b0c6dd53c302dfa00b391ebe",
+    "git_sha256": "2d03bdab237a5054b216f18c5c5494d02761a948b0c6dd53c302dfa00b391ebe",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09B-Atlas-Cache-001.zip",
+    "archive_sha256": "37ff9657b9c0e9fc35fe32bebf8b1118a73eebb37599323649df155bc438116e",
+    "source": "rsg09a.h",
+    "path": "tests/rainbow/rsg09b/rsg09a.h",
+    "original_sha256": "e67ac0880ddb3b7cf1024b36cc49c2b995c0535a54d51ca7b7fb4cb51d70dac2",
+    "git_sha256": "e67ac0880ddb3b7cf1024b36cc49c2b995c0535a54d51ca7b7fb4cb51d70dac2",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09B-Atlas-Cache-001.zip",
+    "archive_sha256": "37ff9657b9c0e9fc35fe32bebf8b1118a73eebb37599323649df155bc438116e",
+    "source": "rsg09b.c",
+    "path": "tests/rainbow/rsg09b/rsg09b.c",
+    "original_sha256": "c1874552437aa031ece3259ce8e4ca9c7dd3559fec6694ca3f3814e2fbccc807",
+    "git_sha256": "c1874552437aa031ece3259ce8e4ca9c7dd3559fec6694ca3f3814e2fbccc807",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09B-Atlas-Cache-001.zip",
+    "archive_sha256": "37ff9657b9c0e9fc35fe32bebf8b1118a73eebb37599323649df155bc438116e",
+    "source": "rsg09b.h",
+    "path": "tests/rainbow/rsg09b/rsg09b.h",
+    "original_sha256": "a719088cfda8040a9f506dcec21db5bf1b9367302b0bad658e09ba5e02a2fd97",
+    "git_sha256": "a719088cfda8040a9f506dcec21db5bf1b9367302b0bad658e09ba5e02a2fd97",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09B-Atlas-Cache-001.zip",
+    "archive_sha256": "37ff9657b9c0e9fc35fe32bebf8b1118a73eebb37599323649df155bc438116e",
+    "source": "test.c",
+    "path": "tests/rainbow/rsg09b/test.c",
+    "original_sha256": "c53d1852cc3658dbd31a15866106aa58a6d86261764db49753a8f66795fd8809",
+    "git_sha256": "c53d1852cc3658dbd31a15866106aa58a6d86261764db49753a8f66795fd8809",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09B-Atlas-Cache-001.zip",
+    "archive_sha256": "37ff9657b9c0e9fc35fe32bebf8b1118a73eebb37599323649df155bc438116e",
+    "source": "qualify.c",
+    "path": "tests/rainbow/rsg09b/qualify.c",
+    "original_sha256": "673697976487ad8526ecf7286993ae8509e93de3d15121c6dc871144c5724912",
+    "git_sha256": "673697976487ad8526ecf7286993ae8509e93de3d15121c6dc871144c5724912",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09B-Atlas-Cache-001.zip",
+    "archive_sha256": "37ff9657b9c0e9fc35fe32bebf8b1118a73eebb37599323649df155bc438116e",
+    "source": "prefetch.c",
+    "path": "tests/rainbow/rsg09b/prefetch.c",
+    "original_sha256": "481d009d4e4be0a2e81d48a049820719238fc372ea0d79656bccac687839b3f7",
+    "git_sha256": "481d009d4e4be0a2e81d48a049820719238fc372ea0d79656bccac687839b3f7",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09B-Atlas-Cache-001.zip",
+    "archive_sha256": "37ff9657b9c0e9fc35fe32bebf8b1118a73eebb37599323649df155bc438116e",
+    "source": "qualification.csv",
+    "path": "tests/rainbow/rsg09b/qualification.csv.gz",
+    "original_sha256": "f76ad975dfbee549e79797cde85152e61ab0023a002fb162785f866b94323157",
+    "git_sha256": "5dd5e70135ecc79dcfa169aee014270a308dd414bb40aa50f0a6d4138b818bd3",
+    "transform": "gzip (reversible)"
+  },
+  {
+    "archive": "Atari-RSG-09B-Atlas-Cache-001.zip",
+    "archive_sha256": "37ff9657b9c0e9fc35fe32bebf8b1118a73eebb37599323649df155bc438116e",
+    "source": "prefetch.csv",
+    "path": "tests/rainbow/rsg09b/prefetch.csv",
+    "original_sha256": "c32d1dd81407aa1ae99aad5d59f614eb7c7f29ddc519d80ece7043f7561a630f",
+    "git_sha256": "c32d1dd81407aa1ae99aad5d59f614eb7c7f29ddc519d80ece7043f7561a630f",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari816-DRAM-Supplier-Qualification-001.zip",
+    "archive_sha256": "86e20acafaa1b020d0544cd75ced4cd33eb8d13f2012ff0e40e1542eae7e9511",
+    "source": "DRAM-QUAL-001/atarigl.h",
+    "path": "tests/rainbow/dram-supplier/atarigl.h",
+    "original_sha256": "44e6627cc8979a604ea30cc67a021fbb0e43f68dc33a4c4e566af867f6055b8c",
+    "git_sha256": "44e6627cc8979a604ea30cc67a021fbb0e43f68dc33a4c4e566af867f6055b8c",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari816-DRAM-Supplier-Qualification-001.zip",
+    "archive_sha256": "86e20acafaa1b020d0544cd75ced4cd33eb8d13f2012ff0e40e1542eae7e9511",
+    "source": "DRAM-QUAL-001/timing.csv",
+    "path": "tests/rainbow/dram-supplier/timing.csv",
+    "original_sha256": "2c0679502917d48e391dac38837bc6becbcd7a139e0c3ead042d1ccb5cd93276",
+    "git_sha256": "2c0679502917d48e391dac38837bc6becbcd7a139e0c3ead042d1ccb5cd93276",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari816-DRAM-Supplier-Qualification-001.zip",
+    "archive_sha256": "86e20acafaa1b020d0544cd75ced4cd33eb8d13f2012ff0e40e1542eae7e9511",
+    "source": "DRAM-QUAL-001/atarigl.c",
+    "path": "tests/rainbow/dram-supplier/atarigl.c",
+    "original_sha256": "41e4d8d256989731b852671351c844cab8633dedbb476d9c7ef93a2a086d6901",
+    "git_sha256": "41e4d8d256989731b852671351c844cab8633dedbb476d9c7ef93a2a086d6901",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari816-DRAM-Supplier-Qualification-001.zip",
+    "archive_sha256": "86e20acafaa1b020d0544cd75ced4cd33eb8d13f2012ff0e40e1542eae7e9511",
+    "source": "DRAM-QUAL-001/qualify.c",
+    "path": "tests/rainbow/dram-supplier/qualify.c",
+    "original_sha256": "95d7684bb96bc73c36aea4582144b0025ea165d317156d6ff7ac18c771c008a9",
+    "git_sha256": "95d7684bb96bc73c36aea4582144b0025ea165d317156d6ff7ac18c771c008a9",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari816-DRAM-Supplier-Qualification-001.zip",
+    "archive_sha256": "86e20acafaa1b020d0544cd75ced4cd33eb8d13f2012ff0e40e1542eae7e9511",
+    "source": "DRAM-QUAL-001/qualify_agl09d.c",
+    "path": "tests/rainbow/dram-supplier/qualify_agl09d.c",
+    "original_sha256": "ab4e6db9e3374edf130d8848b06a26f83908247b3f3836341e52f221a3eeb453",
+    "git_sha256": "ab4e6db9e3374edf130d8848b06a26f83908247b3f3836341e52f221a3eeb453",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari816-DRAM-Supplier-Qualification-001.zip",
+    "archive_sha256": "86e20acafaa1b020d0544cd75ced4cd33eb8d13f2012ff0e40e1542eae7e9511",
+    "source": "DRAM-QUAL-001/README.md",
+    "path": "tests/rainbow/dram-supplier/README.md",
+    "original_sha256": "5292ca71e7458d5e8b59252b2263fc4e9d947cdb7bc6b6dd63a6f270bb412909",
+    "git_sha256": "33c3f627f4771b8dc8e0c0fdd20ddf11ed75b814f96505325f2ca417e7130e2f",
+    "transform": "exclude commercial planning"
+  },
+  {
+    "archive": "Atari-RSG-09A-Page-Arbitration-RTL-001.zip",
+    "archive_sha256": "4901a76c95cb4f282cf03ebb132e179b8d24db9602b1302d580c3963da306dcd",
+    "source": "RSG-09A-RTL/README.md",
+    "path": "rtl/rainbow/page-arbitration/README.md",
+    "original_sha256": "7cfbe13a0aaa21293e81733a54ef5c1efc2f13c16a7802e21d2bbc3af50dce63",
+    "git_sha256": "7cfbe13a0aaa21293e81733a54ef5c1efc2f13c16a7802e21d2bbc3af50dce63",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09A-Page-Arbitration-RTL-001.zip",
+    "archive_sha256": "4901a76c95cb4f282cf03ebb132e179b8d24db9602b1302d580c3963da306dcd",
+    "source": "RSG-09A-RTL/run_rtl.sh",
+    "path": "rtl/rainbow/page-arbitration/run_rtl.sh",
+    "original_sha256": "07ee63bae44cabbe877afec28b5c46d860d1bc41928492be55dfb0552625da08",
+    "git_sha256": "07ee63bae44cabbe877afec28b5c46d860d1bc41928492be55dfb0552625da08",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09A-Page-Arbitration-RTL-001.zip",
+    "archive_sha256": "4901a76c95cb4f282cf03ebb132e179b8d24db9602b1302d580c3963da306dcd",
+    "source": "RSG-09A-RTL/generate_vectors.py",
+    "path": "rtl/rainbow/page-arbitration/generate_vectors.py",
+    "original_sha256": "c332b986b7cbd0bc1766bcc66eca712008ffce8a52f047c676a9a0b4973aa354",
+    "git_sha256": "c332b986b7cbd0bc1766bcc66eca712008ffce8a52f047c676a9a0b4973aa354",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09A-Page-Arbitration-RTL-001.zip",
+    "archive_sha256": "4901a76c95cb4f282cf03ebb132e179b8d24db9602b1302d580c3963da306dcd",
+    "source": "RSG-09A-RTL/rtl/random-vectors.txt",
+    "path": "rtl/rainbow/page-arbitration/rtl/random-vectors.txt",
+    "original_sha256": "99c1ca0d7aa59676443f3a1be3f21a8e390f3243c88b95d698098d17445ed92e",
+    "git_sha256": "99c1ca0d7aa59676443f3a1be3f21a8e390f3243c88b95d698098d17445ed92e",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09A-Page-Arbitration-RTL-001.zip",
+    "archive_sha256": "4901a76c95cb4f282cf03ebb132e179b8d24db9602b1302d580c3963da306dcd",
+    "source": "RSG-09A-RTL/rtl/rb_arbiter.v",
+    "path": "rtl/rainbow/page-arbitration/rtl/rb_arbiter.v",
+    "original_sha256": "94ae79d92219805a837cb57bb52176c91df433ef193d4df52581208e782ab91c",
+    "git_sha256": "94ae79d92219805a837cb57bb52176c91df433ef193d4df52581208e782ab91c",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09A-Page-Arbitration-RTL-001.zip",
+    "archive_sha256": "4901a76c95cb4f282cf03ebb132e179b8d24db9602b1302d580c3963da306dcd",
+    "source": "RSG-09A-RTL/rtl/tb_rb_page_arbiter.v",
+    "path": "rtl/rainbow/page-arbitration/rtl/tb_rb_page_arbiter.v",
+    "original_sha256": "e9f46ed7a499fe54b471350ef144ed1f06a0343338ec8bb5b2b5f8574febe45f",
+    "git_sha256": "e9f46ed7a499fe54b471350ef144ed1f06a0343338ec8bb5b2b5f8574febe45f",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09A-Page-Arbitration-RTL-001.zip",
+    "archive_sha256": "4901a76c95cb4f282cf03ebb132e179b8d24db9602b1302d580c3963da306dcd",
+    "source": "RSG-09A-RTL/rtl/rb_page_arbiter.v",
+    "path": "rtl/rainbow/page-arbitration/rtl/rb_page_arbiter.v",
+    "original_sha256": "4144dc1eb6c918e6b27649354c0cffddf3a6f3968e71fe7560bc0b79d101d80f",
+    "git_sha256": "4144dc1eb6c918e6b27649354c0cffddf3a6f3968e71fe7560bc0b79d101d80f",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RSG-09A-Page-Arbitration-RTL-001.zip",
+    "archive_sha256": "4901a76c95cb4f282cf03ebb132e179b8d24db9602b1302d580c3963da306dcd",
+    "source": "RSG-09A-RTL/rtl/directed-vectors.txt",
+    "path": "rtl/rainbow/page-arbitration/rtl/directed-vectors.txt",
+    "original_sha256": "117920accdd0899cbe9f90dbcd94ce3ad6efe40f6900deac20089182f3efa6c8",
+    "git_sha256": "117920accdd0899cbe9f90dbcd94ce3ad6efe40f6900deac20089182f3efa6c8",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RAINBOW-DRAM-Controller-RTL-001.zip",
+    "archive_sha256": "5f8a09e1f81e531d55b295d394989b71ad30bed99748151b559e86bfb4df3e82",
+    "source": "RSG-DRAM-RTL/run_rtl.sh",
+    "path": "rtl/rainbow/dram-controller/run_rtl.sh",
+    "original_sha256": "5a836491493958aee544fec99f968b537b27df63f268487e0cee3d91b64c2e82",
+    "git_sha256": "5a836491493958aee544fec99f968b537b27df63f268487e0cee3d91b64c2e82",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RAINBOW-DRAM-Controller-RTL-001.zip",
+    "archive_sha256": "5f8a09e1f81e531d55b295d394989b71ad30bed99748151b559e86bfb4df3e82",
+    "source": "RSG-DRAM-RTL/rtl/tb_rb_memory_system.v",
+    "path": "rtl/rainbow/dram-controller/rtl/tb_rb_memory_system.v",
+    "original_sha256": "bdb8378dd9f9a96180d64a47d5b967085524a04089edd99611452a993270b488",
+    "git_sha256": "bdb8378dd9f9a96180d64a47d5b967085524a04089edd99611452a993270b488",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RAINBOW-DRAM-Controller-RTL-001.zip",
+    "archive_sha256": "5f8a09e1f81e531d55b295d394989b71ad30bed99748151b559e86bfb4df3e82",
+    "source": "RSG-DRAM-RTL/rtl/rb_memory_system.v",
+    "path": "rtl/rainbow/dram-controller/rtl/rb_memory_system.v",
+    "original_sha256": "cc0d89b613827fe0db15ee079408c6965d4a45de831b43896a5bd1cee072bb4d",
+    "git_sha256": "cc0d89b613827fe0db15ee079408c6965d4a45de831b43896a5bd1cee072bb4d",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RAINBOW-DRAM-Controller-RTL-001.zip",
+    "archive_sha256": "5f8a09e1f81e531d55b295d394989b71ad30bed99748151b559e86bfb4df3e82",
+    "source": "RSG-DRAM-RTL/rtl/rb_dram_page.v",
+    "path": "rtl/rainbow/dram-controller/rtl/rb_dram_page.v",
+    "original_sha256": "ec7b5f690f9eac2a85115084fd50042f8d89ce706ee080797978d94e4bc10f16",
+    "git_sha256": "ec7b5f690f9eac2a85115084fd50042f8d89ce706ee080797978d94e4bc10f16",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RAINBOW-DRAM-Controller-RTL-001.zip",
+    "archive_sha256": "5f8a09e1f81e531d55b295d394989b71ad30bed99748151b559e86bfb4df3e82",
+    "source": "RSG-DRAM-RTL/rtl/rb_page_arbiter.v",
+    "path": "rtl/rainbow/dram-controller/rtl/rb_page_arbiter.v",
+    "original_sha256": "4144dc1eb6c918e6b27649354c0cffddf3a6f3968e71fe7560bc0b79d101d80f",
+    "git_sha256": "4144dc1eb6c918e6b27649354c0cffddf3a6f3968e71fe7560bc0b79d101d80f",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RAINBOW-DRAM-Controller-RTL-001.zip",
+    "archive_sha256": "5f8a09e1f81e531d55b295d394989b71ad30bed99748151b559e86bfb4df3e82",
+    "source": "RSG-DRAM-RTL/rtl/fpm_dram_model.v",
+    "path": "rtl/rainbow/dram-controller/rtl/fpm_dram_model.v",
+    "original_sha256": "01096f8e4ec4027cee9eda4bc85dcd5ce3bfb09554f9e88ae72f7337ea529db5",
+    "git_sha256": "01096f8e4ec4027cee9eda4bc85dcd5ce3bfb09554f9e88ae72f7337ea529db5",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RAINBOW-DRAM-Controller-RTL-001.zip",
+    "archive_sha256": "5f8a09e1f81e531d55b295d394989b71ad30bed99748151b559e86bfb4df3e82",
+    "source": "RSG-DRAM-RTL/README.md",
+    "path": "rtl/rainbow/dram-controller/README.md",
+    "original_sha256": "1c21094edd96d071ea5823299f2cf0e2bd29ce24eb4ad1a894bab5ef5edf08a0",
+    "git_sha256": "1c21094edd96d071ea5823299f2cf0e2bd29ce24eb4ad1a894bab5ef5edf08a0",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RAINBOW-DRAM-Handoff-RTL-001.zip",
+    "archive_sha256": "57fc5ad9204abd80c12a330705b0ba2b751799cb0845a9d6c14fd86aad4a00f2",
+    "source": "RSG-DRAM-HANDOFF/run_rtl.sh",
+    "path": "rtl/rainbow/dram-handoff/run_rtl.sh",
+    "original_sha256": "88228b81050127fd9a5ebe42bcb2fcf0e34b1796797f75a03e6498dc44839a53",
+    "git_sha256": "88228b81050127fd9a5ebe42bcb2fcf0e34b1796797f75a03e6498dc44839a53",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RAINBOW-DRAM-Handoff-RTL-001.zip",
+    "archive_sha256": "57fc5ad9204abd80c12a330705b0ba2b751799cb0845a9d6c14fd86aad4a00f2",
+    "source": "RSG-DRAM-HANDOFF/rtl/tb_rb_memory_handoff.v",
+    "path": "rtl/rainbow/dram-handoff/rtl/tb_rb_memory_handoff.v",
+    "original_sha256": "0b105b04f9e5198573634c57cb560543ce0ebfa0733cf4e15e3026defd1dd464",
+    "git_sha256": "0b105b04f9e5198573634c57cb560543ce0ebfa0733cf4e15e3026defd1dd464",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RAINBOW-DRAM-Handoff-RTL-001.zip",
+    "archive_sha256": "57fc5ad9204abd80c12a330705b0ba2b751799cb0845a9d6c14fd86aad4a00f2",
+    "source": "RSG-DRAM-HANDOFF/rtl/tb_rb_memory_system.v",
+    "path": "rtl/rainbow/dram-handoff/rtl/tb_rb_memory_system.v",
+    "original_sha256": "bdb8378dd9f9a96180d64a47d5b967085524a04089edd99611452a993270b488",
+    "git_sha256": "bdb8378dd9f9a96180d64a47d5b967085524a04089edd99611452a993270b488",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RAINBOW-DRAM-Handoff-RTL-001.zip",
+    "archive_sha256": "57fc5ad9204abd80c12a330705b0ba2b751799cb0845a9d6c14fd86aad4a00f2",
+    "source": "RSG-DRAM-HANDOFF/rtl/rb_dram_handoff.v",
+    "path": "rtl/rainbow/dram-handoff/rtl/rb_dram_handoff.v",
+    "original_sha256": "48bd62080c75e33f09d73003af3d91ea5f616b98e21159298ba0282baa7fa439",
+    "git_sha256": "48bd62080c75e33f09d73003af3d91ea5f616b98e21159298ba0282baa7fa439",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RAINBOW-DRAM-Handoff-RTL-001.zip",
+    "archive_sha256": "57fc5ad9204abd80c12a330705b0ba2b751799cb0845a9d6c14fd86aad4a00f2",
+    "source": "RSG-DRAM-HANDOFF/rtl/rb_memory_system.v",
+    "path": "rtl/rainbow/dram-handoff/rtl/rb_memory_system.v",
+    "original_sha256": "cc0d89b613827fe0db15ee079408c6965d4a45de831b43896a5bd1cee072bb4d",
+    "git_sha256": "cc0d89b613827fe0db15ee079408c6965d4a45de831b43896a5bd1cee072bb4d",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RAINBOW-DRAM-Handoff-RTL-001.zip",
+    "archive_sha256": "57fc5ad9204abd80c12a330705b0ba2b751799cb0845a9d6c14fd86aad4a00f2",
+    "source": "RSG-DRAM-HANDOFF/rtl/rb_dram_page.v",
+    "path": "rtl/rainbow/dram-handoff/rtl/rb_dram_page.v",
+    "original_sha256": "ec7b5f690f9eac2a85115084fd50042f8d89ce706ee080797978d94e4bc10f16",
+    "git_sha256": "ec7b5f690f9eac2a85115084fd50042f8d89ce706ee080797978d94e4bc10f16",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RAINBOW-DRAM-Handoff-RTL-001.zip",
+    "archive_sha256": "57fc5ad9204abd80c12a330705b0ba2b751799cb0845a9d6c14fd86aad4a00f2",
+    "source": "RSG-DRAM-HANDOFF/rtl/rb_memory_handoff.v",
+    "path": "rtl/rainbow/dram-handoff/rtl/rb_memory_handoff.v",
+    "original_sha256": "508be1d3a89d47a7ea1fb432c035f17915c5ced84280db80f1c9bf42bdde27c1",
+    "git_sha256": "508be1d3a89d47a7ea1fb432c035f17915c5ced84280db80f1c9bf42bdde27c1",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RAINBOW-DRAM-Handoff-RTL-001.zip",
+    "archive_sha256": "57fc5ad9204abd80c12a330705b0ba2b751799cb0845a9d6c14fd86aad4a00f2",
+    "source": "RSG-DRAM-HANDOFF/rtl/rb_page_arbiter.v",
+    "path": "rtl/rainbow/dram-handoff/rtl/rb_page_arbiter.v",
+    "original_sha256": "4144dc1eb6c918e6b27649354c0cffddf3a6f3968e71fe7560bc0b79d101d80f",
+    "git_sha256": "4144dc1eb6c918e6b27649354c0cffddf3a6f3968e71fe7560bc0b79d101d80f",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RAINBOW-DRAM-Handoff-RTL-001.zip",
+    "archive_sha256": "57fc5ad9204abd80c12a330705b0ba2b751799cb0845a9d6c14fd86aad4a00f2",
+    "source": "RSG-DRAM-HANDOFF/rtl/fpm_dram_model.v",
+    "path": "rtl/rainbow/dram-handoff/rtl/fpm_dram_model.v",
+    "original_sha256": "01096f8e4ec4027cee9eda4bc85dcd5ce3bfb09554f9e88ae72f7337ea529db5",
+    "git_sha256": "01096f8e4ec4027cee9eda4bc85dcd5ce3bfb09554f9e88ae72f7337ea529db5",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RAINBOW-DRAM-Handoff-RTL-001.zip",
+    "archive_sha256": "57fc5ad9204abd80c12a330705b0ba2b751799cb0845a9d6c14fd86aad4a00f2",
+    "source": "RSG-DRAM-HANDOFF/rtl/rb_handoff_arbiter.v",
+    "path": "rtl/rainbow/dram-handoff/rtl/rb_handoff_arbiter.v",
+    "original_sha256": "a786d3bfbf461be7d5102aeabe14c55dc5e2b6d9403fa244fbe539d746b6f5e9",
+    "git_sha256": "a786d3bfbf461be7d5102aeabe14c55dc5e2b6d9403fa244fbe539d746b6f5e9",
+    "transform": "none"
+  },
+  {
+    "archive": "Atari-RAINBOW-DRAM-Handoff-RTL-001.zip",
+    "archive_sha256": "57fc5ad9204abd80c12a330705b0ba2b751799cb0845a9d6c14fd86aad4a00f2",
+    "source": "RSG-DRAM-HANDOFF/README.md",
+    "path": "rtl/rainbow/dram-handoff/README.md",
+    "original_sha256": "22cb504e3bd1db02be4752c13f3436e4300cf0ccb70706863807035b4b37f5c4",
+    "git_sha256": "22cb504e3bd1db02be4752c13f3436e4300cf0ccb70706863807035b4b37f5c4",
+    "transform": "none"
+  }
+]

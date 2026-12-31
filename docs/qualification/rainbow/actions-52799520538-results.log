@@ -1,0 +1,151 @@
+Selected qualification lines from GitHub Actions run 52799520538, job 163433104149, attempt 1; complete run: https://github.com/egtschopp/Atari8x6/actions/runs/52799520538
+Tested commit: 8e3875a93122b4eeeb7f70aa1a5b76a7f5522fc9
+2026-12-30T20:45:09.4556169Z Icarus Verilog version 12.0 (stable) ()
+2026-12-30T20:45:09.5057769Z gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+2026-12-30T20:45:12.3436796Z PASS: packed and padded indexed surfaces
+2026-12-30T20:45:12.4070764Z PASS: RGB555 stride, capacity, both overflow checks and preservation
+2026-12-30T20:45:12.4071337Z PASS: validation, overflow and unchanged descriptor
+2026-12-30T20:45:12.4071853Z PASS: independent contexts, binding, unbinding, no pixel writes
+2026-12-30T20:45:12.4072516Z PASS test_agl01.c
+2026-12-30T20:45:12.4072956Z PASS: INDEX4 all 256 pairs, neighbor, odd-width and padding
+2026-12-30T20:45:12.4073336Z PASS: INDEX8 all 256 values, row addressing, padding and guards
+2026-12-30T20:45:12.4073729Z PASS: RGB555 all 32,768 values, little-endian, reserved bit, guards
+2026-12-30T20:45:12.4074275Z PASS: all formats reject bounds, bad colors, null arguments; no writes on errors
+2026-12-30T20:45:12.4074871Z PASS test_agl02a.c
+2026-12-30T20:45:12.4728251Z PASS: 109350 valid spans byte-for-byte against AGL-02A pixel writes
+2026-12-30T20:45:12.4729024Z PASS: exact INDEX4 edges; odd widths, strides, padding and guard bytes
+2026-12-30T20:45:12.4729578Z PASS: zero lengths, bounds, huge lengths, colors, missing targets; no partial writes
+2026-12-30T20:45:12.4730407Z PASS test_agl02b.c
+2026-12-30T20:45:12.5538932Z PASS: 107163 endpoint/format/color/stride cases against rational oracle and reversal
+2026-12-30T20:45:12.5539446Z PASS: all octants, axis and single-pixel lines, exact example, padding and guards
+2026-12-30T20:45:12.5540005Z PASS: invalid endpoints/colors, extreme coordinates, null and unbound contexts; no partial writes
+2026-12-30T20:45:12.5542898Z PASS test_agl02c.c
+2026-12-30T20:45:12.6443125Z PASS: 122472 rectangle/format/color/stride cases against pixel oracle
+2026-12-30T20:45:12.6443645Z PASS: outlines, fills, single rows/columns/pixels, exact packed bytes, padding and guards
+2026-12-30T20:45:12.6444297Z PASS: invalid bounds/dimensions/colors, extreme sizes, null and unbound contexts; no partial writes
+2026-12-30T20:45:12.6445123Z PASS test_agl02d.c
+2026-12-30T20:45:12.8401676Z PASS: 490776 line, 549120 rectangle and 75504 span cases against pixel oracle
+2026-12-30T20:45:12.8402387Z PASS: clip state, single-pixel and empty draws, raw reads, invalid inputs, padding and guards
+2026-12-30T20:45:12.8404649Z PASS: LONG_MIN/LONG_MAX lines, huge rectangles and overflow rejection
+2026-12-30T20:45:12.8405256Z PASS test_agl02e.c
+2026-12-30T20:45:12.9360069Z PASS: all 32,768 RGB555 component combinations and palette words
+2026-12-30T20:45:12.9360667Z PASS: all 256 flat/banked aliases, exact byte layout, reserved bit, guards, atomic errors
+2026-12-30T20:45:12.9361359Z PASS: all 256 bank/index combinations and all 256 INDEX8 indices; live shared and independent palettes
+2026-12-30T20:45:12.9362045Z PASS: palette binding, direct color, raw reads, clipping-independent lookup, unchanged pixel storage
+2026-12-30T20:45:12.9363012Z PASS test_agl03a.c
+2026-12-30T20:45:13.0378580Z PASS: 1224 packed import/export round trips and 2448 clear cases
+2026-12-30T20:45:13.0379408Z PASS: layout overflow, odd widths, raw/reserved bits, row padding, guards, clip and palette preservation
+2026-12-30T20:45:13.0379895Z PASS: error atomicity, null and undersized buffers, identical base rejection
+2026-12-30T20:45:13.0380495Z PASS test_agl03b.c
+2026-12-30T20:45:13.2928320Z PASS: 1245720 opaque and 1245720 keyed blits against original-pixel snapshot oracle
+2026-12-30T20:45:13.2929521Z PASS: all overlap directions, clipping/source offsets, nibble alignment, reserved bit, padding and guards
+2026-12-30T20:45:13.2930233Z PASS: raw key/zero, palette binding, strict errors, invalid source and dimensions, atomic rejection
+2026-12-30T20:45:13.2930926Z PASS test_agl04.c
+2026-12-30T20:45:13.3531909Z PASS test_agl05a.c
+2026-12-30T20:45:13.4469629Z PASS test_agl05b.c
+2026-12-30T20:45:13.7140306Z PASS test_agl05c.c
+2026-12-30T20:45:13.8041961Z PASS test_agl05d.c
+2026-12-30T20:45:13.9415012Z PASS test_agl05e.c
+2026-12-30T20:45:14.1236426Z PASS test_agl05f.c
+2026-12-30T20:45:14.2146271Z PASS test_agl05g.c
+2026-12-30T20:45:14.3200199Z PASS test_agl06a.c
+2026-12-30T20:45:14.4620911Z PASS test_agl06b.c
+2026-12-30T20:45:14.6402505Z PASS test_agl06c.c
+2026-12-30T20:45:14.7269066Z PASS test_agl06d.c
+2026-12-30T20:45:14.8359296Z PASS test_agl07.c
+2026-12-30T20:45:14.9900314Z PASS test_agl08a.c
+2026-12-30T20:45:15.1740785Z PASS test_agl08b.c
+2026-12-30T20:45:15.3553209Z PASS test_agl08c.c
+2026-12-30T20:45:15.4811048Z PASS test_agl08d.c
+2026-12-30T20:45:15.6431372Z PASS test_agl08e.c
+2026-12-30T20:45:15.7446502Z PASS test_agl09a.c
+2026-12-30T20:45:15.8784174Z PASS test_agl09b.c
+2026-12-30T20:45:16.0297362Z PASS test_agl09c.c
+2026-12-30T20:45:16.1332284Z PASS test_agl09d.c
+2026-12-30T20:45:16.1906200Z PASS test_agl09e.c
+2026-12-30T20:45:16.2933149Z PASS AGL-09E timing CSV exact
+2026-12-30T20:45:16.3101956Z PASS AGL-09E cost CSV exact
+2026-12-30T20:45:17.6467987Z RSG-09A: 3000 packed trace cases, 2000 stress profiles, directed checks PASS
+2026-12-30T20:45:17.6468548Z PASS rsg09a tests
+2026-12-30T20:45:19.2691481Z PASS rsg09a qualification CSV exact
+2026-12-30T20:45:20.7200972Z RSG-09B: 2112 atlas configurations, byte permutation, cache conflict, LRU, warm/reset and split checks PASS
+2026-12-30T20:45:20.7201622Z PASS rsg09b tests
+2026-12-30T20:45:29.2137451Z PASS rsg09b qualification CSV exact
+2026-12-30T20:45:30.8822161Z PASS rsg09b prefetch CSV exact
+2026-12-30T20:45:32.1634818Z PASS DRAM supplier timing CSV exact
+2026-12-30T20:45:32.1798671Z warning: Some design elements have no explicit time unit and/or
+2026-12-30T20:45:32.1799805Z        : Affected design elements are:
+2026-12-30T20:45:32.1800266Z        :   -- module rb_arbiter declared here: rtl/rb_arbiter.v:5
+2026-12-30T20:45:32.2409284Z PASS: 16384 RTL vectors
+2026-12-30T20:45:32.2409622Z rtl/tb_rb_arbiter.v:28: $finish called at 163850000 (1ps)
+2026-12-30T20:45:32.2564384Z warning: Some design elements have no explicit time unit and/or
+2026-12-30T20:45:32.2565083Z        : Affected design elements are:
+2026-12-30T20:45:32.2565406Z        :   -- module rb_arbiter declared here: rtl/rb_arbiter.v:5
+2026-12-30T20:45:32.2618803Z VCD info: dumpfile rainbow_page_arbiter.vcd opened for output.
+2026-12-30T20:45:32.2619303Z PASS: 49 page-aware RTL vectors and original round-robin comparisons
+2026-12-30T20:45:32.2619782Z rtl/tb_rb_page_arbiter.v:81: $finish called at 2476000 (1ps)
+2026-12-30T20:45:32.4234280Z PASS: 16384 page-aware RTL vectors and original round-robin comparisons
+2026-12-30T20:45:32.4235192Z rtl/tb_rb_page_arbiter.v:81: $finish called at 819226000 (1ps)
+2026-12-30T20:45:32.4235681Z Waveform: rainbow_page_arbiter.vcd
+2026-12-30T20:45:32.7398228Z PASS: 100us startup and 8 RAS-only initialization cycles
+2026-12-30T20:45:32.7398699Z PASS: 15 directed data/timing checks plus 2 contending clients
+2026-12-30T20:45:32.7399358Z Observed directed accept spacing min=200 ns max=350 ns
+2026-12-30T20:45:32.7399723Z PASS: 400 read transactions across periodic refresh
+2026-12-30T20:45:32.7400153Z PASS: 512 rows refreshed at least twice, max row interval=4096350 ns
+2026-12-30T20:45:32.7400678Z PASS: RAINBOW page controller + arbiter integrated functional checks
+2026-12-30T20:45:32.7401150Z rtl/tb_rb_memory_system.v:141: $finish called at 8294800000 (1ps)
+2026-12-30T20:45:32.7501353Z PASS: 100us startup and 8 RAS-only initialization cycles
+2026-12-30T20:45:32.7502009Z VCD info: dumpfile rainbow_dram.vcd opened for output.
+2026-12-30T20:45:32.7502961Z PASS: 15 directed data/timing checks plus 2 contending clients
+2026-12-30T20:45:32.7503365Z Observed directed accept spacing min=200 ns max=350 ns
+2026-12-30T20:45:32.7503675Z PASS: directed waveform rainbow_dram.vcd
+2026-12-30T20:45:32.7504064Z rtl/tb_rb_memory_system.v:127: $finish called at 111600000 (1ps)
+2026-12-30T20:45:32.7504505Z Waveform: rainbow_dram.vcd
+2026-12-30T20:45:33.0666230Z PASS: 100us startup and 8 RAS-only initialization cycles
+2026-12-30T20:45:33.0666878Z PASS: 15 directed data/timing checks plus 2 contending clients
+2026-12-30T20:45:33.0667309Z Observed directed accept spacing min=200 ns max=350 ns
+2026-12-30T20:45:33.0667843Z PASS: 400 read transactions across periodic refresh
+2026-12-30T20:45:33.0668337Z PASS: 512 rows refreshed at least twice, max row interval=4096350 ns
+2026-12-30T20:45:33.0668813Z PASS: RAINBOW page controller + arbiter integrated functional checks
+2026-12-30T20:45:33.0669336Z rtl/tb_rb_memory_system.v:141: $finish called at 8294800000 (1ps)
+2026-12-30T20:45:33.4174176Z PASS: 100us startup and 8 RAS-only initialization cycles
+2026-12-30T20:45:33.4175012Z PASS: MODE 0 eight queued same-row reads, spacing 200 ns
+2026-12-30T20:45:33.4175455Z PASS: MODE 0 read/write turnaround and page change
+2026-12-30T20:45:33.4175897Z PASS: MODE 0 graphics-to-CPU completion tags and byte read
+2026-12-30T20:45:33.4176534Z PASS: 21 serial data/timing checks (including preload) plus 2 contending clients
+2026-12-30T20:45:33.4177091Z Serial task accept spacing min=200 ns max=3650 ns (includes intervening groups)
+2026-12-30T20:45:33.4177496Z PASS: 400 read transactions across periodic refresh
+2026-12-30T20:45:33.4177859Z PASS: 512 rows refreshed at least twice, max row interval=4096350 ns
+2026-12-30T20:45:33.4178226Z PASS: MODE 0 integrated checks, chained grants=0
+2026-12-30T20:45:33.4178604Z rtl/tb_rb_memory_handoff.v:264: $finish called at 8294800000 (1ps)
+2026-12-30T20:45:33.7688323Z PASS: 100us startup and 8 RAS-only initialization cycles
+2026-12-30T20:45:33.7689128Z PASS: MODE 1 eight queued same-row reads, spacing 150 ns
+2026-12-30T20:45:33.7689652Z PASS: MODE 1 read/write turnaround and page change
+2026-12-30T20:45:33.7690223Z PASS: MODE 1 graphics-to-CPU completion tags and byte read
+2026-12-30T20:45:33.7690786Z PASS: 21 serial data/timing checks (including preload) plus 2 contending clients
+2026-12-30T20:45:33.7691325Z Serial task accept spacing min=200 ns max=3050 ns (includes intervening groups)
+2026-12-30T20:45:33.7691745Z PASS: 400 read transactions across periodic refresh
+2026-12-30T20:45:33.7692105Z PASS: 512 rows refreshed at least twice, max row interval=4096350 ns
+2026-12-30T20:45:33.7692513Z PASS: MODE 1 integrated checks, chained grants=0
+2026-12-30T20:45:33.7693071Z rtl/tb_rb_memory_handoff.v:264: $finish called at 8294800000 (1ps)
+2026-12-30T20:45:34.1327877Z PASS: 100us startup and 8 RAS-only initialization cycles
+2026-12-30T20:45:34.1328580Z PASS: MODE 2 eight queued same-row reads, spacing 100 ns
+2026-12-30T20:45:34.1329050Z PASS: MODE 2 read/write turnaround and page change
+2026-12-30T20:45:34.1329526Z PASS: MODE 2 graphics-to-CPU completion tags and byte read
+2026-12-30T20:45:34.1330101Z PASS: 21 serial data/timing checks (including preload) plus 2 contending clients
+2026-12-30T20:45:34.1330606Z Serial task accept spacing min=200 ns max=2650 ns (includes intervening groups)
+2026-12-30T20:45:34.1331057Z PASS: 400 read transactions across periodic refresh
+2026-12-30T20:45:34.1461273Z PASS: 512 rows refreshed at least twice, max row interval=4096350 ns
+2026-12-30T20:45:34.1461736Z PASS: MODE 2 integrated checks, chained grants=8
+2026-12-30T20:45:34.1462122Z rtl/tb_rb_memory_handoff.v:264: $finish called at 8294800000 (1ps)
+2026-12-30T20:45:34.1462695Z PASS: 100us startup and 8 RAS-only initialization cycles
+2026-12-30T20:45:34.1463171Z VCD info: dumpfile rainbow_handoff.vcd opened for output.
+2026-12-30T20:45:34.1463512Z PASS: MODE 2 eight queued same-row reads, spacing 100 ns
+2026-12-30T20:45:34.1463832Z PASS: MODE 2 read/write turnaround and page change
+2026-12-30T20:45:34.1464187Z PASS: MODE 2 graphics-to-CPU completion tags and byte read
+2026-12-30T20:45:34.1464855Z PASS: 21 serial data/timing checks (including preload) plus 2 contending clients
+2026-12-30T20:45:34.1465412Z Serial task accept spacing min=200 ns max=2650 ns (includes intervening groups)
+2026-12-30T20:45:34.1465991Z PASS: directed waveform rainbow_handoff.vcd
+2026-12-30T20:45:34.1466387Z rtl/tb_rb_memory_handoff.v:248: $finish called at 111500000 (1ps)
+2026-12-30T20:45:34.1466938Z Waveform: rainbow_handoff.vcd (MODE 2)
+2026-12-30T20:45:34.3377946Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,13 @@
+# Engineering document index
+
+**Authority:** Git on `main` is authoritative for the migrated RAINBOW engineering artifacts below from the verified handoff. Source Library checkpoint revision 64 was the migration input; revision 74 was the pre-handoff checkpoint. The full product BOM, unimported planning, historical source archives and other engineering work remain in Library. Do not maintain competing editable copies.
+
+| Artifact | Paths | Source baseline | Status |
+|---|---|---|---|
+| RAINBOW Lite working design and qualification requirements | [RAINBOW baseline 0.1](hardware/atari826/specifications/RAINBOW-baseline-0.1.md) | Product BOM baseline rev 64 | Authoritative working engineering specification; provisional capabilities remain provisional |
+| RAINBOW qualification history and verification | [Qualification](qualification/rainbow/README.md) | Rev 64 and original version-0 packages | Preserved historical evidence plus verified Actions results |
+| AtariGL reference | [src/rainbow/agl09e](../src/rainbow/agl09e) | AGL-09E version 0 | Authoritative cumulative reference/control baseline; 31/31 C suites passed |
+| Synthetic studies | [tests/rainbow](../tests/rainbow) | RSG-09A, RSG-09B, DRAM supplier v0 | Frozen imported controls; reports reproduced exactly |
+| Arbitration, integrated memory and handoff modes | [rtl/rainbow](../rtl/rainbow) | Original version-0 RTL packages | Functional RTL qualification passed; hardware timing/area/cost not qualified |
+
+Qualified implementation and test commit: [`8e3875a93122b4eeeb7f70aa1a5b76a7f5522fc9`](https://github.com/egtschopp/Atari8x6/commit/8e3875a93122b4eeeb7f70aa1a5b76a7f5522fc9); [Actions run 52799520538](https://github.com/egtschopp/Atari8x6/actions/runs/52799520538). Preserve the original source and control artifacts in Git history; future engineering changes to the migrated scope occur in Git with associated tests and documentation. No new machine profile, product or design revision is implied. Earlier Library archive copies are immutable historical snapshots for the migrated content; unrelated portions remain authoritative in Library.
