@@ -1,0 +1,27 @@
+name: RAINBOW PHI2 RDY bridge qualification
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'rtl/rainbow/cpu-bridge/**'
+      - 'tests/rainbow/cpu-bridge/**'
+      - '.github/workflows/rainbow-cpu-bridge.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bridge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+      - name: Bridge integration and contract-boundary sweep
+        run: set -o pipefail; sh tests/rainbow/cpu-bridge/run.sh | tee bridge.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rainbow-cpu-bridge
+          path: bridge.log

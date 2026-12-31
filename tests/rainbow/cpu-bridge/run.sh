@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+base=../../../rtl/rainbow
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT HUP INT TERM
+for boundary in 0 1; do
+  for offset in 0 7 19 33; do
+    iverilog -g2012 -Wall -s tb_cpu_bridge -Ptb_cpu_bridge.OFFSET=$offset -Ptb_cpu_bridge.BOUNDARY=$boundary -o "$tmp/sim" \
+      "$base/dram-handoff/rtl/rb_handoff_arbiter.v" "$base/dram-handoff/rtl/rb_dram_handoff.v" \
+      "$base/dram-handoff/rtl/rb_memory_handoff.v" "$base/dram-handoff/rtl/fpm_dram_model.v" \
+      "$base/cpu-bridge/rtl/rb_cpu_bridge.v" "$base/cpu-bridge/rtl/tb_cpu_bridge.v"
+    vvp "$tmp/sim"
+  done
+done
