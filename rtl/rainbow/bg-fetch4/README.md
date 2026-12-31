@@ -66,3 +66,5 @@ reference counts. Deadline measured at native consumer edge, not
 behavioral half-cycle lookup; distinguish successful verification
 from all-scanline deadline success. Compare actual RTL with previous
 batch4 trace-only measurements. No extra engineering workstream.
+
+Measured results: [qualification report](../../../tests/rainbow/bg-native/RESULTS.md).
