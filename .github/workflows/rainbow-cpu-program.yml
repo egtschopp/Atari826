@@ -1,0 +1,33 @@
+name: RAINBOW Candidate 009 native CPU diagnostic
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'rtl/rainbow/cpu-program/**'
+      - 'tests/rainbow/cpu-program/**'
+      - '.github/workflows/rainbow-cpu-program.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  program:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        warm: [0, 1]
+        offset: [0, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+      - name: Native diagnostic and paired graphics workload
+        run: sh tests/rainbow/cpu-program/run.sh ${{ matrix.warm }} ${{ matrix.offset }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cpu-program-${{ matrix.warm }}-${{ matrix.offset }}
+          path: tests/rainbow/cpu-program/program-*/
