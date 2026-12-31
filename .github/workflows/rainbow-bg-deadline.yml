@@ -1,0 +1,32 @@
+name: RAINBOW background deadline admission qualification
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'rtl/rainbow/bg-deadline/**'
+      - 'tests/rainbow/bg-deadline/**'
+      - '.github/workflows/rainbow-bg-deadline.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        warm: [0, 1]
+        profile: ['4 12', '4 16', '8 12', '8 16', '4 24']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+      - name: Paired deadline scheduling, placement control and candidate 005
+        run: sh tests/rainbow/bg-deadline/run.sh ${{ matrix.warm }} ${{ matrix.profile }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rainbow-deadline-${{ matrix.warm }}-${{ strategy.job-index }}
+          path: tests/rainbow/bg-deadline/profile-*/
