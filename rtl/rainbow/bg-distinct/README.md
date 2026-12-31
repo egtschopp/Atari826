@@ -39,3 +39,5 @@ as in native and overlap qualification. Count actual page-changing gfx
 grants, map/art miss retirements, background completion, early admission,
 CPU worst latency and sprite data. Do not grant any credit for late data.
 Compare exact baseline aggregate with frozen candidate 002.
+
+Measured results: [qualification report](../../../tests/rainbow/bg-distinct/RESULTS.md).
