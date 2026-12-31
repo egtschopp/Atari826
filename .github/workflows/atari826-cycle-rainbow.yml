@@ -1,0 +1,28 @@
+name: Atari 826 CSI-04 native graphics fetch equivalence
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'src/machine/atari826_rainbow.*'
+      - 'tests/machine/*csi04*'
+      - 'tests/machine/test_atari826_rainbow.c'
+      - '.github/workflows/atari826-cycle-rainbow.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  differential:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        warm: [0, 1]
+        profile: [{opt: 0, policy: 0}, {opt: 2, policy: 3}]
+        workload: [{mode: fixed, offset: 0}, {mode: program, offset: 0}, {mode: program, offset: 19}]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Execute native C graphics and compare qualified RTL
+        run: sh tests/machine/run_csi04.sh ${{ matrix.workload.mode }} ${{ matrix.warm }} ${{ matrix.workload.offset }} ${{ matrix.profile.opt }} ${{ matrix.profile.policy }}
