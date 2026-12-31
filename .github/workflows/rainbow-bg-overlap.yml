@@ -1,0 +1,33 @@
+name: RAINBOW overlapped map-decode qualification
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'rtl/rainbow/bg-overlap/**'
+      - 'rtl/rainbow/gfx-lookahead/**'
+      - 'rtl/rainbow/dram-handoff/**'
+      - 'tests/rainbow/bg-overlap/**'
+      - 'tests/rainbow/bg-native/**'
+      - 'tests/rainbow/bg-fetch/**'
+      - 'tests/rainbow/rsg09b/**'
+      - '.github/workflows/rainbow-bg-overlap.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  overlap-bg:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+      - name: Overlapped sequencer and cache qualification
+        run: sh tests/rainbow/bg-overlap/run.sh
+      - name: Archive reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: rainbow-bg-overlap
+          path: tests/rainbow/bg-overlap/overlap-output/
