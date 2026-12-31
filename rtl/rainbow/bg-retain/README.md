@@ -60,3 +60,5 @@ Run sh tests/rainbow/bg-retain/run.sh 32 0 0 (batch retained warm),
 or 32 0 1, 16 16 0/1, 8 24 0/1. Results include total, scene-first
 and following-seven subsets. Preserve original cold-trace suite
 independently.
+
+Measured results: [qualification report](../../../tests/rainbow/bg-retain/RESULTS.md).
