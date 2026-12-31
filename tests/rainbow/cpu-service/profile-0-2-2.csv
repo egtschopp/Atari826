@@ -1,0 +1,6 @@
+case,warm,opt,policy,lines,base_bg_pass,bg_pass,base_bg_done,bg_done,base_sprite_done,sprite_done,base_cpu_min,cpu_min,base_cpu_requests,cpu_requests,base_max_full_ns,max_full_ns,base_visible_grant_ns,visible_grant_ns,base_visible_done_ns,visible_done_ns,base_hard_violations,hard_violations,base_replay_violations,replay_violations,base_due_missed,due_missed,base_max_pending_ns,max_pending_ns,bg_prefix_loss_lines,sprite_loss_lines,cpu_fewer_lines,contract_gain_lines,service_pass,graphics_no_loss
+repeat-cpu400,0,2,2,144,144,144,46512,46512,11520,11520,143,143,20592,20592,1050,1050,800,800,1050,1050,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+distinct-cpu400,0,2,2,144,0,0,33840,33840,0,0,143,143,20592,20592,1050,1050,800,800,1050,1050,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+distinct-cpu800,0,2,2,144,72,72,45423,45558,1032,1032,71,71,10368,10368,900,900,650,650,900,900,0,0,0,0,0,0,350,350,0,0,0,0,1,1
+repeat-cpu800,0,2,2,144,144,144,46512,46512,11520,11520,72,72,10368,10368,900,900,650,650,900,900,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+directed,0,2,2,14,14,14,522,522,0,0,143,143,2002,2002,1050,1050,800,800,1050,1050,0,0,0,0,0,0,0,0,0,0,0,0,1,1

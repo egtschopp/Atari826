@@ -1,0 +1,2 @@
+CPU_CONTRACT serial=1280 reads=640 writes=640 max_grant_ticks=20 max_done_ticks=25 max_read_ticks=24 max_write_ticks=25 gfx_chains=47718
+PASS: 160 refresh phases x four graphics patterns x read/write; byte lanes, held request, bounded response, refresh

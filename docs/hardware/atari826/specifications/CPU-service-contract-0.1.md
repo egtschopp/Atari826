@@ -103,3 +103,7 @@ Conditional no-external-BOM increase: retain 20 MHz, 7 MHz, 512 KiB,
 Candidate 009 two additional tag/release bits and logic remain subject
 to ASIC timing, area, power, yield and historical qualification.
 No external memory/chips added; no physical cost sign-off.
+
+## Qualification result
+
+[Controller stress and full-drain reevaluation](../../../../tests/rainbow/cpu-service/RESULTS.md): service envelope passed in tested cases; OPT2/policy3 recommended for continued 826 engineering, subject to pending physical and native CPU bridge gates. Historical 005 remains frozen comparator.
