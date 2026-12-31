@@ -33,3 +33,5 @@ throughput across both cold/warm. Per-subset flags diagnostic. Not
 continuous frame proof or production CPU bridge. No external BOM line
 added; actual ASIC timing/area/cost unqualified. No baseline promotion
 until performance gates and hardware qualification.
+
+[Measured qualification report](../../../tests/rainbow/bg-bubble/RESULTS.md): functional passes; CPU service gate not met; keep 005 preferred.
