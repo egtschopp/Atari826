@@ -59,6 +59,7 @@ module tb_native;
         .rsp_addr(rsp_addr),.rsp_data(rsp_data),.art_valid(art_valid),.art_data(art_data),
         .art_tile(art_tile),.art_bank(art_bank),.art_pos(art_pos),.art_word(art_word));
 
+    integer map_input;
     integer fd,outf,rc,i,j,l,n,bg_words,period,sprites,width,y,scroll,phase,align,wflag,tiles,atlas,left,right;
     reg [1023:0] input_path,output_path,case_name;
     reg [17:0] words[0:4095];
@@ -206,7 +207,7 @@ module tb_native;
         while(rc==15 && case_name!="END")begin
             if(n<1||n>4096||tiles<1||tiles>63||bg_words>n)$fatal(1,"header");
             for(j=0;j<n;j=j+1)begin rc=$fscanf(fd,"%d %d",words[j],kinds[j]);if(rc!=2)$fatal(1,"trace word");end
-            for(l=0;l<2;l=l+1)for(j=0;j<tiles;j=j+1)begin rc=$fscanf(fd,"%d",map_values[l*64+j]);if(rc!=1)$fatal(1,"map");end
+            for(l=0;l<2;l=l+1)for(j=0;j<tiles;j=j+1)begin rc=$fscanf(fd,"%d",map_input);if(rc!=1)$fatal(1,"map");map_values[l*64+j]=map_input;end
             window;
             rc=$fscanf(fd,"%s %d %d %d %d %d %d %d %d %d %d %d %d %d %d",case_name,sprites,width,period,y,scroll,phase,align,wflag,tiles,atlas,left,right,n,bg_words);
         end
