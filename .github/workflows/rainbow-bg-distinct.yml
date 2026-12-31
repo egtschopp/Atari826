@@ -1,0 +1,35 @@
+name: RAINBOW distinct-art bandwidth profiling
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'rtl/rainbow/bg-distinct/**'
+      - 'tests/rainbow/bg-distinct/**'
+      - '.github/workflows/rainbow-bg-distinct.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {batch: 4, early: 0}
+          - {batch: 4, early: 1}
+          - {batch: 16, early: 1}
+          - {batch: 32, early: 1}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+      - name: Profile identical graphics and CPU workloads
+        run: sh tests/rainbow/bg-distinct/run.sh ${{ matrix.batch }} ${{ matrix.early }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rainbow-profile-${{ matrix.batch }}-${{ matrix.early }}
+          path: tests/rainbow/bg-distinct/profile-${{ matrix.batch }}-${{ matrix.early }}/
