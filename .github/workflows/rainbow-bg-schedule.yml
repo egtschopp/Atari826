@@ -1,0 +1,38 @@
+name: RAINBOW page-aware fetch scheduling qualification
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'rtl/rainbow/bg-schedule/**'
+      - 'tests/rainbow/bg-schedule/**'
+      - '.github/workflows/rainbow-bg-schedule.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {layout: 2, warm: 1, burst: 8}
+          - {layout: 4, warm: 0, burst: 4}
+          - {layout: 4, warm: 1, burst: 4}
+          - {layout: 4, warm: 0, burst: 8}
+          - {layout: 4, warm: 1, burst: 8}
+          - {layout: 4, warm: 0, burst: 16}
+          - {layout: 4, warm: 1, burst: 16}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+      - name: Paired background-first and bounded page-hit scheduling
+        run: sh tests/rainbow/bg-schedule/run.sh ${{ matrix.layout }} ${{ matrix.warm }} ${{ matrix.burst }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rainbow-schedule-${{ matrix.layout }}-${{ matrix.warm }}-${{ matrix.burst }}
+          path: tests/rainbow/bg-schedule/profile-${{ matrix.layout }}-${{ matrix.warm }}-${{ matrix.burst }}/
