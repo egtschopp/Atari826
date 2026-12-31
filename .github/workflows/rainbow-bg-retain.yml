@@ -1,0 +1,37 @@
+name: RAINBOW consecutive scanline map retention
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'rtl/rainbow/bg-retain/**'
+      - 'tests/rainbow/bg-retain/**'
+      - '.github/workflows/rainbow-bg-retain.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {batch: 32, retain: 0, warm: 0}
+          - {batch: 32, retain: 0, warm: 1}
+          - {batch: 16, retain: 16, warm: 0}
+          - {batch: 16, retain: 16, warm: 1}
+          - {batch: 8, retain: 24, warm: 0}
+          - {batch: 8, retain: 24, warm: 1}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+      - name: Qualify map retention and stable tile rows
+        run: sh tests/rainbow/bg-retain/run.sh ${{ matrix.batch }} ${{ matrix.retain }} ${{ matrix.warm }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rainbow-retain-${{ matrix.batch }}-${{ matrix.retain }}-${{ matrix.warm }}
+          path: tests/rainbow/bg-retain/profile-${{ matrix.batch }}-${{ matrix.retain }}-${{ matrix.warm }}/
