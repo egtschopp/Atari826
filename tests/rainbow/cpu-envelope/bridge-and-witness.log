@@ -1,0 +1,16 @@
+ENVELOPE_WITNESS age=8 write=0 grant_ticks=20 done_ticks=26 retire_ticks=25 gfx_grants=4
+ENVELOPE_WITNESS age=8 write=1 grant_ticks=20 done_ticks=26 retire_ticks=25 gfx_grants=4
+ENVELOPE_WITNESS age=7 write=0 grant_ticks=19 done_ticks=25 retire_ticks=24 gfx_grants=4
+ENVELOPE_WITNESS age=7 write=1 grant_ticks=19 done_ticks=25 retire_ticks=24 gfx_grants=4
+ENVELOPE_WITNESS age=8 write=0 grant_ticks=20 done_ticks=26 retire_ticks=25 gfx_grants=4
+ENVELOPE_WITNESS age=8 write=1 grant_ticks=20 done_ticks=26 retire_ticks=25 gfx_grants=4
+ENVELOPE_WITNESS age=7 write=0 grant_ticks=19 done_ticks=25 retire_ticks=24 gfx_grants=4
+ENVELOPE_WITNESS age=7 write=1 grant_ticks=19 done_ticks=25 retire_ticks=24 gfx_grants=4
+RETIRE_BRIDGE early_read=1 offset=0 boundary=0 total=1285 reads=642 writes=643 max_cycles=12 max_read=12 max_write=12 over12=0 controller_ticks=25 phase_bins=160 chains=47783
+RETIRE_BRIDGE early_read=1 offset=7 boundary=0 total=1285 reads=642 writes=643 max_cycles=12 max_read=12 max_write=12 over12=0 controller_ticks=25 phase_bins=160 chains=47736
+RETIRE_BRIDGE early_read=1 offset=19 boundary=0 total=1285 reads=642 writes=643 max_cycles=12 max_read=12 max_write=12 over12=0 controller_ticks=25 phase_bins=160 chains=47720
+RETIRE_BRIDGE early_read=1 offset=33 boundary=0 total=1285 reads=642 writes=643 max_cycles=12 max_read=12 max_write=12 over12=0 controller_ticks=25 phase_bins=160 chains=47713
+RETIRE_BRIDGE early_read=1 offset=0 boundary=1 total=1285 reads=642 writes=643 max_cycles=12 max_read=12 max_write=12 over12=0 controller_ticks=25 phase_bins=160 chains=0
+RETIRE_BRIDGE early_read=1 offset=7 boundary=1 total=1285 reads=642 writes=643 max_cycles=12 max_read=12 max_write=12 over12=0 controller_ticks=25 phase_bins=160 chains=0
+RETIRE_BRIDGE early_read=1 offset=19 boundary=1 total=1285 reads=642 writes=643 max_cycles=12 max_read=12 max_write=12 over12=0 controller_ticks=25 phase_bins=160 chains=0
+RETIRE_BRIDGE early_read=1 offset=33 boundary=1 total=1285 reads=642 writes=643 max_cycles=12 max_read=12 max_write=12 over12=0 controller_ticks=25 phase_bins=160 chains=0
