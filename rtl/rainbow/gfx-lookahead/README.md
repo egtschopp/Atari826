@@ -55,3 +55,6 @@ real CPU bridge, full line engine or complete frame replay.
 
 Until Actions passes, all anticipated timings and coverage are
 qualification requirements, not measured results.
+
+**Functional verification:** see [measured results and provenance](RESULTS.md)
+for the passing candidate source commit. Physical qualification remains open.
