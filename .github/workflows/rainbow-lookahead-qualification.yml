@@ -1,0 +1,29 @@
+name: RAINBOW graphics lookahead qualification
+on:
+  push:
+    branches: [rainbow-lookahead]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rainbow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install simulation dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+          iverilog -V
+      - name: Frozen handoff controller controls
+        run: sh rtl/rainbow/dram-handoff/run_rtl.sh
+      - name: Reconciled C model
+        run: sh tests/rainbow/rtl-timing/run.sh
+      - name: Graphics lookahead integration
+        run: sh rtl/rainbow/gfx-lookahead/run_rtl.sh
+      - name: Archive directed waveform
+        uses: actions/upload-artifact@v4
+        with:
+          name: rainbow-lookahead-waveform
+          path: rtl/rainbow/gfx-lookahead/rainbow_lookahead.vcd
