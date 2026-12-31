@@ -1,0 +1,32 @@
+name: RAINBOW background fetch qualification
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'tests/rainbow/bg-fetch/**'
+      - 'tests/rainbow/rtl-replay/**'
+      - 'tests/rainbow/rtl-timing/**'
+      - 'tests/rainbow/rsg09b/**'
+      - 'rtl/rainbow/dram-handoff/**'
+      - 'rtl/rainbow/gfx-lookahead/**'
+      - '.github/workflows/rainbow-bg-fetch.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  background:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+      - name: Screen then replay background schedules
+        run: sh tests/rainbow/bg-fetch/run.sh
+      - name: Archive background reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: rainbow-background-fetch
+          path: tests/rainbow/bg-fetch/bg-output/
