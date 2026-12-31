@@ -61,7 +61,7 @@ module tb_cpu_bridge;
     integer pattern=0,seq=0,phase,op,i,total=0,reads=0,writes=0;
     integer max_cycles=0,over12=0,max_read=0,max_write=0,chains=0;
     integer grants=0,completions=0,retired=0,visible=0,max_controller=0;
-    integer bins[0:159]; integer covered=0;
+    integer phase_bins[0:159]; integer covered=0;
     reg seen=0,held=0,gfx_granted=0;
     reg [36:0] held_payload;
     wire [36:0] payload={cpu_addr,cpu_write,cpu_lanes,cpu_wdata};
@@ -74,7 +74,7 @@ module tb_cpu_bridge;
             held=cpu_req&&!bridge_grant;held_payload=payload;
             if(cpu_req&&!seen)begin
                 seen=1;visible=0;
-                bins[dut.refresh_ticks]=1;
+                phase_bins[dut.refresh_ticks]=1;
             end
             if(seen)visible=visible+1;
             if(bridge_grant)begin
@@ -158,7 +158,7 @@ module tb_cpu_bridge;
         end
     endtask
     initial begin
-        for(i=0;i<160;i=i+1)bins[i]=0;
+        for(i=0;i<160;i=i+1)phase_bins[i]=0;
         for(i=0;i<262144;i=i+1)memory.mem[i]=16'hb37d ^ i;
         repeat(3)@(negedge clk);reset=0;wait(init_done);
         @(negedge phi2);#0.001;
@@ -173,15 +173,15 @@ module tb_cpu_bridge;
         for(pattern=0;pattern<4;pattern=pattern+1)
             for(op=0;op<2;op=op+1)
                 for(phase=0;phase<160;phase=phase+1)begin
-                    // Phase targets; record actual exposed-request bins.
+                    // Phase targets; record actual exposed-request phase_bins.
                     while(dut.refresh_ticks!=phase)@(negedge clk);
                     @(negedge phi2);#0.001;
                     transfer(19'h20200+phase,op,1,1,phase%2,8'hc3^phase);
                 end
-        for(i=0;i<160;i=i+1)covered=covered+bins[i];
+        for(i=0;i<160;i=i+1)covered=covered+phase_bins[i];
         if(grants!=total||completions!=total||total!=1285||reads!=642||writes!=643)$fatal(1,"coverage");
         if(!BOUNDARY&&!chains)$fatal(1,"graphics chain coverage");
-        $display("BRIDGE offset=%0d boundary=%0d total=%0d reads=%0d writes=%0d max_cycles=%0d max_read=%0d max_write=%0d over12=%0d controller_ticks=%0d bins=%0d chains=%0d",OFFSET,BOUNDARY,total,reads,writes,max_cycles,max_read,max_write,over12,max_controller,covered,chains);
+        $display("BRIDGE offset=%0d boundary=%0d total=%0d reads=%0d writes=%0d max_cycles=%0d max_read=%0d max_write=%0d over12=%0d controller_ticks=%0d phase_bins=%0d chains=%0d",OFFSET,BOUNDARY,total,reads,writes,max_cycles,max_read,max_write,over12,max_controller,covered,chains);
         $display("PASS: functional bridge, exactly-once grants/completions, byte masks, RDY, invalid cycles");
         $finish;
     end
