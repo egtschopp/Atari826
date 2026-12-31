@@ -1,0 +1,219 @@
+`timescale 1ns/1ps
+module tb_native;
+    reg clk=0,reset=1;
+    always #25 clk=~clk;
+    reg cpu_req=0;
+    reg [17:0] cpu_addr=0;
+    wire [2:0] grant,owner,completed_owner,cpu_run;
+    wire ready,done,init_done,complete_now,chain_ok,page_valid,refresh_pending,refresh_overrun;
+    wire [8:0] open_page,refresh_row,dram_addr;
+    wire [3:0] cpu_wait;
+    wire cpu_urgent,cpu_page_hit,ras_n,lcas_n,ucas_n,we_n,oe_n;
+    wire [15:0] rdata,dq;
+    wire gfx_req,src_valid,src_ready,mem_rsp_valid;
+    wire [17:0] gfx_addr,src_addr;
+    wire [15:0] mem_rsp_data;
+    rb_memory_handoff #(.MODE(2)) dut(
+        .clk(clk),.reset(reset),.cpu_req(cpu_req),.cpu_write(1'b0),
+        .cpu_addr(cpu_addr),.cpu_lanes(2'b11),.cpu_wdata(16'b0),
+        .gfx_req(gfx_req),.gfx_write(1'b0),.gfx_addr(gfx_addr),.gfx_wdata(16'b0),
+        .grant(grant),.owner(owner),.ready(ready),.done(done),.init_done(init_done),
+        .complete_now(complete_now),.chain_ok(chain_ok),.completed_owner(completed_owner),
+        .rdata(rdata),.page_valid(page_valid),.open_page(open_page),.refresh_row(refresh_row),
+        .refresh_pending(refresh_pending),.refresh_overrun(refresh_overrun),.cpu_wait(cpu_wait),
+        .cpu_run(cpu_run),.cpu_urgent(cpu_urgent),.cpu_page_hit(cpu_page_hit),
+        .dram_addr(dram_addr),.ras_n(ras_n),.lcas_n(lcas_n),.ucas_n(ucas_n),
+        .we_n(we_n),.oe_n(oe_n),.dq(dq));
+    rb_gfx_lookahead look(.clk(clk),.reset(reset),.src_valid(src_valid),.src_addr(src_addr),
+        .src_ready(src_ready),.gfx_req(gfx_req),.gfx_addr(gfx_addr),.gfx_grant(grant[1]),
+        .done(done),.completed_owner(completed_owner),.rdata(rdata),.rsp_valid(mem_rsp_valid),.rsp_data(mem_rsp_data));
+    fpm_dram_model memory(ras_n,lcas_n,ucas_n,we_n,oe_n,dram_addr,dq);
+    reg start=0,invalidate=0,select_bg=1,spr_valid=0;
+    reg [17:0] mbase=0,abase=0,spr_addr=0;
+    reg [12:0] atlas_tiles=0;
+    reg [6:0] tile_count=0;
+    reg wide_q=0;
+    reg [1:0] first_word=0,last_word=0;
+    wire bg_busy,bg_done,bg_error,bg_valid,bg_art,art_valid;
+    wire [17:0] bg_addr;
+    wire [15:0] art_data;
+    wire [11:0] art_tile;
+    wire [3:0] art_bank;
+    wire [6:0] art_pos;
+    wire [1:0] art_word;
+    wire req_valid=select_bg?bg_valid:spr_valid;
+    wire req_art=select_bg?bg_art:1'b1;
+    wire [17:0] req_addr=select_bg?bg_addr:spr_addr;
+    wire req_ready,rsp_valid,rsp_art,idle,dependency_stall;
+    wire [17:0] rsp_addr;
+    wire [15:0] rsp_data;
+    rb_split_cache cache(.clk(clk),.reset(reset),.invalidate(invalidate),
+        .req_valid(req_valid),.req_art(req_art),.req_addr(req_addr),.req_ready(req_ready),
+        .rsp_valid(rsp_valid),.rsp_art(rsp_art),.rsp_addr(rsp_addr),.rsp_data(rsp_data),
+        .idle(idle),.src_valid(src_valid),.src_addr(src_addr),.src_ready(src_ready),
+        .mem_rsp_valid(mem_rsp_valid),.mem_rsp_data(mem_rsp_data),.dependency_stall(dependency_stall));
+    rb_bg_fetch4 bg(.clk(clk),.reset(reset),.start(start),.map_base(mbase),.row_base(abase),
+        .atlas_tiles(atlas_tiles),.tile_count(tile_count),.wide(wide_q),.first_word(first_word),.last_word(last_word),
+        .busy(bg_busy),.done(bg_done),.error(bg_error),.req_valid(bg_valid),.req_art(bg_art),.req_addr(bg_addr),
+        .req_ready(req_ready&&select_bg),.rsp_valid(rsp_valid&&select_bg),.rsp_art(rsp_art),
+        .rsp_addr(rsp_addr),.rsp_data(rsp_data),.art_valid(art_valid),.art_data(art_data),
+        .art_tile(art_tile),.art_bank(art_bank),.art_pos(art_pos),.art_word(art_word));
+
+    integer fd,outf,rc,i,j,l,n,bg_words,period,sprites,width,y,scroll,phase,align,wflag,tiles,atlas,left,right;
+    reg [1023:0] input_path,output_path,case_name;
+    reg [17:0] words[0:4095];
+    integer kinds[0:4095];
+    reg [15:0] map_values[0:127];
+    integer stage,layer,accepted,retired,spr_sent,art_count,cpu_arrived,cpu_issued,cpu_done;
+    integer finish_tick,max_cpu,chains,eligible,dep,misses,hits,windows=0,tick;
+    integer saved_finish,saved_done,saved_sprite,saved_cpu,saved_pending,saved_hits,saved_misses,saved_chains,saved_dep;
+    reg prev_hold=0,prev_src_hold=0,prev_req_hold=0;
+    reg [17:0] prev_addr,prev_src_addr,prev_req_addr;
+    reg prev_req_art;
+    function [15:0] data_word;
+        input [17:0] a;
+        begin data_word=16'hb37d ^ a[15:0] ^ {14'b0,a[17:16]};end
+    endfunction
+    always @(posedge clk)if(!reset && init_done)begin
+        if(refresh_overrun)$fatal(1,"refresh overrun");
+        if(complete_now && refresh_pending && grant!=0)$fatal(1,"refresh bypass");
+        if(prev_hold && (!gfx_req || gfx_addr!==prev_addr))$fatal(1,"held DRAM address changed");
+        if(prev_src_hold && (!src_valid || src_addr!==prev_src_addr))$fatal(1,"held miss changed");
+        if(prev_req_hold && (!req_valid || req_addr!==prev_req_addr || req_art!==prev_req_art))
+            $fatal(1,"held cache request changed");
+        if(cache.count>2 || (mem_rsp_valid && cache.count==0))$fatal(1,"miss ledger error");
+        if(invalidate && (!idle || req_valid))$fatal(1,"unsafe invalidation");
+        prev_hold<=gfx_req&&!grant[1];prev_addr<=gfx_addr;
+        prev_src_hold<=src_valid&&!src_ready;prev_src_addr<=src_addr;
+        prev_req_hold<=req_valid&&!req_ready;prev_req_addr<=req_addr;prev_req_art<=req_art;
+    end
+    task launch;
+        input integer which;
+        begin
+            layer=which;
+            mbase=18'h00800+which*512;
+            abase=18'h02000+which*8192+align/2+y*atlas*(wflag?4:2);
+            atlas_tiles=atlas;tile_count=tiles;wide_q=wflag;first_word=left;last_word=right;
+            start=1;
+        end
+    endtask
+    task step;
+        input integer t;
+        input measure,arrivals;
+        integer lat,artaddr;
+        reg [15:0] expected_map;
+        begin
+            start=0;
+            if(stage==0)begin launch(0);stage=1;end
+            else if(stage==1 && bg_done)begin
+                if(bg_error)$fatal(1,"layer0 error");
+                launch(1);stage=2;
+            end else if(stage==2 && bg_done)begin
+                if(bg_error)$fatal(1,"layer1 error");
+                stage=3;select_bg=0;
+                if(retired!=bg_words || accepted!=bg_words || !idle)$fatal(1,"background boundary");
+            end
+            spr_valid=stage==3 && spr_sent<n-bg_words;
+            if(spr_valid)spr_addr=words[bg_words+spr_sent];
+            if(arrivals && t%period==0)cpu_arrived=cpu_arrived+1;
+            cpu_req=cpu_issued<cpu_arrived;
+            cpu_addr=18'h10000+(cpu_issued%256);
+            @(posedge clk);
+            if(t==0 && !grant[2])$fatal(1,"refresh alignment");
+            if(measure && dependency_stall)dep=dep+1;
+            if(measure && complete_now && owner[1] && chain_ok && dut.candidate[1])begin
+                eligible=eligible+1;if(!grant[1])$fatal(1,"missed eligible chain");
+            end
+            if(grant[1]&&owner!=0)begin
+                if(!complete_now||!chain_ok)$fatal(1,"unsafe chain");
+                if(measure&&owner[1])chains=chains+1;
+            end
+            if(grant[0])begin
+                if(cpu_issued>=cpu_arrived)$fatal(1,"CPU grant without request");
+                cpu_issued=cpu_issued+1;
+            end
+            if(req_valid && req_ready)begin
+                if(accepted>=n||req_addr!==words[accepted]||req_art!==kinds[accepted][0])
+                    $fatal(1,"request mismatch case=%s index=%0d got=%h/%b expected=%h/%0d",case_name,accepted,req_addr,req_art,words[accepted],kinds[accepted]);
+                accepted=accepted+1;
+                if(!select_bg)spr_sent=spr_sent+1;
+            end
+            if(rsp_valid)begin
+                if(retired>=accepted||rsp_addr!==words[retired]||rsp_art!==kinds[retired][0]||
+                   rsp_data!==memory.mem[words[retired]])$fatal(1,"response mismatch case=%s index=%0d",case_name,retired);
+                if(measure)begin
+                    if(mem_rsp_valid)misses=misses+1;else hits=hits+1;
+                    if(retired+1==n)finish_tick=t;
+                end
+                if(retired<bg_words && rsp_art)begin
+                    if(!art_valid || art_pos>=tiles)$fatal(1,"lost art output");
+                    expected_map=map_values[layer*64+art_pos];
+                    artaddr=abase+expected_map[11:0]*(wflag?4:2)+art_word;
+                    if(art_tile!==expected_map[11:0]||art_bank!==expected_map[15:12]||
+                        art_data!==rsp_data||rsp_addr!=artaddr)$fatal(1,"decode/bank/word mismatch");
+                    art_count=art_count+1;
+                end else if(art_valid)$fatal(1,"unexpected art output");
+                retired=retired+1;
+            end
+            @(negedge clk);
+            if(done && completed_owner[0])begin
+                if(cpu_done>=cpu_issued||rdata!==data_word(18'h10000+cpu_done%256))$fatal(1,"CPU data");
+                lat=t-cpu_done*period;if(measure&&lat>max_cpu)max_cpu=lat;
+                cpu_done=cpu_done+1;
+            end
+        end
+    endtask
+    task window;
+        begin
+            // between windows only; controller idle, no cache traffic.
+            if(!idle||bg_busy||gfx_req)$fatal(1,"undrained window");
+            invalidate=1;@(negedge clk);invalidate=0;
+            for(l=0;l<2;l=l+1)for(j=0;j<tiles;j=j+1)
+                memory.mem[18'h00800+l*512+j]=map_values[l*64+j];
+            stage=0;select_bg=1;start=0;spr_valid=0;accepted=0;retired=0;spr_sent=0;art_count=0;
+            cpu_req=0;cpu_arrived=0;cpu_issued=0;cpu_done=0;finish_tick=0;max_cpu=0;chains=0;eligible=0;dep=0;hits=0;misses=0;
+            while(!(refresh_pending&&owner==0&&ready))@(negedge clk);
+            for(tick=0;tick<1143;tick=tick+1)step(tick,1,1);
+            step(1143,1,0);
+            saved_done=retired;saved_sprite=retired>bg_words?retired-bg_words:0;
+            saved_finish=retired==n?finish_tick:0;saved_cpu=cpu_done;
+            saved_pending=cpu_done<cpu_arrived?1143-cpu_done*period:0;
+            saved_hits=hits;saved_misses=misses;saved_chains=chains;saved_dep=dep;
+            if(saved_done!=hits+misses||chains!=eligible)$fatal(1,"accounting");
+            $fdisplay(outf,"%0s,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d",
+                case_name,sprites,width,n,bg_words,saved_done,saved_sprite,saved_finish*50,saved_cpu,max_cpu*50,saved_pending*50,saved_misses,saved_chains,saved_dep);
+            // Finish the entire native sequence and check all late data;
+            // no more synthetic CPU arrivals, no late credit.
+            tick=1144;
+            while(retired<n || stage!=3 || !idle || cpu_done<cpu_arrived || owner!=0)begin
+                step(tick,0,0);tick=tick+1;
+                if(tick>4000)$fatal(1,"drain timeout");
+            end
+            cpu_req=0;spr_valid=0;start=0;
+            if(accepted!=n||retired!=n||spr_sent!=n-bg_words||
+                art_count!=bg_words-4*tiles)$fatal(1,"full sequence accounting");
+            windows=windows+1;
+        end
+    endtask
+    initial begin
+        if(!$value$plusargs("TRACE=%s",input_path)||!$value$plusargs("OUT=%s",output_path))$fatal(1,"paths");
+        fd=$fopen(input_path,"r");outf=$fopen(output_path,"w");if(!fd||!outf)$fatal(1,"open");
+        $fdisplay(outf,"case,sprites,width,requests,bg_words,completed,sprite_done,finish_ns,cpu_done,max_cpu_ns,pending_ns,misses,chains,dependency_stalls");
+        for(i=0;i<262144;i=i+1)memory.mem[i]=data_word(i);
+        repeat(3)@(negedge clk);reset=0;wait(init_done);@(negedge clk);
+        if(memory.refresh_count!=8)$fatal(1,"startup");
+        rc=$fscanf(fd,"%s %d %d %d %d %d %d %d %d %d %d %d %d %d %d",case_name,sprites,width,period,y,scroll,phase,align,wflag,tiles,atlas,left,right,n,bg_words);
+        while(rc==15 && case_name!="END")begin
+            if(n<1||n>4096||tiles<1||tiles>63||bg_words>n)$fatal(1,"header");
+            for(j=0;j<n;j=j+1)begin rc=$fscanf(fd,"%d %d",words[j],kinds[j]);if(rc!=2)$fatal(1,"trace word");end
+            for(l=0;l<2;l=l+1)for(j=0;j<tiles;j=j+1)begin rc=$fscanf(fd,"%d",map_values[l*64+j]);if(rc!=1)$fatal(1,"map");end
+            window;
+            rc=$fscanf(fd,"%s %d %d %d %d %d %d %d %d %d %d %d %d %d %d",case_name,sprites,width,period,y,scroll,phase,align,wflag,tiles,atlas,left,right,n,bg_words);
+        end
+        if(rc!=15||case_name!="END"||windows!=1022)$fatal(1,"truncated trace/windows=%0d",windows);
+        $fclose(fd);$fclose(outf);
+        $display("PASS: native map/decode/cache replay %0d windows (14 directed tail/clip 8x8/16x16)",windows);
+        $finish;
+    end
+    initial begin #2500000000;$fatal(1,"native watchdog");end
+endmodule

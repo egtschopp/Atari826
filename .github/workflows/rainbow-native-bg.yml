@@ -1,0 +1,32 @@
+name: RAINBOW native map-fetch qualification
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'rtl/rainbow/bg-fetch4/**'
+      - 'rtl/rainbow/gfx-lookahead/**'
+      - 'rtl/rainbow/dram-handoff/**'
+      - 'tests/rainbow/bg-native/**'
+      - 'tests/rainbow/bg-fetch/**'
+      - 'tests/rainbow/rsg09b/**'
+      - '.github/workflows/rainbow-native-bg.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-bg:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+      - name: Native sequencer and cache qualification
+        run: sh tests/rainbow/bg-native/run.sh
+      - name: Archive reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: rainbow-native-bg
+          path: tests/rainbow/bg-native/native-output/
