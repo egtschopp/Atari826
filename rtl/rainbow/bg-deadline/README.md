@@ -35,3 +35,5 @@ completion, and positive sprite throughput, across both cold and warm
 workloads versus preferred baseline. Per-subset flags are diagnostic,
 not a global pass. No continuous-frame or production CPU bridge proof.
 Historical tests preserved. See Actions results.
+
+[Measured qualification report](../../../tests/rainbow/bg-deadline/RESULTS.md): negative performance result; retain candidate 005.
