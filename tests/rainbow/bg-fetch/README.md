@@ -77,3 +77,7 @@ proposed; physical area/timing/yield and actual pipeline cost unqualified.
 screening.csv, generates traces and replays through unchanged RTL.
 One result row per group. GitHub Actions background fetch workflow.
 Measurements pending run; screening is preliminary C only.
+
+**Measured results:** [RESULTS.md](RESULTS.md), [summary.csv](summary.csv)
+record passing source commit and actual RTL metrics. Four-entry batch
+recommended as candidate, not native hardware or universal pass.
