@@ -48,3 +48,5 @@ words increase if it lowers background/CPU service; keep prior
 baseline and document regressions. Build-time caps, not finalized ABI.
 
 Run sh tests/rainbow/bg-schedule/run.sh [layout 2/4] [warm 0/1] [burst 4/8/16].
+
+Measured results: [qualification report](../../../tests/rainbow/bg-schedule/RESULTS.md). **Early scheduling is not recommended for baseline adoption; see paired service regressions.**
