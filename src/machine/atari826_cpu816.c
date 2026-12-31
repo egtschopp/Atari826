@@ -1,0 +1,145 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+#include "atari826_cpu816.h"
+#include <string.h>
+
+enum { FETCH, IMPLIED, IMM_LO, IMM_HI, REP_OPERAND, REP_INTERNAL,
+       LONG_LO, LONG_HI, LONG_BANK, DATA_LO, DATA_HI, BRANCH_OPERAND,
+       BRANCH_INTERNAL };
+enum { START=1, WAIT, RETIRE };
+
+static void launch(a826_cpu816 *p,unsigned state,a826_cpu_kind kind,uint32_t addr,uint8_t value)
+{
+    p->state=state;p->kind=kind;p->address=addr;p->value=value;p->wait_cycles=0;
+    p->pins=(a826_cpu_pins){(uint16_t)addr,(uint8_t)(addr>>16),
+        kind==A826_CPU_OPCODE||kind==A826_CPU_READ||kind==A826_CPU_WRITE,
+        kind==A826_CPU_OPCODE||kind==A826_CPU_OPERAND,kind!=A826_CPU_WRITE,
+        kind!=A826_CPU_INTERNAL&&a826_ram_select(addr)};
+    if(kind!=A826_CPU_INTERNAL&&!p->pins.select_ram)p->error=true;
+}
+static void fetch(a826_cpu816 *p,unsigned state)
+{
+    launch(p,state,state==FETCH?A826_CPU_OPCODE:A826_CPU_OPERAND,p->pc,0);
+}
+static void internal(a826_cpu816 *p,unsigned state)
+{
+    launch(p,state,A826_CPU_INTERNAL,p->pc,0);
+}
+static void nz(a826_cpu816 *p)
+{
+    p->z=p->acc==0;p->n=(p->acc&0x8000)!=0;
+}
+static void finish(a826_cpu816 *p)
+{
+    p->count.instructions++;p->lifetime.instructions++;
+    if(p->run_enable)fetch(p,FETCH);
+    else p->active=false;
+}
+static void start(a826_cpu816 *p)
+{
+    p->pc=0xe000;p->acc=0;p->e=p->m=p->x=true;p->c=p->z=p->n=false;
+    p->count=(a826_cpu_counts){0};p->active=true;fetch(p,FETCH);
+}
+void a826_cpu816_init(a826_cpu816 *p)
+{
+    memset(p,0,sizeof *p);p->pins.rwb=true;
+}
+void a826_cpu816_run(a826_cpu816 *p,bool enable) {p->run_enable=enable;}
+a826_cpu_pins a826_cpu816_pins(const a826_cpu816 *p) {return p->pins;}
+void a826_cpu816_rise(a826_cpu816 *p)
+{
+    if(p->active)p->pins.d=p->kind==A826_CPU_WRITE?p->value:0xff;
+}
+void a826_cpu816_fall(a826_cpu816 *p,bool stall,bool oe,uint8_t data)
+{
+    if(p->pending){p->error=true;return;}
+    if(!p->active){if(p->run_enable)p->pending=START;return;}
+    p->wait_cycles++;p->count.phi2++;p->lifetime.phi2++;
+    if((p->kind==A826_CPU_INTERNAL&&(stall||oe))||
+       ((stall||p->kind==A826_CPU_WRITE)&&oe)){p->error=true;return;}
+    if(stall) {
+        if(p->wait_cycles>=12){p->error=true;return;}
+        p->pending=WAIT;return;
+    }
+    if(p->kind!=A826_CPU_INTERNAL&&p->kind!=A826_CPU_WRITE&&!oe){p->error=true;return;}
+    p->result=data;p->pending=RETIRE;
+}
+static void count_cycle(a826_cpu_counts *s,a826_cpu_kind kind,unsigned cycles)
+{
+    if(kind==A826_CPU_INTERNAL){s->idles++;return;}
+    if(cycles>s->max_cycles)s->max_cycles=cycles;
+    if(kind==A826_CPU_WRITE)s->writes++;
+    else {s->reads++;if(kind==A826_CPU_READ)s->data_reads++;else s->fetches++;}
+}
+void a826_cpu816_commit(a826_cpu816 *p)
+{
+    unsigned action=p->pending;p->pending=0;
+    uint8_t v=p->result;
+    if(action==START){start(p);return;}
+    if(action==WAIT){p->pins.d=(uint8_t)(p->address>>16);return;}
+    if(action!=RETIRE)return;
+    count_cycle(&p->count,p->kind,p->wait_cycles);
+    count_cycle(&p->lifetime,p->kind,p->wait_cycles);
+    p->pins.vda=p->pins.vpa=p->pins.select_ram=false;
+    if(p->kind==A826_CPU_OPCODE||p->kind==A826_CPU_OPERAND)p->pc++;
+    switch(p->state) {
+    case FETCH:
+        p->opcode=v;
+        switch(v) {
+        case 0x18:p->c=false;internal(p,IMPLIED);break;
+        case 0xfb:{bool e=p->e;p->e=p->c;p->c=e;if(p->e)p->m=p->x=true;internal(p,IMPLIED);break;}
+        case 0xc2:fetch(p,REP_OPERAND);break;
+        case 0xa9:case 0x49:case 0xc9:
+            if(p->e||p->m||p->x)p->error=true;
+            else fetch(p,IMM_LO);
+            break;
+        case 0xaf:case 0x8f:
+            if(p->e||p->m||p->x)p->error=true;
+            else fetch(p,LONG_LO);
+            break;
+        case 0xd0:case 0x80:fetch(p,BRANCH_OPERAND);break;
+        /* STP is the diagnostic failure sentinel, not implemented STP. */
+        default:p->error=true;break;
+        }
+        break;
+    case IMPLIED:case REP_INTERNAL:finish(p);break;
+    case REP_OPERAND:
+        if(!p->e){if(v&0x20)p->m=false;if(v&0x10)p->x=false;}
+        internal(p,REP_INTERNAL);break;
+    case IMM_LO:p->lo=v;fetch(p,IMM_HI);break;
+    case IMM_HI:{
+        uint16_t val=(uint16_t)((uint16_t)v<<8)|p->lo;
+        if(p->opcode==0xa9){p->acc=val;nz(p);}
+        else if(p->opcode==0x49){p->acc^=val;nz(p);}
+        else {p->z=p->acc==val;p->c=p->acc>=val;p->n=((uint16_t)(p->acc-val)&0x8000)!=0;}
+        finish(p);break;
+    }
+    case LONG_LO:p->lo=v;fetch(p,LONG_HI);break;
+    case LONG_HI:p->hi=v;fetch(p,LONG_BANK);break;
+    case LONG_BANK:
+        p->bank=v;p->ea=((uint32_t)v<<16)|((uint32_t)p->hi<<8)|p->lo;
+        if(p->ea!=0x020000&&p->ea!=0x020002){p->error=true;break;}
+        launch(p,DATA_LO,p->opcode==0x8f?A826_CPU_WRITE:A826_CPU_READ,p->ea,(uint8_t)p->acc);break;
+    case DATA_LO:
+        if(p->opcode==0xaf)p->lo=v;
+        launch(p,DATA_HI,p->opcode==0x8f?A826_CPU_WRITE:A826_CPU_READ,p->ea+1,(uint8_t)(p->acc>>8));break;
+    case DATA_HI:
+        if(p->opcode==0xaf){
+            p->acc=(uint16_t)((uint16_t)v<<8)|p->lo;nz(p);
+            if(p->acc!=(p->ea==0x020000?0x1234:0xb76e))p->error=true;
+        }
+        finish(p);break;
+    case BRANCH_OPERAND:
+        p->lo=v;
+        if(p->opcode==0x80||!p->z)internal(p,BRANCH_INTERNAL);
+        else finish(p);
+        break;
+    case BRANCH_INTERNAL:
+        p->pc=(uint16_t)(p->pc+(p->lo>=128?(int)p->lo-256:p->lo));
+        if(p->opcode==0x80){
+            if(p->pc!=0xe004||p->acc!=0xb76e||!p->z)p->error=true;
+            p->count.loops++;p->lifetime.loops++;
+        }
+        finish(p);break;
+    default:p->error=true;break;
+    }
+}

@@ -1,0 +1,32 @@
+name: Atari 826 CSI-03 diagnostic microcycle equivalence
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'src/machine/atari826_cpu816.*'
+      - 'src/machine/atari826_bus.*'
+      - 'src/machine/atari826_clock.*'
+      - 'tests/machine/*csi03*'
+      - 'tests/machine/test_atari826_cpu816.c'
+      - '.github/workflows/atari826-cycle-cpu.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        warm: [0, 1]
+        offset: [0, 19]
+        profile:
+          - {opt: 0, policy: 0}
+          - {opt: 2, policy: 3}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: C unit gates and executable RTL/C differential
+        run: sh tests/machine/run_csi03.sh ${{ matrix.warm }} ${{ matrix.offset }} ${{ matrix.profile.opt }} ${{ matrix.profile.policy }}
