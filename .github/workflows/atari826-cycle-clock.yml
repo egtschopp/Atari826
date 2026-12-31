@@ -1,0 +1,19 @@
+name: Atari 826 cycle integration clock reference
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'src/machine/atari826_clock.*'
+      - 'tests/machine/**'
+      - 'docs/hardware/atari826/specifications/Emulator-cycle-integration-0.1.md'
+      - '.github/workflows/atari826-cycle-clock.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  clock:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and check deterministic cycle clock
+        run: sh tests/machine/run_cycle_clock.sh
