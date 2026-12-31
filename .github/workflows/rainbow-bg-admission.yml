@@ -1,0 +1,32 @@
+name: RAINBOW separate graphics preparation admission qualification
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'rtl/rainbow/bg-admission/**'
+      - 'tests/rainbow/bg-admission/**'
+      - '.github/workflows/rainbow-bg-admission.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        warm: [0, 1]
+        profile: ['7 0','7 1','7 2','7 3','7 4','2 1']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+      - name: Paired guarded admission and original sequencing
+        run: sh tests/rainbow/bg-admission/run.sh ${{ matrix.warm }} ${{ matrix.profile }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rainbow-admission-${{ matrix.warm }}-${{ strategy.job-index }}
+          path: tests/rainbow/bg-admission/profile-*/
