@@ -52,3 +52,7 @@ or completed packed words; never treat missed line as successful.
 Candidate results pending Actions until verified. No new part, cache
 capacity, clock or bus width proposed; physical area/timing and pipeline
 integration remain unqualified.
+
+**Measured qualification:** [RESULTS.md](RESULTS.md) and [summary.csv](summary.csv)
+record the passing source commit, actual RTL measurements and material
+differences from the earlier C estimates.
