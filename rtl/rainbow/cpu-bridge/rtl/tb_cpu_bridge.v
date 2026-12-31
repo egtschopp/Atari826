@@ -2,6 +2,7 @@
 module tb_cpu_bridge;
     parameter integer OFFSET=0;
     parameter integer BOUNDARY=0;
+    parameter integer EARLY_READ=0;
     reg clk=0,reset=1,phi2=0;
     always #25 clk=~clk;
     initial begin #(OFFSET+0.003); forever #71.429 phi2=~phi2; end
@@ -18,7 +19,7 @@ module tb_cpu_bridge;
     reg [17:0]gfx_addr=0;
     wire bridge_grant,bridge_done;
     wire [15:0]bridge_data;
-    rb_cpu_bridge bridge(clk,phi2,reset,a,pin_data,vda,vpa,rwb,dram_select,
+    rb_cpu_bridge #(.EARLY_READ(EARLY_READ)) bridge(clk,phi2,reset,a,pin_data,vda,vpa,rwb,dram_select,
         stall,oe,out,cpu_req,cpu_write,cpu_addr,cpu_lanes,cpu_wdata,
         bridge_grant,bridge_done,bridge_data);
     wire [2:0] grant,owner,completed_owner,cpu_run;
@@ -160,7 +161,7 @@ module tb_cpu_bridge;
     initial begin
         for(i=0;i<160;i=i+1)phase_bins[i]=0;
         for(i=0;i<262144;i=i+1)memory.mem[i]=16'hb37d ^ i;
-        repeat(3)@(negedge clk);reset=0;wait(init_done);
+        repeat(8)@(negedge clk);reset=0;wait(init_done);
         @(negedge phi2);#0.001;
         transfer(19'h7ffff,0,0,1,0,0);
         transfer(19'h00001,1,1,0,0,8'hff);
@@ -181,7 +182,7 @@ module tb_cpu_bridge;
         for(i=0;i<160;i=i+1)covered=covered+phase_bins[i];
         if(grants!=total||completions!=total||total!=1285||reads!=642||writes!=643)$fatal(1,"coverage");
         if(!BOUNDARY&&!chains)$fatal(1,"graphics chain coverage");
-        $display("BRIDGE offset=%0d boundary=%0d total=%0d reads=%0d writes=%0d max_cycles=%0d max_read=%0d max_write=%0d over12=%0d controller_ticks=%0d phase_bins=%0d chains=%0d",OFFSET,BOUNDARY,total,reads,writes,max_cycles,max_read,max_write,over12,max_controller,covered,chains);
+        $display("BRIDGE early_read=%0d offset=%0d boundary=%0d total=%0d reads=%0d writes=%0d max_cycles=%0d max_read=%0d max_write=%0d over12=%0d controller_ticks=%0d phase_bins=%0d chains=%0d",EARLY_READ,OFFSET,BOUNDARY,total,reads,writes,max_cycles,max_read,max_write,over12,max_controller,covered,chains);
         $display("PASS: functional bridge, exactly-once grants/completions, byte masks, RDY, invalid cycles");
         $finish;
     end

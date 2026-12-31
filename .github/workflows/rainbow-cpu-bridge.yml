@@ -13,6 +13,11 @@ jobs:
   bridge:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        early: [0, 1]
+        boundary: [0, 1]
     steps:
       - uses: actions/checkout@v4
       - name: Install Icarus
@@ -20,8 +25,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y iverilog
       - name: Bridge integration and contract-boundary sweep
-        run: set -o pipefail; sh tests/rainbow/cpu-bridge/run.sh | tee bridge.log
+        run: set -o pipefail; sh tests/rainbow/cpu-bridge/run.sh ${{ matrix.early }} ${{ matrix.boundary }} | tee bridge.log
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: rainbow-cpu-bridge
+          name: rainbow-cpu-bridge-${{ matrix.early }}-${{ matrix.boundary }}
           path: bridge.log

@@ -3,7 +3,7 @@
 // reset is common; release only with CPU quiescent and DRAM initialized.
 // CPU pad wrapper supplies the raw multiplexed data bus; external RDY is
 // open drain (pull low or release), never actively driven high here.
-module rb_cpu_bridge(
+module rb_cpu_bridge #(parameter integer EARLY_READ=0)(
     input wire clk, phi2, reset,
     input wire [15:0] a,
     input wire [7:0] cpu_d_in,
@@ -23,7 +23,8 @@ module rb_cpu_bridge(
     reg selected, saved_write;
     reg [18:0] byte_addr;
     reg [7:0] saved_data;
-    reg busy, req_toggle;
+    reg busy, fall_toggle, read_toggle;
+    wire req_toggle=fall_toggle ^ read_toggle;
     (* ASYNC_REG="TRUE" *) reg req_meta,req_sync;
     reg inflight, ack_toggle;
     reg [7:0] response;
@@ -32,20 +33,20 @@ module rb_cpu_bridge(
     // and MTBF qualification required. Second stage is registered RDY.
     (* ASYNC_REG="TRUE" *) reg ack_meta;
     always @(negedge phi2 or posedge reset) begin
-        if(reset)begin busy<=0;req_toggle<=0;saved_data<=0;ack_meta<=0;end
+        if(reset)begin busy<=0;fall_toggle<=0;saved_data<=0;ack_meta<=0;end
         else begin
             ack_meta<=ack_toggle;
             if(busy)begin
                 if(!rdy_low)busy<=0;
             end else if(selected)begin
-                saved_data<=cpu_d_in;
-                req_toggle<=~req_toggle;
+                if(saved_write)saved_data<=cpu_d_in;
+                if(!EARLY_READ||saved_write)fall_toggle<=~fall_toggle;
                 busy<=1;
             end
         end
     end
     always @(posedge phi2 or posedge reset)begin
-        if(reset)begin selected<=0;saved_write<=0;byte_addr<=0;rdy_low<=0;cpu_d_out<=0;end
+        if(reset)begin selected<=0;saved_write<=0;byte_addr<=0;rdy_low<=0;cpu_d_out<=0;read_toggle<=0;end
         else if(busy)begin
             rdy_low<=ack_meta!=req_toggle;
             if(ack_meta==req_toggle)cpu_d_out<=response;
@@ -54,6 +55,7 @@ module rb_cpu_bridge(
             saved_write<=!rwb;
             byte_addr<={cpu_d_in[2:0],a};
             rdy_low<=dram_select&&(vda||vpa);
+            if(EARLY_READ&&dram_select&&(vda||vpa)&&rwb)read_toggle<=~read_toggle;
         end
     end
     assign cpu_d_oe=!reset&&phi2&&busy&&selected&&!saved_write&&!rdy_low;

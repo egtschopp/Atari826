@@ -32,6 +32,17 @@ with CPU quiescent, memory startup complete before access; in-flight
 reset/abort semantics, locked RMW cycles, ROM and I/O arbitration and
 external bus ownership are not qualified.
 
+## Early-read alternative
+
+EARLY_READ=1 launches valid read requests at the first rising PHI2
+instead of waiting for the initial falling edge. Writes still launch
+after data capture at falling PHI2. Separate source toggles combine
+with XOR (only one changes per transaction; both held through completion).
+The new logic costs one additional internal source bit and XOR. The
+read data mailbox is stable before either request can be sampled
+as valid by the arbiter. This saves half a CPU clock for reads but
+does not reduce the unconditional worst-case write bound. Test both.
+
 ## Budget
 
 Count first rising PHI2 through the retiring falling edge: N CPU
