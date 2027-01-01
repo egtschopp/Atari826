@@ -22,7 +22,7 @@ typedef struct {
     unsigned state,wait_cycles;
     a826_cpu_kind kind;
     a826_cpu_pins pins;
-    bool active,run_enable,error;
+    bool active,run_enable,error,guest_mode;
     /* Fixture post-fall settling event (1 ps in reference test).
      * Pending 1=start, 2=wait, 3=retire. */
     unsigned pending;
@@ -30,6 +30,8 @@ typedef struct {
     a826_cpu_counts count,lifetime;
 } a826_cpu816;
 void a826_cpu816_init(a826_cpu816 *cpu);
+/* Opt into the CSI-06 guest subset; original diagnostic checks stay default. */
+void a826_cpu816_guest_mode(a826_cpu816 *cpu);
 void a826_cpu816_run(a826_cpu816 *cpu,bool enable);
 a826_cpu_pins a826_cpu816_pins(const a826_cpu816 *cpu);
 /* Call after a rising PHI2: multiplex write data (or FF) for high phase. */

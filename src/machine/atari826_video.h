@@ -26,7 +26,7 @@ typedef struct {
     uint8_t lines[2][A826_WIDTH]; /* 640 B indexed ping-pong payload */
     unsigned front,scan_y,line_tick,frames,fetch_y,ready_y,fetch_frame,ready_frame;
     unsigned phase,layer,sprite_sent,sprite_done,art_words,fetch_ticks;
-    bool running,fetch_active,ready,line_visible,display_valid,error;
+    bool running,blank,fetch_active,ready,line_visible,display_valid,error;
     a826_gfx_input input;
     uint64_t pixels,active_lines,underruns,skipped,late_budget,discarded,completed;
     uint64_t background_words,sprite_words,transparent_pixels,clipped_pixels;
@@ -39,7 +39,7 @@ typedef struct {
     uint16_t rgb555;
 } a826_pixel;
 void a826_video_init(a826_video *v);
-/* Scene setup is immutable while running; no guest register ABI. */
+/* Scene setup is immutable while enabled. */
 bool a826_video_scene_valid(const a826_video_scene *scene);
 /* Call BEFORE rising-edge evaluation. Performs boundary selection,
  * schedules next-line work; never changes bus/engine state. */

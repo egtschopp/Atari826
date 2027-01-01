@@ -87,15 +87,15 @@ a826_pixel a826_video_begin_edge(a826_video *v,const a826_video_scene *s,const a
         /* Handoff uses state committed before this controller edge.
            Scanout never waits for the producer. */
         v->line_visible=v->scan_y<A826_HEIGHT;
-        v->display_valid=v->line_visible&&v->ready&&v->ready_y==v->scan_y&&v->ready_frame==v->frames;
+        v->display_valid=!v->blank&&v->line_visible&&v->ready&&v->ready_y==v->scan_y&&v->ready_frame==v->frames;
         if(v->line_visible){
             v->active_lines++;
             if(v->display_valid){v->front^=1;v->ready=false;}
-            else v->underruns++;
+            else if(!v->blank)v->underruns++;
         }
         if(v->ready){v->discarded++;v->ready=false;}
         unsigned next=(v->scan_y+1)%A826_VTOTAL;
-        if(next<A826_HEIGHT){
+        if(!v->blank&&next<A826_HEIGHT){
             if(!v->fetch_active&&quiet(g))start_fetch(v,next);
             else v->skipped++;
         }
@@ -136,7 +136,7 @@ a826_pixel a826_video_begin_edge(a826_video *v,const a826_video_scene *s,const a
         unsigned x=v->line_tick/A826_PIXEL_TICKS;
         if(x<A826_WIDTH){
             uint8_t index=v->display_valid?v->lines[v->front][x]:0;
-            pixel=(a826_pixel){true,x,v->scan_y,v->frames,index,s->palette[index]};
+            pixel=(a826_pixel){true,x,v->scan_y,v->frames,index,v->blank?0:s->palette[index]};
             v->pixels++;
         }
     }

@@ -1,0 +1,28 @@
+name: Atari 826 CSI-06 guest display initialization
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'src/machine/atari826_*'
+      - 'tests/machine/first_light*'
+      - 'tests/machine/guest_video.c'
+      - 'tests/machine/test_atari826_video_regs.c'
+      - 'tests/machine/*csi06*'
+      - '.github/workflows/atari826-cycle-guest-video.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guest-video:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Qualify boot registers and execute guest video program
+        run: sh tests/machine/run_csi06.sh
+      - name: Preserve CSI-05 first-light control
+        run: sh tests/machine/run_csi05.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atari826-guest-first-light
+          path: csi06-output/

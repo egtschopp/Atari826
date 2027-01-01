@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 #include "atari826_cpu816.h"
+#include "atari826_video_regs.h"
 #include <string.h>
 
 enum { FETCH, IMPLIED, IMM_LO, IMM_HI, REP_OPERAND, REP_INTERNAL,
@@ -14,7 +15,8 @@ static void launch(a826_cpu816 *p,unsigned state,a826_cpu_kind kind,uint32_t add
         kind==A826_CPU_OPCODE||kind==A826_CPU_READ||kind==A826_CPU_WRITE,
         kind==A826_CPU_OPCODE||kind==A826_CPU_OPERAND,kind!=A826_CPU_WRITE,
         kind!=A826_CPU_INTERNAL&&a826_ram_select(addr)};
-    if(kind!=A826_CPU_INTERNAL&&!p->pins.select_ram)p->error=true;
+    if(kind!=A826_CPU_INTERNAL&&!p->pins.select_ram&&
+        !(p->guest_mode&&(kind==A826_CPU_READ||kind==A826_CPU_WRITE)&&a826_video_io_select(addr)))p->error=true;
 }
 static void fetch(a826_cpu816 *p,unsigned state)
 {
@@ -43,6 +45,7 @@ void a826_cpu816_init(a826_cpu816 *p)
 {
     memset(p,0,sizeof *p);p->pins.rwb=true;
 }
+void a826_cpu816_guest_mode(a826_cpu816 *p){if(p->active||p->run_enable)p->error=true;else p->guest_mode=true;}
 void a826_cpu816_run(a826_cpu816 *p,bool enable) {p->run_enable=enable;}
 a826_cpu_pins a826_cpu816_pins(const a826_cpu816 *p) {return p->pins;}
 void a826_cpu816_rise(a826_cpu816 *p)
@@ -117,7 +120,9 @@ void a826_cpu816_commit(a826_cpu816 *p)
     case LONG_HI:p->hi=v;fetch(p,LONG_BANK);break;
     case LONG_BANK:
         p->bank=v;p->ea=((uint32_t)v<<16)|((uint32_t)p->hi<<8)|p->lo;
-        if(p->ea!=0x020000&&p->ea!=0x020002){p->error=true;break;}
+        if(!p->guest_mode&&p->ea!=0x020000&&p->ea!=0x020002){p->error=true;break;}
+        if(p->guest_mode&&!((a826_ram_select(p->ea)&&a826_ram_select(p->ea+1))||
+            (a826_video_io_select(p->ea)&&a826_video_io_select(p->ea+1)))){p->error=true;break;}
         launch(p,DATA_LO,p->opcode==0x8f?A826_CPU_WRITE:A826_CPU_READ,p->ea,(uint8_t)p->acc);break;
     case DATA_LO:
         if(p->opcode==0xaf)p->lo=v;
@@ -125,7 +130,7 @@ void a826_cpu816_commit(a826_cpu816 *p)
     case DATA_HI:
         if(p->opcode==0xaf){
             p->acc=(uint16_t)((uint16_t)v<<8)|p->lo;nz(p);
-            if(p->acc!=(p->ea==0x020000?0x1234:0xb76e))p->error=true;
+            if(!p->guest_mode&&p->acc!=(p->ea==0x020000?0x1234:0xb76e))p->error=true;
         }
         finish(p);break;
     case BRANCH_OPERAND:
@@ -136,7 +141,7 @@ void a826_cpu816_commit(a826_cpu816 *p)
     case BRANCH_INTERNAL:
         p->pc=(uint16_t)(p->pc+(p->lo>=128?(int)p->lo-256:p->lo));
         if(p->opcode==0x80){
-            if(p->pc!=0xe004||p->acc!=0xb76e||!p->z)p->error=true;
+            if(!p->guest_mode&&(p->pc!=0xe004||p->acc!=0xb76e||!p->z))p->error=true;
             p->count.loops++;p->lifetime.loops++;
         }
         finish(p);break;
