@@ -9,14 +9,15 @@
 enum { A826_VREG_ID=0x100,A826_VREG_VERSION=0x102,A826_VREG_STATUS=0x104,
        A826_VREG_COMMAND=0x106,A826_VREG_BG0=0x108,A826_VREG_BG1=0x10a,
        A826_VREG_ATLAS=0x10c,A826_VREG_SPR_PAGE=0x10e,
-       A826_VREG_SPRITES=0x110,A826_VREG_PALETTE=0x200 };
+       A826_VREG_SPRITES=0x110,A826_VREG_POSITION_CAP=0x128,A826_VREG_PALETTE=0x200 };
 enum { A826_VSTAT_PENDING=1,A826_VSTAT_ENABLED=2,A826_VSTAT_VBLANK=4,A826_VSTAT_ERROR=16 };
-enum { A826_VCMD_ENABLE=1,A826_VCMD_BLANK=2,A826_VCMD_CLEAR_ERROR=3 };
+enum { A826_VCMD_ENABLE=1,A826_VCMD_BLANK=2,A826_VCMD_CLEAR_ERROR=3,A826_VCMD_POSITION=4 };
 typedef struct {
-    a826_video_scene scene; /* single resident scene, locked pending/enabled */
+    a826_video_scene scene; /* active scene, only positions latch at VBLANK */
     uint16_t bases[2],atlas,sprite_page,sprite[4][3]; /* page numbers, x/y/attr */
-    bool pending,enable_request,enabled,error;
-    uint64_t writes,reads,enables,blanks,rejected;
+    uint16_t position_dirty; /* four byte-completion bits per sprite */
+    bool pending,position_pending,enable_request,enabled,error;
+    uint64_t writes,reads,enables,blanks,rejected,position_commits;
     a826_bridge bridge; /* one byte, same CDC handshake as qualified DRAM path */
 } a826_video_regs;
 static inline bool a826_video_io_select(uint32_t addr)

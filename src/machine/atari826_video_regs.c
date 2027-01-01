@@ -18,6 +18,7 @@ uint8_t a826_video_regs_read(const a826_video_regs *r,const a826_video *v,unsign
     switch(a){
     case A826_VREG_ID:val=0x4252;break; /* "RB", boot-only interface */
     case A826_VREG_VERSION:val=1;break;
+    case A826_VREG_POSITION_CAP:val=1;break; /* additive CSI-07 position extension */
     case A826_VREG_STATUS:val=status(r,v);break;
     case A826_VREG_BG0:case A826_VREG_BG1:val=r->bases[(a-A826_VREG_BG0)/2];break;
     case A826_VREG_ATLAS:val=r->atlas;break;
@@ -49,12 +50,26 @@ static bool build(a826_video_regs *r)
     }
     return a826_video_scene_valid(&r->scene);
 }
+static bool positions_valid(const a826_video_regs *r)
+{
+    if(!r->position_dirty)return false;
+    for(unsigned i=0;i<4;i++){
+        unsigned mask=(r->position_dirty>>(i*4))&15u;
+        int x=signed16(r->sprite[i][0]),y=signed16(r->sprite[i][1]);
+        if(mask&&(mask!=15u||x<-16||x>320||y<-16||y>200))return false;
+    }
+    return true;
+}
 void a826_video_regs_write(a826_video_regs *r,unsigned addr,uint8_t byte)
 {
     if(addr==A826_VREG_COMMAND+1&&byte==0)return; /* native 16-bit STA padding */
     if(addr==A826_VREG_COMMAND){
         if(byte==A826_VCMD_CLEAR_ERROR){r->error=false;return;}
         if(r->pending){reject(r);return;}
+        if(byte==A826_VCMD_POSITION&&r->enabled){
+            if(!positions_valid(r)){reject(r);return;}
+            r->pending=true;r->position_pending=true;return;
+        }
         if(byte==A826_VCMD_ENABLE&&!r->enabled){
             if(!build(r)){reject(r);return;}
             r->pending=true;r->enable_request=true;return;
@@ -62,7 +77,20 @@ void a826_video_regs_write(a826_video_regs *r,unsigned addr,uint8_t byte)
         if(byte==A826_VCMD_BLANK&&r->enabled){r->pending=true;r->enable_request=false;return;}
         reject(r);return;
     }
-    if(r->pending||r->enabled){reject(r);return;}
+    if(r->pending){reject(r);return;}
+    if(r->enabled){
+        /* Position-only staging during active or blank scan. Neither the
+           live scene nor sprite attributes can change until a valid commit. */
+        if(addr>=A826_VREG_SPRITES&&addr<A826_VREG_SPRITES+24){
+            unsigned i=(addr-A826_VREG_SPRITES)/6,b=(addr-A826_VREG_SPRITES)%6;
+            if(b<4){
+                r->sprite[i][b/2]=getbyte(r->sprite[i][b/2],addr,byte);
+                r->position_dirty|=(uint16_t)(1u<<(i*4+b));
+                return;
+            }
+        }
+        reject(r);return;
+    }
     unsigned a=addr&~1u;uint16_t *p=NULL;
     switch(a){
     case A826_VREG_BG0:case A826_VREG_BG1:p=&r->bases[(a-A826_VREG_BG0)/2];break;
@@ -82,7 +110,25 @@ void a826_video_regs_boundary(a826_video_regs *r,a826_video *v,const a826_rainbo
     /* Never replace a live producer. Defer to the next leading blank on a
        pathological late drain; normal qualified scene is already quiet. */
     if(v->fetch_active||g->bg.state||g->cache.count||g->admission.valid)return;
-    r->pending=false;r->enabled=r->enable_request;
+    r->pending=false;
+    if(r->position_pending){
+        for(unsigned i=0;i<4;i++)if((r->position_dirty>>(i*4))&15u){
+            r->scene.sprite[i].x=signed16(r->sprite[i][0]);
+            r->scene.sprite[i].y=signed16(r->sprite[i][1]);
+        }
+        r->position_pending=false;r->position_dirty=0;r->position_commits++;
+        v->ready=false;
+        return;
+    }
+    r->enabled=r->enable_request;
+    /* A blank command cancels any unsent partial position staging. */
+    if(!r->enabled&&r->position_dirty){
+        for(unsigned i=0;i<4;i++){
+            r->sprite[i][0]=(uint16_t)r->scene.sprite[i].x;
+            r->sprite[i][1]=(uint16_t)r->scene.sprite[i].y;
+        }
+        r->position_dirty=0;
+    }
     v->blank=!r->enabled;v->ready=false;
     if(r->enabled)r->enables++;else r->blanks++;
 }

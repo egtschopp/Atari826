@@ -1,0 +1,31 @@
+name: Atari 826 CSI-07 guest sprite animation
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'src/machine/atari826_*'
+      - 'tests/machine/first_light*'
+      - 'tests/machine/guest_animation.c'
+      - 'tests/machine/test_atari826_positions.c'
+      - 'tests/machine/csi06_boot.py'
+      - 'tests/machine/*csi07*'
+      - '.github/workflows/atari826-cycle-animation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  animation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Qualify VBLANK position commits and native animation
+        run: sh tests/machine/run_csi07.sh
+      - name: Preserve CSI-06 guest boot and CSI-05 static controls
+        run: |
+          sh tests/machine/run_csi06.sh
+          sh tests/machine/run_csi05.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atari826-first-animation
+          path: csi07-output/
