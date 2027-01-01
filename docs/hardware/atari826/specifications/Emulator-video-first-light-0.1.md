@@ -78,3 +78,7 @@ historical distinct-sprite stress cases now pass or that all CPU phases
 and workloads meet the physical contract. Earlier stress and qualification
 requirements remain unchanged. Complete independent graphics RTL equivalence
 is CSI-04; the new raster/compositor is C only.
+
+## GitHub qualification
+
+Implementation commit [`e4a1317d826295487903c776822d13612e57da9e`](https://github.com/egtschopp/Atari8x6/commit/e4a1317d826295487903c776822d13612e57da9e). [CSI-05 Actions run 53059024567](https://github.com/egtschopp/Atari8x6/actions/runs/53059024567) completed successfully, including the strict C build, both CPU phases, independent pixel oracle, service/refresh assertions, identical PPM comparison, golden SHA256 check, and `atari826-first-light` artifact upload. Clock-reference regression also passed; other automatically triggered legacy workflows were still running at this observation. No main-branch promotion or physical signoff.
