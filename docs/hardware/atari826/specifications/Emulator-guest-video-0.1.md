@@ -122,3 +122,7 @@ Each run performs 18388 physical graphics grants incl next-frame prefetch,
 64160 background words, 512 sprite words. These are the sparse first-light
 fixture only, not a new distinct-sprite stress or physical timing claim.
 Golden PPM SHA256 d7f6fe161982cd3f85b81a935d404b4382c295fd128f3de8baa2e475b48d7111.
+
+## Verification record
+
+Implementation commit [`8275f142d525c9b31bc7783a6cfdbcbe5f29fa65`](https://github.com/egtschopp/Atari8x6/commit/8275f142d525c9b31bc7783a6cfdbcbe5f29fa65). [CSI-06 Actions run 53085393152](https://github.com/egtschopp/Atari8x6/actions/runs/53085393152) completed successfully, including directed register checks, all four guest boot CPU phases and golden PPM comparison, original CSI-05 control, and `atari826-guest-first-light` artifact upload. Independent CSI-05 and clock-reference workflows also passed; other automatic legacy regression runs were still queued/running when recorded. Local strict C original CSI-03 diagnostic and CSI-06 phase 19 UBSan check passed. All original RTL qualification evidence preserved; no main promotion or physical signoff.
