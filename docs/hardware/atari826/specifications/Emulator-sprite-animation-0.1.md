@@ -115,3 +115,7 @@ framebuffer): gunzip raw, convert each 192000-byte slice to RGB 320x200;
 optional nearest-neighbor 2x GIF at 20 ms per frame for compatible mobile
 playback, every decoded frame verified against actual captured pixels.
 Actual provisional raster period remains 16.6632 ms (~60.012 Hz).
+
+## Verification record
+
+Implementation commit [`c15b99378bef13551e57b2761ca2718f2db33efe`](https://github.com/egtschopp/Atari8x6/commit/c15b99378bef13551e57b2761ca2718f2db33efe). [CSI-07 Actions run 53086359636](https://github.com/egtschopp/Atari8x6/actions/runs/53086359636) completed successfully, including directed position tests, all four 60-frame CPU phases, exact raw capture/first-frame SHA256 comparisons, original CSI-06 and CSI-05 control tests, and `atari826-first-animation` artifact upload. Independently triggered CSI-05, CSI-06, clock and lookahead runs also passed at the observed checkpoint; other legacy regressions were still running. Local GIF presentation decoded all 60 frames pixel-exact at nearest-neighbor 2x scale. No main promotion or physical signoff.
