@@ -72,6 +72,27 @@ cases. Local original CSI-10 generated guest hex byte-identical
 121 total frames 77e28b2acc4148a7c5d5ae004c0f79e20eb46e39745c72ce8ca143e03d43ec81;
 fixture 064710af91c1705c1d41dd706c7b0eb5e06a60486ef222f8ec91487b5bf37953;
 contacts 08693a2a68ac5514dde5368a8d926e0a3b58fbdea18aefa93784eea1f368d6f8.
-GitHub Actions verification pending; do not classify CSI-11 as closed.
+GitHub Actions qualification passed; see verification record below.
 No BOM or historical gates changed; $169 console/$369.95 Home retained.
 
+
+## GitHub verification record — 2027-01-01 MT
+
+Pinned tested implementation `266233d8d623a4c14bfbaac1039edd02857f4d70`. [Actions run 53242156267](https://github.com/egtschopp/Atari8x6/actions/runs/53242156267), job 164879748714, completed successfully. Actual job log confirms the four exact phase summaries above, 484 IRQ entries/RTI, 480 atomic position commits, nine committed projectile launches per phase, 30,720,000 lit pixels, zero underruns/historical misses, unchanged 17/22/11 CPU and 1/4 I/O maxima, 4,096,250 ns refresh gap and all four golden hashes. Full 121-frame lockstep CLI stream and keyboard/negative contact tests passed. All ten triggered push workflows green:
+
+- Atari 826 cycle integration clock reference: PASS
+- Atari 826 CSI-06 guest display initialization: PASS
+- Atari 826 CSI-07 guest sprite animation: PASS
+- RAINBOW graphics lookahead qualification: PASS
+- Atari 826 CSI-02 cycle bus equivalence: PASS
+- Atari 826 CSI-10 native joystick input: PASS
+- Atari 826 CSI-08 VBLANK interrupt animation: PASS
+- Atari 826 CSI-11 native projectile: PASS
+- Atari 826 CSI-09 reusable machine and headless scanout: PASS
+- RAINBOW RSG-09 trace replay: PASS
+
+[CSI-10 regression run 53242156298](https://github.com/egtschopp/Atari8x6/actions/runs/53242156298), job 164879748842, independently reproduced all four original phase reports, exact golden lit/full scanouts, live contact protocol and three-raster Tk viewport smoke. No original fixture or API behavior changed. Compared parent/implementation: only two conditional test-fixture helpers, new projectile tests/runner/workflow and documentation changed; no device source, Makefile or frontend changes.
+
+CSI-05 immediate first-light workflow did not trigger because its path filter does not list first_light_scene.h; CSI-03 also was not triggered and its CPU source/tests were unchanged. Supplemental local CSI-05 original runner executed with all 15 source/header/fixture/runner blob hashes matched to the pinned Git commit: both original 0/19 ns two-frame tests, full prior per-phase counters, 17/22/11 CPU maxima and byte-identical first-light PPM SHA256 d7f6fe161982cd3f85b81a935d404b4382c295fd128f3de8baa2e475b48d7111 passed. This supplement was local, not a new GitHub CSI-05 run. Preserve its historical gate and previous Actions evidence. No additional engineering workstream or workflow modification in this documentation closure.
+
+[Artifact atari826-projectile-scanout](https://github.com/egtschopp/Atari8x6/actions/runs/53242156267/artifacts/18442154255), 90,779 bytes, ZIP SHA256 `0f314834a9a2622dfad9e65efe310669752a728c05d8320351064972d9952d82`. Contains guest RAM image, assembly listing, RGB scanout, contact data, reports and hashes. No production signoff, extra external parts, main promotion, historical gate changes, or new distinct-sprite performance claims. CSI-11 branch-level functional qualification closed; CSI-12 not started.
