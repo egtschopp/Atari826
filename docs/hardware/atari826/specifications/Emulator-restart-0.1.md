@@ -83,5 +83,27 @@ Four golden SHA256 checks:
 
 Actual CLI lockstep against independent C scanout plus malformed
 input tests passed. Original CSI-05 exact PPM (both phases) passed
-locally. Actions pending. Target $169 console/$369.95 Home, no main
+locally. Actions passed; see verification record. Target $169 console/$369.95 Home, no main
 promotion or new workstream.
+
+## GitHub verification record — 2027-01-01 MT
+
+Pinned tested implementation `b2ac8d47e789941ece22580202404d8aa5283c42`. [Actions run 53248499109](https://github.com/egtschopp/Atari8x6/actions/runs/53248499109), job 164900061996, completed successfully; actual checkout log confirms SHA. All four nominal CPU phase summaries reproduce local measurements above, four golden SHA256 checks, byte-identical lit scanouts, full CLI lockstep and malformed contacts pass. Per replay: two three-life game overs, two restarts, twelve held-fire dead updates, two releases, four direction-only armed updates, final score 0100/two lives, 102 HUD byte writes, 121 IRQ/RTI, 120 atomic four-sprite commits, 16 native CMP vectors. Aggregate 8 full game-over/restart cycles, 48 held-fire dead updates, 8 releases, 16 armed updates, 484 IRQ/RTI, 480 commits, 64 CMP executions (16 unique), 30,720,000 lit pixels. Zero underruns/historical misses. RAM grant/retire/PHI2 maxima 17/22/11 vs unchanged 20/25/12, local IO 1/4, max line fetch 550 vs 1143 ticks, refresh gap 4,096,250 ns, longest elapsed IRQ handler floor 445,714 ns; +88,714 ns vs CSI-13, no CPU memory-service relaxation. Different workload means reduced observed fetch is not a new architecture throughput result.
+
+All twelve triggered push workflows passed:
+- Atari 826 CSI-06 guest display initialization: PASS ([run 53248498985](https://github.com/egtschopp/Atari8x6/actions/runs/53248498985))
+- Atari 826 cycle integration clock reference: PASS ([run 53248499008](https://github.com/egtschopp/Atari8x6/actions/runs/53248499008))
+- RAINBOW graphics lookahead qualification: PASS ([run 53248499044](https://github.com/egtschopp/Atari8x6/actions/runs/53248499044))
+- Atari 826 CSI-02 cycle bus equivalence: PASS ([run 53248498991](https://github.com/egtschopp/Atari8x6/actions/runs/53248498991))
+- Atari 826 CSI-14 game over and restart: PASS ([run 53248499109](https://github.com/egtschopp/Atari8x6/actions/runs/53248499109))
+- Atari 826 CSI-12 guest enemies and collisions: PASS ([run 53248499050](https://github.com/egtschopp/Atari8x6/actions/runs/53248499050))
+- Atari 826 CSI-10 native joystick input: PASS ([run 53248499036](https://github.com/egtschopp/Atari8x6/actions/runs/53248499036))
+- Atari 826 CSI-13 guest score and lives HUD: PASS ([run 53248498994](https://github.com/egtschopp/Atari8x6/actions/runs/53248498994))
+- Atari 826 CSI-07 guest sprite animation: PASS ([run 53248499067](https://github.com/egtschopp/Atari8x6/actions/runs/53248499067))
+- Atari 826 CSI-09 reusable machine and headless scanout: PASS ([run 53248499014](https://github.com/egtschopp/Atari8x6/actions/runs/53248499014))
+- Atari 826 CSI-11 native projectile: PASS ([run 53248499038](https://github.com/egtschopp/Atari8x6/actions/runs/53248499038))
+- RAINBOW RSG-09 trace replay: PASS ([run 53248499055](https://github.com/egtschopp/Atari8x6/actions/runs/53248499055))
+
+Regression logs independently inspected: CSI-13 all five original replays and all five golden checks, CSI-12/11 all four replays and four original golden checks, CSI-10 four original phase replays and lit/full-stream checks, RSG-09 eight mode/lookahead trace replays (56/2034 windows) counts and sprite prefixes match frozen C results. CSI-05 path filter did not trigger; supplementary original local CSI-05 at 0/19 ns passed, exact first-light PPM SHA256 `d7f6fe161982cd3f85b81a935d404b4382c295fd128f3de8baa2e475b48d7111` unchanged. CSI-03/08 not triggered; CPU and interrupt device code unchanged.
+
+[Artifact atari826-restart-scanout](https://github.com/egtschopp/Atari8x6/actions/runs/53248499109/artifacts/18445976383), 94,150 bytes, ZIP SHA256 `98d238ff307f7dd07cf74355a3d19cf34e05cb061ea552ec0e8f434b1f6f056b`, pinned to tested SHA. Contains RAM image, assembly listing, scanout, game-over and restart PPMs, contacts, reports and hashes. Branch-level functional qualification closed. No main promotion, device-model, opcode, hardware or external BOM change, no new distinct-sprite guarantee, no physical silicon/CDC/area/timing/cost signoff. Audio, final cartridge/firmware, persistent high score and attract mode remain deferred. CSI-15 unstarted.
