@@ -60,10 +60,21 @@ static unsigned hud_pixel(unsigned id,unsigned x,unsigned y){
 #endif
 #ifdef CSI14_RESTART
 static bool game_over=false;
-static const unsigned over_font[8][7]={
+#ifdef CSI16_TITLE
+static bool title_screen=false;
+static const unsigned title_tiles[20]={0,0,0,0,0,8,7,4,9,9,0,10,11,7,4,0,0,0,0,0};
+#define MESSAGE_GLYPHS 12
+#else
+#define MESSAGE_GLYPHS 8
+#endif
+static const unsigned over_font[MESSAGE_GLYPHS][7]={
  {0,0,0,0,0,0,0},{14,17,16,23,17,17,15},{14,17,17,31,17,17,17},
  {17,27,21,21,17,17,17},{31,16,16,30,16,16,31},{14,17,17,17,17,17,14},
  {17,17,17,17,17,10,4},{30,17,17,30,20,18,17}
+#ifdef CSI16_TITLE
+ ,{30,17,17,30,16,16,16},{15,16,16,14,1,1,30},
+ {31,16,16,30,16,16,16},{31,4,4,4,4,4,31}
+#endif
 };
 static const unsigned over_tiles[20]={0,0,0,0,0,1,2,3,4,0,5,6,4,7,0,0,0,0,0,0};
 static unsigned over_pixel(unsigned id,unsigned x,unsigned y){
@@ -105,6 +116,9 @@ static unsigned tile_pixel(unsigned l,int x,int y){
         return 0;
     }
 #ifdef CSI14_RESTART
+#ifdef CSI16_TITLE
+    if(y<176&&title_screen)return over_pixel(title_tiles[(unsigned)x/16],(unsigned)x%16,(unsigned)y%16);
+#endif
     if(y<176)return game_over?over_pixel(over_tiles[(unsigned)x/16],(unsigned)x%16,(unsigned)y%16):0;
 #endif
     return lettering("FIRST LIGHT",x-24,y-180,1)?1:0;
@@ -177,7 +191,7 @@ static void make_scene(void){
             for(unsigned tx=0;tx<20;tx++)ram[page+tx]=0x8000;
             for(unsigned y=0;y<16;y++){
                 uint32_t m,a;assert(a826_rainbow_layer(page,12,true,9,y,&m,&a));
-                for(unsigned id=0;id<8;id++)for(unsigned w=0;w<4;w++){
+                for(unsigned id=0;id<MESSAGE_GLYPHS;id++)for(unsigned w=0;w<4;w++){
                     uint8_t p[4];for(unsigned k=0;k<4;k++)p[k]=(uint8_t)over_pixel(id,w*4+k,y);
                     ram[a+id*4+w]=packed(p);
                 }
