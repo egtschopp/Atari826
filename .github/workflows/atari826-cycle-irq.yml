@@ -1,0 +1,31 @@
+name: Atari 826 CSI-08 VBLANK interrupt animation
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'src/machine/atari826_*'
+      - 'tests/machine/guest_irq_animation.c'
+      - 'tests/machine/test_atari826_irq.c'
+      - 'tests/machine/csi06_boot.py'
+      - 'tests/machine/*csi08*'
+      - '.github/workflows/atari826-cycle-irq.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  irq:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Qualify IRQ pin, stack/vector cycles and native interrupt animation
+        run: sh tests/machine/run_csi08.sh
+      - name: Preserve polling animation and static boot controls
+        run: |
+          sh tests/machine/run_csi07.sh
+          sh tests/machine/run_csi06.sh
+          sh tests/machine/run_csi05.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atari826-irq-animation
+          path: csi08-output/

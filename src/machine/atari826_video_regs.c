@@ -18,6 +18,9 @@ uint8_t a826_video_regs_read(const a826_video_regs *r,const a826_video *v,unsign
     switch(a){
     case A826_VREG_ID:val=0x4252;break; /* "RB", boot-only interface */
     case A826_VREG_VERSION:val=1;break;
+    case A826_VREG_IRQ_MASK:val=r->irq_mask;break;
+    case A826_VREG_IRQ_PENDING:val=r->irq_pending;break;
+    case A826_VREG_IRQ_CAP:val=1;break;
     case A826_VREG_POSITION_CAP:val=1;break; /* additive CSI-07 position extension */
     case A826_VREG_STATUS:val=status(r,v);break;
     case A826_VREG_BG0:case A826_VREG_BG1:val=r->bases[(a-A826_VREG_BG0)/2];break;
@@ -62,6 +65,13 @@ static bool positions_valid(const a826_video_regs *r)
 }
 void a826_video_regs_write(a826_video_regs *r,unsigned addr,uint8_t byte)
 {
+    if(addr==A826_VREG_IRQ_MASK||addr==A826_VREG_IRQ_PENDING){
+        if(byte>1){reject(r);return;}
+        if(addr==A826_VREG_IRQ_MASK)r->irq_mask=byte!=0;
+        else if(byte&&r->irq_pending){r->irq_pending=false;r->irq_acks++;}
+        return;
+    }
+    if((addr==A826_VREG_IRQ_MASK+1||addr==A826_VREG_IRQ_PENDING+1)&&byte==0)return;
     if(addr==A826_VREG_COMMAND+1&&byte==0)return; /* native 16-bit STA padding */
     if(addr==A826_VREG_COMMAND){
         if(byte==A826_VCMD_CLEAR_ERROR){r->error=false;return;}
@@ -106,7 +116,9 @@ void a826_video_regs_write(a826_video_regs *r,unsigned addr,uint8_t byte)
 }
 void a826_video_regs_boundary(a826_video_regs *r,a826_video *v,const a826_rainbow *g)
 {
-    if(!v->running||v->line_tick||v->scan_y!=A826_HEIGHT||!r->pending)return;
+    if(!v->running||v->line_tick||v->scan_y!=A826_HEIGHT)return;
+    r->irq_pending=true;r->irq_events++;
+    if(!r->pending)return;
     /* Never replace a live producer. Defer to the next leading blank on a
        pathological late drain; normal qualified scene is already quiet. */
     if(v->fetch_active||g->bg.state||g->cache.count||g->admission.valid)return;
@@ -150,5 +162,9 @@ void a826_video_regs_step(a826_video_regs *r,const a826_video *v,a826_event ev,b
         if(old.saved_write){a826_video_regs_write(r,a,old.saved_data);r->writes++;}
         else {data=(uint16_t)a826_video_regs_read(r,v,a)<<(a&1?8:0);r->reads++;}
     }
+    /* Boundary is evaluated before retirement. A new VBLANK wins over
+       a coincident W1C, preserving the new event. */
+    if((ev.edges&A826_MEM_RISE)&&v->running&&!v->line_tick&&v->scan_y==A826_HEIGHT)
+        r->irq_pending=true;
     r->bridge=a826_bridge_next(old,ev.edges,false,pins,grant,retire,data);
 }

@@ -4,7 +4,8 @@
 Every store/load runs through the byte bus. No emulator calls from the guest.
 --asm emits the corresponding readable assembly listing."""
 import sys
-from csi06_boot import image, listing, emit, imm, long, store
+from csi06_boot import image, listing, emit, imm, long, store, boot
+boot()
 # Same memory signature workload as CSI-03, relocated after boot.
 loop=len(image)
 store(0x020000,0x1234)

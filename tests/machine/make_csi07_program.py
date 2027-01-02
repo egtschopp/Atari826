@@ -3,7 +3,8 @@
 """Native 65C816 boot and finite unrolled position animation.
 No additional CPU instructions, host register writes, or timing shortcuts."""
 import sys
-from csi06_boot import image, listing, emit, imm, long, store, check, reg
+from csi06_boot import image, listing, emit, imm, long, store, check, reg, boot
+boot()
 check(0x080128,1)
 # First lit frame keeps CSI-05's original position. Next 59 frames form a
 # 60-frame closed diamond path, with a 4-pixel step on each axis.
