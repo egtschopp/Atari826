@@ -132,6 +132,10 @@ void a826_cpu816_commit(a826_cpu816 *p)
             if(!p->guest_mode||p->d||p->e||p->m||p->x)p->error=true;
             else fetch(p,IMM_LO);
             break;
+        case 0x29:
+            if(!p->guest_mode||p->e||p->m||p->x)p->error=true;
+            else fetch(p,IMM_LO);
+            break;
         case 0xa9:case 0x49:case 0xc9:
             if(p->e||p->m||p->x)p->error=true;
             else fetch(p,IMM_LO);
@@ -163,6 +167,7 @@ void a826_cpu816_commit(a826_cpu816 *p)
         uint16_t val=(uint16_t)((uint16_t)v<<8)|p->lo;
         if(p->opcode==0xa9){p->acc=val;nz(p);}
         else if(p->opcode==0x49){p->acc^=val;nz(p);}
+        else if(p->opcode==0x29){p->acc&=val;nz(p);}
         else if(p->opcode==0x69){
             uint32_t sum=(uint32_t)p->acc+val+(p->c?1u:0u);
             uint16_t result=(uint16_t)sum;

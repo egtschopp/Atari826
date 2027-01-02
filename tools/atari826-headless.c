@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <inttypes.h>
+#include <string.h>
 
 static bool number(const char *s,unsigned maximum,unsigned *out)
 {
@@ -23,9 +24,10 @@ static uint8_t frame[A826_WIDTH*A826_HEIGHT*3u];
 int main(int argc,char **argv)
 {
     unsigned frames=0,phase=0;
-    if((argc!=3&&argc!=4)||!number(argv[2],3600,&frames)||!frames||
-       (argc==4&&!number(argv[3],142,&phase))){
-        fprintf(stderr,"usage: atari826-headless RAM_IMAGE FRAME_COUNT [CPU_PHASE_NS] > scanout.rgb\n");
+    bool joystick=argc==5&&strcmp(argv[4],"--joystick")==0;
+    if((argc!=3&&argc!=4&&!joystick)||!number(argv[2],3600,&frames)||!frames||
+       (argc>=4&&!number(argv[3],142,&phase))){
+        fprintf(stderr,"usage: atari826-headless RAM_IMAGE FRAME_COUNT [CPU_PHASE_NS [--joystick]] > scanout.rgb\n");
         return 2;
     }
     FILE *in=fopen(argv[1],"rb");
@@ -37,11 +39,18 @@ int main(int argc,char **argv)
     if(!valid){fprintf(stderr,"RAM image must contain exactly 524288 little-endian bytes\n");return 2;}
     a826_machine *m=a826_machine_create(phase*A826_TIME_PER_NS);
     if(!m||!a826_machine_load(m,image,sizeof image)){a826_machine_destroy(m);return 2;}
-    int rc=0;unsigned pixels=0,written=0;
+    int rc=0;unsigned pixels=0,written=0,input_frame=0;
     /* One initial partial blank scanline, DRAM initialization and a
        conservative bound for requested full rasters. No wall clock. */
     uint64_t limit=(uint64_t)(frames+2u)*A826_LINE_TICKS*A826_VTOTAL*A826_MEM_PERIOD;
     while(m->video.frames<frames+1u){
+        if(joystick&&m->video.frames>=1&&input_frame!=m->video.frames){
+            int contact=getchar();
+            if(contact==EOF||!a826_machine_joystick(m,(unsigned)contact)){
+                fprintf(stderr,"missing or invalid joystick contact byte\n");rc=2;break;
+            }
+            input_frame=m->video.frames;
+        }
         a826_observation o;
         if(a826_machine_step(m,&o)||m->clock.now>limit){
             fprintf(stderr,"machine fault or virtual deadline at %"PRIu64" time units, PC=%02x:%04x\n",
@@ -58,6 +67,7 @@ int main(int argc,char **argv)
         if(++pixels==A826_WIDTH*A826_HEIGHT){
             if(fwrite(frame,1,sizeof frame,stdout)!=sizeof frame){perror("scanout");rc=1;break;}
             written++;pixels=0;
+            if(joystick&&fflush(stdout)!=0){rc=1;break;}
         }
     }
     if(!rc&&(written!=frames||pixels||fflush(stdout)!=0)){fprintf(stderr,"incomplete scanout\n");rc=1;}

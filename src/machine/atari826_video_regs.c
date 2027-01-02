@@ -21,6 +21,8 @@ uint8_t a826_video_regs_read(const a826_video_regs *r,const a826_video *v,unsign
     case A826_VREG_IRQ_MASK:val=r->irq_mask;break;
     case A826_VREG_IRQ_PENDING:val=r->irq_pending;break;
     case A826_VREG_IRQ_CAP:val=1;break;
+    case A826_VREG_JOYSTICK:val=(uint16_t)(A826_JOY_MASK^r->joystick_sample);break;
+    case A826_VREG_JOYSTICK_CAP:val=1;break;
     case A826_VREG_POSITION_CAP:val=1;break; /* additive CSI-07 position extension */
     case A826_VREG_STATUS:val=status(r,v);break;
     case A826_VREG_BG0:case A826_VREG_BG1:val=r->bases[(a-A826_VREG_BG0)/2];break;
@@ -65,6 +67,7 @@ static bool positions_valid(const a826_video_regs *r)
 }
 void a826_video_regs_write(a826_video_regs *r,unsigned addr,uint8_t byte)
 {
+    if(addr>=A826_VREG_JOYSTICK&&addr<A826_VREG_JOYSTICK_CAP+2){reject(r);return;}
     if(addr==A826_VREG_IRQ_MASK||addr==A826_VREG_IRQ_PENDING){
         if(byte>1){reject(r);return;}
         if(addr==A826_VREG_IRQ_MASK)r->irq_mask=byte!=0;

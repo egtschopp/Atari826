@@ -17,6 +17,7 @@ typedef struct {
     a826_video_regs regs;
     uint16_t ram[A826_RAM_WORDS];
     uint64_t post, ticks;
+    uint8_t joystick_pins; /* external logical contacts, active-high host mask */
     bool started, error;
 } a826_machine;
 
@@ -28,8 +29,8 @@ typedef struct {
     a826_request cpu_req,io_req;
     a826_gfx_signals gfx;
     unsigned old_owner,old_refresh_row,old_cpu_wait,old_cpu_kind;
-    uint32_t old_byte_addr;
-    bool reset,leading_blank,old_write,old_io_inflight,old_io_busy;
+    uint32_t old_byte_addr,old_io_addr;
+    bool reset,leading_blank,old_write,old_io_inflight,old_io_busy,old_io_write;
     bool old_cpu_active,old_stall,old_irq,refresh_retired;
 } a826_observation;
 
@@ -38,6 +39,9 @@ void a826_machine_destroy(a826_machine *m);
 /* Pre-start physical RAM preload only. Exact 512 KiB little-endian bytes
  * for the full image; no guest MMIO or cartridge/ROM mapping. */
 bool a826_machine_load(a826_machine *m,const uint8_t *bytes,size_t size);
+/* Change external contact levels between timestamp batches. No time
+ * advance or direct guest register write. Next leading VBLANK samples. */
+bool a826_machine_joystick(a826_machine *m,unsigned pressed);
 /* One entire timestamp batch; zero on success, -1 on invalid/device error.
  * No host pacing and no implicit instruction, scanline or frame reset.
  * obs may be NULL. Stopping calls to step freezes all virtual time. */

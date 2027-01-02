@@ -1,0 +1,36 @@
+name: Atari 826 CSI-10 native joystick input
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'src/machine/atari826_*'
+      - 'tests/machine/*csi10*'
+      - 'tests/machine/test_machine_joystick.c'
+      - 'tests/machine/test_joystick_protocol.py'
+      - 'tests/machine/csi06_boot.py'
+      - 'tests/machine/first_light_scene.h'
+      - 'tools/atari826-headless.c'
+      - 'tools/atari826-play.py'
+      - 'Makefile'
+      - '.github/workflows/atari826-joystick.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  joystick:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Qualify native joystick guest, IRQ timing, scanout and live contact protocol
+        run: sh tests/machine/run_csi10.sh
+      - name: Install optional desktop smoke-test dependencies
+        run: sudo apt-get update && sudo apt-get install -y python3-tk xvfb xauth
+      - name: Smoke-test the actual Tk viewport with bounded emulator run
+        run: |
+          gzip -dc csi10-output/Atari826-CSI10-RAM.bin.gz > /tmp/atari826-joystick.bin
+          timeout 60s xvfb-run -a /usr/bin/python3 tools/atari826-play.py /tmp/atari826-joystick.bin --frames 3 --exit-on-finish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atari826-joystick-scanout
+          path: csi10-output/

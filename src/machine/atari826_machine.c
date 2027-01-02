@@ -25,6 +25,12 @@ bool a826_machine_load(a826_machine *m,const uint8_t *bytes,size_t size)
         m->ram[i]=(uint16_t)(bytes[2*i]|((uint16_t)bytes[2*i+1]<<8));
     return true;
 }
+bool a826_machine_joystick(a826_machine *m,unsigned pressed)
+{
+    if(!m||m->error||(pressed&~(unsigned)A826_JOY_MASK))return false;
+    m->joystick_pins=(uint8_t)pressed;
+    return true;
+}
 bool a826_machine_fixture_stop(a826_machine *m)
 {
     if(!m||m->error||!m->started||!m->video.running||
@@ -60,12 +66,16 @@ int a826_machine_step(a826_machine *m,a826_observation *out)
     o.old_cpu_kind=m->cpu.kind;
     o.old_cpu_wait=m->cpu.wait_cycles;
     o.old_cpu_active=m->cpu.active;
+    o.old_io_addr=m->regs.bridge.byte_addr;
+    o.old_io_write=m->regs.bridge.saved_write;
     o.old_io_busy=m->regs.bridge.busy;
     o.old_io_inflight=m->regs.bridge.inflight;
     o.io_req=a826_bridge_request(&m->regs.bridge,o.reset);
     if(e.edges&A826_MEM_RISE){
         m->ticks++;
         o.leading_blank=m->video.running&&m->video.scan_y==A826_HEIGHT&&!m->video.line_tick;
+        /* Sample external contacts once at leading blank, before IRQ capture. */
+        if(o.leading_blank)m->regs.joystick_sample=m->joystick_pins;
         a826_video_regs_boundary(&m->regs,&m->video,&m->rainbow);
         o.pixel=a826_video_begin_edge(&m->video,&m->regs.scene,&m->rainbow);
         o.gfx=a826_rainbow_eval(&m->rainbow,&m->bus,o.reset,o.cpu_req,m->video.input);
