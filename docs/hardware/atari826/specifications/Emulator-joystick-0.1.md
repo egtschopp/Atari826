@@ -120,8 +120,26 @@ Contact sequence SHA256
 60fc6cfa7572eefa57661f937103e1446173d66351179295062da795f8048431.
 Artifacts contain compressed RAM image and scanout, contact bytes,
 guest listing, phase/protocol reports. Local phase and protocol
-qualification passed; GitHub verification record to follow.
+qualification passed; see verification record.
 
 No main promotion, change to $169 console/$369.95 Home targets,
 historical gates or external BOM. Complete CPU, final ROM/cartridge,
 audio, physical hardware and other machine profiles deferred.
+
+## GitHub verification record — 2027-01-01 MT
+
+Pinned tested implementation `95f2b82ad32cebba622aaef89d52136103765b9a`. [Actions run 53240536182](https://github.com/egtschopp/Atari8x6/actions/runs/53240536182), job 164874526479, completed successfully. Actual job logs confirm all four phases, all stated IRQ/RTI, CPU service, pixel, refresh and contact oracles, 121-raster CLI lockstep and invalid/truncated contact rejection. Optional Tk viewport smoke test under Xvfb (three rasters) passed; this is not physical joystick or native-speed host qualification. All 11 triggered push workflows green:
+
+- Atari 826 CSI-05 native video first light: PASS
+- Atari 826 cycle integration clock reference: PASS
+- RAINBOW graphics lookahead qualification: PASS
+- Atari 826 CSI-06 guest display initialization: PASS
+- Atari 826 CSI-02 cycle bus equivalence: PASS
+- Atari 826 CSI-09 reusable machine and headless scanout: PASS
+- Atari 826 CSI-07 guest sprite animation: PASS
+- Atari 826 CSI-03 diagnostic microcycle equivalence: PASS
+- Atari 826 CSI-08 VBLANK interrupt animation: PASS
+- Atari 826 CSI-10 native joystick input: PASS
+- RAINBOW RSG-09 trace replay: PASS
+
+[Artifact atari826-joystick-scanout](https://github.com/egtschopp/Atari8x6/actions/runs/53240536182/artifacts/18440979818), 74,765 bytes, ZIP SHA256 `4c17605dce00f82ac2f4a9ceb095303bcc9f857c0b5d3d6effd771248810ccd0`. Source/captures pinned separately from this documentation-only record. All branch-level software/RTL regression and service gates remain unchanged; no production signoff or main promotion.
