@@ -89,6 +89,23 @@ All four captures byte-identical to CSI-07 raw RGB888 (320x200, 60 frames,
 11,520,000 bytes), SHA256
 5b9b411cbfdd20a4f0a36eaebb97e7dbbd41600c2b0aa12d04229dee107ba78e.
 Artifact includes compressed capture, directed test and per-phase reports,
-guest listing. Local qualification passed; GitHub Actions verification
-record to follow. No main promotion. CSI-09 remains deferred until this
+guest listing. Local and GitHub Actions qualification passed; see the verification record. No main promotion. CSI-09 remains deferred until this
 checkpoint is verified.
+
+## Verification record — 2027-01-01 (Mountain Time)
+
+Implementation commit [`c687dd175043165d76b7aef36d2a1683dc0937bd`](https://github.com/egtschopp/Atari8x6/commit/c687dd175043165d76b7aef36d2a1683dc0937bd). [CSI-08 Actions run 53237045396](https://github.com/egtschopp/Atari8x6/actions/runs/53237045396), job 164863382622, completed successfully. Actual job log reproduces every directed, phase, bus retirement, refresh, foreground and pixel result above; the raw capture SHA256 check passed and CSI-07/06/05 control runs reproduced their golden hashes. Artifact [atari826-irq-animation](https://github.com/egtschopp/Atari8x6/actions/runs/53237045396/artifacts/18440866905), ID 18440866905, uploaded successfully (39,162 bytes ZIP; artifact digest sha256:b2475d08a71da84ba007ff652c40520268d62e638cfbcef8ce340db2458d247c).
+
+All nine independently triggered workflows for this exact implementation commit completed successfully:
+
+- Atari 826 CSI-02 cycle bus equivalence: [53237045351](https://github.com/egtschopp/Atari8x6/actions/runs/53237045351) — PASS
+- Atari 826 CSI-03 diagnostic microcycle equivalence: [53237045322](https://github.com/egtschopp/Atari8x6/actions/runs/53237045322) — PASS
+- Atari 826 CSI-05 native video first light: [53237045319](https://github.com/egtschopp/Atari8x6/actions/runs/53237045319) — PASS
+- Atari 826 CSI-06 guest display initialization: [53237045341](https://github.com/egtschopp/Atari8x6/actions/runs/53237045341) — PASS
+- Atari 826 CSI-07 guest sprite animation: [53237045357](https://github.com/egtschopp/Atari8x6/actions/runs/53237045357) — PASS
+- Atari 826 CSI-08 VBLANK interrupt animation: [53237045396](https://github.com/egtschopp/Atari8x6/actions/runs/53237045396) — PASS
+- Atari 826 cycle integration clock reference: [53237045328](https://github.com/egtschopp/Atari8x6/actions/runs/53237045328) — PASS
+- RAINBOW graphics lookahead qualification: [53237045365](https://github.com/egtschopp/Atari8x6/actions/runs/53237045365) — PASS
+- RAINBOW RSG-09 trace replay: [53237045337](https://github.com/egtschopp/Atari8x6/actions/runs/53237045337) — PASS
+
+CSI-08 is closed at branch-level functional emulator qualification; CSI-09 is the next incremental milestone, not started. No main promotion, physical qualification, BOM or historical gate change. Previous controls and qualification evidence remain in Git history.

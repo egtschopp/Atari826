@@ -28,4 +28,4 @@ CSI-06 adds the experimental guest-controlled boot-register aperture and native 
 
 CSI-07 adds atomic guest sprite X/Y submission at leading VBLANK to the provisional CSI-06 boot aperture, and qualifies actual native animation. See [sprite animation 0.1](hardware/atari826/specifications/Emulator-sprite-animation-0.1.md). Existing CSI-05/06 golden frame, CPU service and historical stress requirements remain unchanged; no new external BOM parts, main promotion or physical qualification.
 
-CSI-08 adds native VBLANK IRQ delivery and guest foreground work to the additive boot aperture. See [VBLANK IRQ 0.1](hardware/atari826/specifications/Emulator-vblank-irq-0.1.md). Preserves CSI-07 exact animation and CPU service gates; qualification record follows. No main promotion or physical signoff.
+CSI-08 adds native VBLANK IRQ delivery and guest foreground work to the additive boot aperture. See [VBLANK IRQ 0.1](hardware/atari826/specifications/Emulator-vblank-irq-0.1.md). Preserves CSI-07 exact animation and CPU service gates; all nine triggered Actions workflows passed at the pinned implementation commit; see verification record. No main promotion or physical signoff.
