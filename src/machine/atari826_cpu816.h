@@ -15,9 +15,9 @@ typedef struct {
     unsigned max_cycles;
 } a826_cpu_counts;
 typedef struct {
-    uint16_t pc,acc,s;
+    uint16_t pc,acc,s,xreg,yreg;
     bool e,m,x,c,z,n,i,d,v,irq_sampled,in_irq;
-    uint8_t pbr;
+    uint8_t pbr,dbr;
     uint64_t irq_entries,irq_returns;
     uint8_t opcode,lo,hi,bank,value;
     uint32_t address,ea;

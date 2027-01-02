@@ -1,0 +1,31 @@
+name: Atari 826 CSI-18 native MVN block move
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'src/machine/atari826_*'
+      - 'tests/machine/*csi18*'
+      - 'tests/machine/test_machine_mvn.c'
+      - 'tests/machine/test_cpu_mvn.c'
+      - 'tests/machine/test_joystick_protocol.py'
+      - 'tests/machine/csi06_boot.py'
+      - 'tests/machine/first_light_scene.h'
+      - 'tools/atari826-headless.c'
+      - 'tools/atari826-play.py'
+      - 'Makefile'
+      - '.github/workflows/atari826-blockmove.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  blockmove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Qualify guest MVN sprite upload from poisoned RAM, exact CSI-16 scanout, and historical service
+        run: sh tests/machine/run_csi18.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atari826-blockmove-scanout
+          path: csi18-output/

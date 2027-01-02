@@ -8,7 +8,8 @@ enum { FETCH, IMPLIED, IMM_LO, IMM_HI, REP_OPERAND, REP_INTERNAL,
        BRANCH_INTERNAL, IRQ_DUMMY, IRQ_INTERNAL, IRQ_PBR, IRQ_PCH, IRQ_PCL,
        IRQ_P, IRQ_VEC_LO, IRQ_VEC_HI, PUSH_A_INTERNAL, PUSH_A_HI, PUSH_A_LO,
        PULL_A_INTERNAL1, PULL_A_INTERNAL2, PULL_A_LO, PULL_A_HI,
-       RTI_INTERNAL1, RTI_INTERNAL2, RTI_P, RTI_PCL, RTI_PCH, RTI_PBR };
+       RTI_INTERNAL1, RTI_INTERNAL2, RTI_P, RTI_PCL, RTI_PCH, RTI_PBR,
+       MVN_DEST, MVN_SRC, MVN_READ, MVN_WRITE, MVN_IDLE1, MVN_IDLE2 };
 enum { START=1, WAIT, RETIRE };
 
 static void launch(a826_cpu816 *p,unsigned state,a826_cpu_kind kind,uint32_t addr,uint8_t value)
@@ -63,7 +64,7 @@ static void finish(a826_cpu816 *p)
 }
 static void start(a826_cpu816 *p)
 {
-    p->pc=0xe000;p->pbr=0;p->s=0x01ff;p->i=true;p->d=p->v=p->in_irq=false;p->acc=0;p->e=p->m=p->x=true;p->c=p->z=p->n=false;
+    p->pc=0xe000;p->pbr=p->dbr=0;p->xreg=p->yreg=0;p->s=0x01ff;p->i=true;p->d=p->v=p->in_irq=false;p->acc=0;p->e=p->m=p->x=true;p->c=p->z=p->n=false;
     p->count=(a826_cpu_counts){0};p->active=true;fetch(p,FETCH);
 }
 void a826_cpu816_init(a826_cpu816 *p)
@@ -136,6 +137,14 @@ void a826_cpu816_commit(a826_cpu816 *p)
             if(!p->guest_mode||p->e||p->m||p->x)p->error=true;
             else fetch(p,IMM_LO);
             break;
+        case 0x54: /* MVN: native 16-bit, RAM only */
+            if(!p->guest_mode||p->e||p->m||p->x)p->error=true;
+            else fetch(p,MVN_DEST);
+            break;
+        case 0xa2:case 0xa0:
+            if(!p->guest_mode||p->e||p->m||p->x)p->error=true;
+            else fetch(p,IMM_LO);
+            break;
         case 0xa9:case 0x49:case 0xc9:
             if(p->e||p->m||p->x)p->error=true;
             else fetch(p,IMM_LO);
@@ -170,6 +179,10 @@ void a826_cpu816_commit(a826_cpu816 *p)
     case IMM_HI:{
         uint16_t val=(uint16_t)((uint16_t)v<<8)|p->lo;
         if(p->opcode==0xa9){p->acc=val;nz(p);}
+        else if(p->opcode==0xa2||p->opcode==0xa0){
+            if(p->opcode==0xa2)p->xreg=val;else p->yreg=val;
+            p->z=val==0;p->n=(val&0x8000)!=0;
+        }
         else if(p->opcode==0x49){p->acc^=val;nz(p);}
         else if(p->opcode==0x29){p->acc&=val;nz(p);}
         else if(p->opcode==0x69){
@@ -181,6 +194,21 @@ void a826_cpu816_commit(a826_cpu816 *p)
         else {p->z=p->acc==val;p->c=p->acc>=val;p->n=((uint16_t)(p->acc-val)&0x8000)!=0;}
         finish(p);break;
     }
+    case MVN_DEST:p->dbr=v;fetch(p,MVN_SRC);break;
+    case MVN_SRC:{
+        uint32_t src=((uint32_t)v<<16)|p->xreg;
+        p->ea=((uint32_t)p->dbr<<16)|p->yreg;
+        if(!a826_ram_select(src)||!a826_ram_select(p->ea)){p->error=true;break;}
+        launch(p,MVN_READ,A826_CPU_READ,src,0);break;
+    }
+    case MVN_READ:launch(p,MVN_WRITE,A826_CPU_WRITE,p->ea,v);break;
+    case MVN_WRITE:launch(p,MVN_IDLE1,A826_CPU_INTERNAL,p->ea,0);break;
+    case MVN_IDLE1:launch(p,MVN_IDLE2,A826_CPU_INTERNAL,p->ea,0);break;
+    case MVN_IDLE2:
+        p->xreg++;p->yreg++;p->acc--;
+        if(p->acc==0xffff)finish(p);
+        else {p->pc=(uint16_t)(p->pc-3);next_instruction(p);}
+        break;
     case LONG_LO:p->lo=v;fetch(p,LONG_HI);break;
     case LONG_HI:p->hi=v;fetch(p,LONG_BANK);break;
     case LONG_BANK:
