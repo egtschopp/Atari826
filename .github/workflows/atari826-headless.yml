@@ -1,0 +1,30 @@
+name: Atari 826 CSI-09 reusable machine and headless scanout
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'src/machine/atari826_*'
+      - 'tests/machine/*csi09*'
+      - 'tests/machine/test_machine*.c'
+      - 'tests/machine/*csi08*'
+      - 'tests/machine/csi06_boot.py'
+      - 'tests/machine/guest_irq_animation.c'
+      - 'tests/machine/first_light_scene.h'
+      - 'tools/atari826-headless.c'
+      - 'Makefile'
+      - '.github/workflows/atari826-headless.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  machine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Qualify independent machine instances and compare CSI-08 timing and pixels
+        run: sh tests/machine/run_csi09.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atari826-headless-scanout
+          path: csi09-output/
