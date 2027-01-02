@@ -104,4 +104,19 @@ physical manufacturing signoff. C emulator branch only, no main
 promotion; audio/input/cartridge/ROM/reset/complete CPU and alternate
 profiles are not implemented here.
 
-Verification record to follow after GitHub Actions.
+## Verification record — 2027-01-01 (Mountain Time)
+
+Pinned tested implementation [0bc2040a47dbee415f66c6415de058cc2e15531f](https://github.com/egtschopp/Atari8x6/commit/0bc2040a47dbee415f66c6415de058cc2e15531f). [CSI-09 run 53238278331](https://github.com/egtschopp/Atari8x6/actions/runs/53238278331), job 164867316376, completed successfully. Actual log: frozen CSI-08 IRQ control, all four exact phase reports/captures, API pause/independent RAM comparison (2,958,472 batches per instance, 192,000 pixels per instance, 100,311 coincident clock faces), headless 61 frames, 60 IRQ entries/RTI, zero underruns, maximum CPU 11 PHI2, invalid CLI/image and unsupported opcode failure. Phase-zero headless stop time 7,116,349,625,000 virtual units. Fixture RAM SHA256 a8cc3ed57a75bbcd6e9c41cfa7b0810b2dae8881078e412c9e0ebff7ddd41f17 (local uncompressed). Headless full scanout SHA256 checked against the specified golden. Artifact [atari826-headless-scanout](https://github.com/egtschopp/Atari8x6/actions/runs/53238278331/artifacts/18441751533) uploaded, 48,666 bytes, ZIP digest sha256:8312119d7d480f30d6f59dd10b66e7821c7371995d3239facf5a594491e29e43. All nine triggered workflows passed:
+
+- Atari 826 CSI-02 cycle bus equivalence: [53238278322](https://github.com/egtschopp/Atari8x6/actions/runs/53238278322) — PASS
+- Atari 826 CSI-05 native video first light: [53238278309](https://github.com/egtschopp/Atari8x6/actions/runs/53238278309) — PASS
+- Atari 826 CSI-06 guest display initialization: [53238278357](https://github.com/egtschopp/Atari8x6/actions/runs/53238278357) — PASS
+- Atari 826 CSI-07 guest sprite animation: [53238278308](https://github.com/egtschopp/Atari8x6/actions/runs/53238278308) — PASS
+- Atari 826 CSI-08 VBLANK interrupt animation: [53238278414](https://github.com/egtschopp/Atari8x6/actions/runs/53238278414) — PASS
+- Atari 826 CSI-09 reusable machine and headless scanout: [53238278331](https://github.com/egtschopp/Atari8x6/actions/runs/53238278331) — PASS
+- Atari 826 cycle integration clock reference: [53238278370](https://github.com/egtschopp/Atari8x6/actions/runs/53238278370) — PASS
+- RAINBOW graphics lookahead qualification: [53238278406](https://github.com/egtschopp/Atari8x6/actions/runs/53238278406) — PASS
+- RAINBOW RSG-09 trace replay: [53238278411](https://github.com/egtschopp/Atari8x6/actions/runs/53238278411) — PASS
+
+CSI-03 did not trigger on this additive dispatcher commit; its prior verified core and diagnostic remain unchanged. CSI-09 closed at branch-level functional qualification. No main promotion, new guest hardware, BOM or historical gate change; next milestone is not started.
+
