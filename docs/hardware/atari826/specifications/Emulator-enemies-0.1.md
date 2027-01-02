@@ -102,4 +102,26 @@ Full CLI contact/frame exchange and invalid/truncated contacts passed.
 CSI-10/11 default boot generator hex byte-identical to prior local
 fixtures; original CSI-05 exact PPM hash and both phase reports
 reproduced locally. Guest CMP extension affects no original test
-opcode. GitHub Actions qualification pending; CSI-12 not closed.
+opcode. GitHub Actions qualification passed; see verification record.
+
+## GitHub verification record — 2027-01-01 MT
+
+Pinned tested implementation `e75f6f78ad7c63ea8547e9faa5ad8ffe1eba0938`. [Actions run 53244042687](https://github.com/egtschopp/Atari8x6/actions/runs/53244042687), job 164885734714, completed successfully. Actual job log confirms exact four local phase summaries and four golden hashes, 64 directed CMP long vector executions (16 unique vectors repeated per phase), 484 IRQ/RTI, 480 atomic four-sprite commits, 40 launches, 8 hits across both enemy lanes, 4 ship contacts, 12 respawns, 8 wraps in the four replays, 30,720,000 lit pixels, zero underruns/historical misses, 17/22/11 RAM and 1/4 I/O maxima, 558-tick worst line fetch, 4,096,250 ns refresh row gap. Longest elapsed IRQ handler floor 337,142 ns. Full 121-frame independent CLI contact/frame exchange and invalid/truncated contact cases passed. All thirteen triggered push workflows green:
+
+- Atari 826 CSI-06 guest display initialization: PASS
+- Atari 826 CSI-05 native video first light: PASS
+- RAINBOW graphics lookahead qualification: PASS
+- Atari 826 cycle integration clock reference: PASS
+- Atari 826 CSI-03 diagnostic microcycle equivalence: PASS
+- Atari 826 CSI-07 guest sprite animation: PASS
+- Atari 826 CSI-08 VBLANK interrupt animation: PASS
+- Atari 826 CSI-11 native projectile: PASS
+- Atari 826 CSI-02 cycle bus equivalence: PASS
+- Atari 826 CSI-10 native joystick input: PASS
+- Atari 826 CSI-09 reusable machine and headless scanout: PASS
+- Atari 826 CSI-12 guest enemies and collisions: PASS
+- RAINBOW RSG-09 trace replay: PASS
+
+Regression evidence: [CSI-03 diagnostic microcycle run 53244042522](https://github.com/egtschopp/Atari8x6/actions/runs/53244042522) all eight matrix jobs passed; [CSI-05 run 53244042471](https://github.com/egtschopp/Atari8x6/actions/runs/53244042471) both phases and original exact PPM SHA256 passed; [CSI-10 run 53244042532](https://github.com/egtschopp/Atari8x6/actions/runs/53244042532) original four phase results, golden lit/full stream and contact protocol passed; [CSI-11 run 53244042480](https://github.com/egtschopp/Atari8x6/actions/runs/53244042480) original four phase summaries and all four golden hashes passed. No original device behavior intentionally changed; only guest native subset CMP long added, fixture variants and tests. No hardware/BOM or threshold change.
+
+[Artifact atari826-enemies-scanout](https://github.com/egtschopp/Atari8x6/actions/runs/53244042687/artifacts/18444255462), 92,830 bytes, ZIP SHA256 `5a0f1e15a84da3a9bc24e9bba92346b647671f95cccb0433610421e935614cea`. Contains guest RAM image, assembly listing, RGB scanout, contacts, reports and hashes. Branch-level functional qualification closed; no main promotion, distinct-sprite performance expansion, physical silicon/CDC/area/production signoff, or additional engineering workstream. CSI-13 unstarted.
