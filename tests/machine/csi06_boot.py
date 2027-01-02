@@ -26,7 +26,7 @@ def reg(offset,value): store(0x080000+offset,value)
 def rgb(r,g,b): return ((r>>3)<<10)|((g>>3)<<5)|(b>>3)
 def pal(bank,index,r,g,b): reg(0x200+2*(bank*16+index),rgb(r,g,b))
 
-def boot(wait=True, projectile=False, enemies=False, title=False):
+def boot(wait=True, projectile=False, enemies=False, title=False, enable=True):
     emit("CLC",0x18)
     emit("XCE",0xfb)
     emit("REP #$30",0xc2,0x30)
@@ -60,7 +60,8 @@ def boot(wait=True, projectile=False, enemies=False, title=False):
         pal(b,3,248,248,232);pal(b,4,248,144,56)
     check(0x080108,0x2000//512)
     check(0x080200+2*(6*16+1),rgb(248,80,112))
-    reg(0x106,1) # enable doorbell, high byte 0 padding
+    assert enable or not wait
+    if enable: reg(0x106,1) # enable doorbell, high byte 0 padding
     if wait:
         # Poll enabled + vertical blank. No host-side enable or register mutation.
         poll=len(image)
