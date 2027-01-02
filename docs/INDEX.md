@@ -36,3 +36,6 @@ CSI-10 adds a native sampled joystick register, host contact API and interrupt-d
 
 
 CSI-11 starts guest projectile and simultaneous position control using the existing four descriptor slots, position-command latch, native joystick and VBLANK IRQ. See [projectile 0.1](hardware/atari826/specifications/Emulator-projectile-0.1.md). All four phase tests and CLI protocol passed in GitHub Actions; all ten triggered workflows green, CSI-05 supplementary exact local regression passed. See verification record. No changed device model, CPU opcode, external BOM part, main promotion or physical signoff.
+
+
+CSI-12 implements guest enemy patrol, one-bolt collision detection, ship-contact tracking and atomic four-sprite coordinates. See [enemies 0.1](hardware/atari826/specifications/Emulator-enemies-0.1.md). Native guest subset CMP long ($CF) added, unchanged clock/memory/graphics hardware. All four local phase tests, directed CMP vectors, CLI protocol and original first-light capture passed; GitHub qualification pending. No changed external BOM, hardware descriptor, register, main promotion or physical signoff.

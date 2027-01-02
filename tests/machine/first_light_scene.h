@@ -64,6 +64,16 @@ static unsigned sprite_pixel(unsigned id,unsigned x,unsigned y){
 #ifdef CSI11_PROJECTILE
     if(id==1)return (x==7||x==8)&&y>=2&&y<=13?(y<5?3:4):0;
 #endif
+#ifdef CSI12_ENEMIES
+    if(id>=2){
+        if(y>=3&&y<=12&&x>=2&&x<=13){
+            if(y==3||y==12||x==2||x==13)return 3;
+            if(y>=6&&y<=9&&(x==5||x==10))return 4;
+            return 1+(id&1);
+        }
+        return 0;
+    }
+#endif
     if(y==0||y==15)return 0;
     int d=abs((int)x-7);
     if(y<8&&d<=(int)y/2)return d==0?3:1;
@@ -81,6 +91,10 @@ static void make_scene(void){
 #endif
     scene.sprite[2]=(a826_video_sprite){292,78,2,12,false,true,true};
     scene.sprite[3]=(a826_video_sprite){-5,142,3,13,false,false,true};
+#ifdef CSI12_ENEMIES
+    scene.sprite[2]=(a826_video_sprite){96,52,2,12,false,false,true};
+    scene.sprite[3]=(a826_video_sprite){124,88,3,13,false,false,true};
+#endif
     for(unsigned b=1;b<=3;b++){
         pal(b,1,8+8*b,8+8*b,32+16*b);pal(b,2,16+8*b,16+8*b,48+16*b);
         pal(b,3,184,216,248);

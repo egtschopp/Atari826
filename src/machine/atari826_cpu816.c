@@ -140,6 +140,10 @@ void a826_cpu816_commit(a826_cpu816 *p)
             if(p->e||p->m||p->x)p->error=true;
             else fetch(p,IMM_LO);
             break;
+        case 0xcf: /* CMP long, guest native 16-bit subset */
+            if(!p->guest_mode||p->e||p->m||p->x)p->error=true;
+            else fetch(p,LONG_LO);
+            break;
         case 0xaf:case 0x8f:
             if(p->e||p->m||p->x)p->error=true;
             else fetch(p,LONG_LO);
@@ -186,12 +190,15 @@ void a826_cpu816_commit(a826_cpu816 *p)
             (a826_video_io_select(p->ea)&&a826_video_io_select(p->ea+1)))){p->error=true;break;}
         launch(p,DATA_LO,p->opcode==0x8f?A826_CPU_WRITE:A826_CPU_READ,p->ea,(uint8_t)p->acc);break;
     case DATA_LO:
-        if(p->opcode==0xaf)p->lo=v;
+        if(p->opcode==0xaf||p->opcode==0xcf)p->lo=v;
         launch(p,DATA_HI,p->opcode==0x8f?A826_CPU_WRITE:A826_CPU_READ,p->ea+1,(uint8_t)(p->acc>>8));break;
     case DATA_HI:
         if(p->opcode==0xaf){
             p->acc=(uint16_t)((uint16_t)v<<8)|p->lo;nz(p);
             if(!p->guest_mode&&p->acc!=(p->ea==0x020000?0x1234:0xb76e))p->error=true;
+        }else if(p->opcode==0xcf){
+            uint16_t val=(uint16_t)((uint16_t)v<<8)|p->lo;
+            p->z=p->acc==val;p->c=p->acc>=val;p->n=((uint16_t)(p->acc-val)&0x8000)!=0;
         }
         finish(p);break;
     case BRANCH_OPERAND:

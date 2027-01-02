@@ -26,7 +26,7 @@ def reg(offset,value): store(0x080000+offset,value)
 def rgb(r,g,b): return ((r>>3)<<10)|((g>>3)<<5)|(b>>3)
 def pal(bank,index,r,g,b): reg(0x200+2*(bank*16+index),rgb(r,g,b))
 
-def boot(wait=True, projectile=False):
+def boot(wait=True, projectile=False, enemies=False):
     emit("CLC",0x18)
     emit("XCE",0xfb)
     emit("REP #$30",0xc2,0x30)
@@ -39,6 +39,8 @@ def boot(wait=True, projectile=False):
     reg(0x10e,0xd000//512)
     for i,(x,y,bank,h,v) in enumerate([(136,112,10,0,0),(148,116,11,1,0),(292,78,12,0,1),(-5,142,13,0,0)]):
         if projectile and i==1: x,y,h=136,-16,0
+        if enemies and i==2: x,y,h,v=96,52,0,0
+        if enemies and i==3: x,y,h,v=124,88,0,0
         reg(0x110+i*6,x)
         reg(0x112+i*6,y)
         reg(0x114+i*6,0x100|(i<<6)|(v<<5)|(h<<4)|bank)
