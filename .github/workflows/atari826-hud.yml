@@ -1,0 +1,30 @@
+name: Atari 826 CSI-13 guest score and lives HUD
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'src/machine/atari826_*'
+      - 'tests/machine/*csi13*'
+      - 'tests/machine/test_machine_hud.c'
+      - 'tests/machine/test_joystick_protocol.py'
+      - 'tests/machine/csi06_boot.py'
+      - 'tests/machine/first_light_scene.h'
+      - 'tools/atari826-headless.c'
+      - 'tools/atari826-play.py'
+      - 'Makefile'
+      - '.github/workflows/atari826-hud.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hud:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Qualify guest tilemap HUD, score rollover, lives, atomic positions and historical service
+        run: sh tests/machine/run_csi13.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atari826-hud-scanout
+          path: csi13-output/

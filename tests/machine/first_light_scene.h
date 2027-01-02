@@ -31,12 +31,34 @@ static unsigned bank(unsigned l,unsigned y){
     if(y<160)return 7;
     return 8;
 }
+#ifdef CSI13_HUD
+/* Original 5x7 glyphs, doubled into existing 16x16 INDEX4 artwork slots. */
+static const unsigned hud_font[12][7]={
+ {14,17,19,21,25,17,14},{4,12,4,4,4,4,14},{14,17,1,2,4,8,31},
+ {30,1,1,14,1,1,30},{2,6,10,18,31,2,2},{31,16,16,30,1,1,30},
+ {14,16,16,30,17,17,14},{31,1,2,4,8,8,8},{14,17,17,14,17,17,14},
+ {14,17,17,15,1,1,14},{0,0,0,0,0,0,0},{16,16,16,16,16,16,31}
+};
+static unsigned hud_score=0,hud_lives=3;
+static unsigned hud_tile(unsigned tx){
+    switch(tx){case 1:return hud_score/1000;case 2:return hud_score/100%10;
+    case 3:return hud_score/10%10;case 4:return hud_score%10;
+    case 7:return 11;case 8:return hud_lives;default:return 10;}
+}
+static unsigned hud_pixel(unsigned id,unsigned x,unsigned y){
+    if(x<3||x>=13||y<1||y>=15)return 0;
+    return (hud_font[id][(y-1)/2]>>(4-(x-3)/2))&1 ? 7 : 0;
+}
+#endif
 static unsigned tile_pixel(unsigned l,int x,int y){
     if(!l){
         if(y>=144)return y%12==0?3:x%16==0?2:1;
         if((x%16)==(3+(x/16%4)*3)&&y%16==((x/16%4)*5+3)%16)return 3;
         return 1+(unsigned)(y%48/16==2);
     }
+#ifdef CSI13_HUD
+    if(y<16)return hud_pixel(hud_tile((unsigned)x/16),(unsigned)x%16,(unsigned)y);
+#endif
     if(y<32){
         if(lettering("RAINBOW",x-24,y-16,2))return 1+(unsigned)((x-24)/12)%6;
         return 0;
@@ -110,6 +132,19 @@ static void make_scene(void){
     for(unsigned l=0;l<2;l++)for(unsigned ty=0;ty<13;ty++){
         unsigned page=(l?0x9000:0x2000)+ty*1024;
         scene.layer_page[l][ty]=page;
+#ifdef CSI13_HUD
+        if(l==1&&ty==0){
+            for(unsigned tx=0;tx<20;tx++)ram[page+tx]=(uint16_t)(0x6000|hud_tile(tx));
+            for(unsigned y=0;y<16;y++){
+                uint32_t m,a;assert(a826_rainbow_layer(page,12,true,9,y,&m,&a));
+                for(unsigned id=0;id<12;id++)for(unsigned w=0;w<4;w++){
+                    uint8_t p[4];for(unsigned k=0;k<4;k++)p[k]=(uint8_t)hud_pixel(id,w*4+k,y);
+                    ram[a+id*4+w]=packed(p);
+                }
+            }
+            continue;
+        }
+#endif
         uint8_t tiles[12][256]={{0}};unsigned n=0;
         for(unsigned tx=0;tx<20;tx++){
             uint8_t t[256];for(unsigned y=0;y<16;y++)for(unsigned x=0;x<16;x++)
