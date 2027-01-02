@@ -1,0 +1,30 @@
+name: Atari 826 CSI-15 session high score
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'src/machine/atari826_*'
+      - 'tests/machine/*csi15*'
+      - 'tests/machine/test_machine_highscore.c'
+      - 'tests/machine/test_joystick_protocol.py'
+      - 'tests/machine/csi06_boot.py'
+      - 'tests/machine/first_light_scene.h'
+      - 'tools/atari826-headless.c'
+      - 'tools/atari826-play.py'
+      - 'Makefile'
+      - '.github/workflows/atari826-highscore.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  highscore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Qualify native session high score, carry, restarts, atomic HUD and historical service
+        run: sh tests/machine/run_csi15.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atari826-highscore-scanout
+          path: csi15-output/

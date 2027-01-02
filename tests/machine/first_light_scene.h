@@ -40,10 +40,18 @@ static const unsigned hud_font[12][7]={
  {14,17,17,15,1,1,14},{0,0,0,0,0,0,0},{16,16,16,16,16,16,31}
 };
 static unsigned hud_score=0,hud_lives=3;
+#ifdef CSI15_HISCORE
+static unsigned hud_high_score=0;
+#endif
 static unsigned hud_tile(unsigned tx){
     switch(tx){case 1:return hud_score/1000;case 2:return hud_score/100%10;
     case 3:return hud_score/10%10;case 4:return hud_score%10;
-    case 7:return 11;case 8:return hud_lives;default:return 10;}
+    case 7:return 11;case 8:return hud_lives;
+#ifdef CSI15_HISCORE
+    case 14:return hud_high_score/1000;case 15:return hud_high_score/100%10;
+    case 16:return hud_high_score/10%10;case 17:return hud_high_score%10;
+#endif
+    default:return 10;}
 }
 static unsigned hud_pixel(unsigned id,unsigned x,unsigned y){
     if(x<3||x>=13||y<1||y>=15)return 0;
@@ -74,6 +82,9 @@ static unsigned tile_pixel(unsigned l,int x,int y){
 #endif
     if(y<32){
         if(lettering("RAINBOW",x-24,y-16,2))return 1+(unsigned)((x-24)/12)%6;
+#ifdef CSI15_HISCORE
+        if(lettering("HI",x-224,y-20,1))return 7;
+#endif
         return 0;
     }
     if(y<48)return lettering("ATARI 826",x-24,y-36,1)?7:0;
