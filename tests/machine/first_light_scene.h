@@ -61,6 +61,9 @@ static unsigned tile_pixel(unsigned l,int x,int y){
     return lettering("FIRST LIGHT",x-24,y-180,1)?1:0;
 }
 static unsigned sprite_pixel(unsigned id,unsigned x,unsigned y){
+#ifdef CSI11_PROJECTILE
+    if(id==1)return (x==7||x==8)&&y>=2&&y<=13?(y<5?3:4):0;
+#endif
     if(y==0||y==15)return 0;
     int d=abs((int)x-7);
     if(y<8&&d<=(int)y/2)return d==0?3:1;
@@ -73,6 +76,9 @@ static void make_scene(void){
     scene.atlas_tiles=12;scene.sprite_page=0xd000;
     scene.sprite[0]=(a826_video_sprite){136,112,0,10,false,false,true};
     scene.sprite[1]=(a826_video_sprite){148,116,1,11,true,false,true};
+#ifdef CSI11_PROJECTILE
+    scene.sprite[1]=(a826_video_sprite){136,-16,1,11,false,false,true};
+#endif
     scene.sprite[2]=(a826_video_sprite){292,78,2,12,false,true,true};
     scene.sprite[3]=(a826_video_sprite){-5,142,3,13,false,false,true};
     for(unsigned b=1;b<=3;b++){

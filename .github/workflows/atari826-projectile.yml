@@ -1,0 +1,30 @@
+name: Atari 826 CSI-11 native projectile
+on:
+  push:
+    branches: [rainbow-lookahead]
+    paths:
+      - 'src/machine/atari826_*'
+      - 'tests/machine/*csi11*'
+      - 'tests/machine/test_machine_projectile.c'
+      - 'tests/machine/test_joystick_protocol.py'
+      - 'tests/machine/csi06_boot.py'
+      - 'tests/machine/first_light_scene.h'
+      - 'tools/atari826-headless.c'
+      - 'tools/atari826-play.py'
+      - 'Makefile'
+      - '.github/workflows/atari826-projectile.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  projectile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Qualify guest projectile, simultaneous positions, CPU service and scanout
+        run: sh tests/machine/run_csi11.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atari826-projectile-scanout
+          path: csi11-output/
